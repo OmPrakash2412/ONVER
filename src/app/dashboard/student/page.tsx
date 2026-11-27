@@ -250,7 +250,7 @@ export default function StudentDashboardPage() {
                 title: 'Local Shops',
                 tag: `${openProjects.length} Open`,
                 image:
-                  'https://images.unsplash.com/photo-1607344645866-009c320c5ab8?w=600&auto=format&fit=crop&q=80',
+                  'https://images.unsplash.com/photo-1544816155-12df9643f363?w=600&auto=format&fit=crop&q=80',
               },
               {
                 title: 'Active Work',

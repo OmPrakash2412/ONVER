@@ -45,34 +45,36 @@ export default function HomePage() {
 
   return (
     <div className="flex flex-col min-h-screen">
-      {/* 1. HERO SECTION */}
-      <section className="relative overflow-hidden bg-gradient-to-b from-[#EFF6FF] via-[#F8FAFC] to-white pt-12 pb-20 sm:pt-20 sm:pb-28 border-b border-[#E5E7EB]">
-        {/* Subtle geometric background grid */}
-        <div className="absolute inset-0 bg-[linear-gradient(to_right,#123b5d08_1px,transparent_1px),linear-gradient(to_bottom,#123b5d08_1px,transparent_1px)] bg-[size:32px_32px]"></div>
+      {/* 1. HERO SECTION WITH AMBIENT LOOPING VIDEO */}
+      <section className="relative overflow-hidden bg-[#0B253A] text-white pt-12 pb-20 sm:pt-20 sm:pb-28 border-b border-[#173B63]">
+        <AmbientVideoBackdrop
+          posterImage="https://images.unsplash.com/photo-1544816155-12df9643f363?w=1200&auto=format&fit=crop&q=80"
+          overlayClassName="bg-gradient-to-r from-[#0B253A]/88 via-[#123B5D]/78 to-[#0B253A]/68"
+        />
 
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
             
             {/* Left Column: Mission & CTAs */}
             <div className="lg:col-span-7 space-y-6 text-center lg:text-left">
-              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white border border-[#DBEAFE] shadow-sm text-xs font-semibold text-[#2563EB]">
-                <span className="flex h-2 w-2 rounded-full bg-[#2563EB]"></span>
+              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/10 border border-white/15 backdrop-blur-sm text-xs font-semibold text-blue-200">
+                <span className="flex h-2 w-2 rounded-full bg-[#60A5FA]"></span>
                 ONE STEP TOWARDS DIGITAL WORLD
               </div>
 
-              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-[#123B5D] leading-[1.12]">
+              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white leading-[1.12]">
                 Every Business Deserves a{' '}
-                <span className="text-[#2563EB]">Digital Identity.</span>
+                <span className="text-[#60A5FA] italic font-serif font-normal">Digital Identity.</span>
               </h1>
 
-              <p className="text-lg sm:text-xl text-[#64748B] max-w-2xl leading-relaxed">
+              <p className="text-lg sm:text-xl text-blue-100/90 max-w-2xl leading-relaxed">
                 Build your digital presence, discover digital services and connect with the next generation of student digital professionals—all through one managed platform.
               </p>
 
               <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5 pt-2">
                 <Link
                   href="/register"
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl font-semibold bg-[#2563EB] text-white hover:bg-[#1D4ED8] transition-all shadow-md shadow-blue-500/10 text-base"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl font-semibold bg-[#2563EB] text-white hover:bg-[#1D4ED8] transition-all shadow-md shadow-blue-500/20 text-base"
                 >
                   <Store className="w-5 h-5" />
                   <span>Register Your Business</span>
@@ -81,25 +83,25 @@ export default function HomePage() {
 
                 <Link
                   href="/explore"
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl font-semibold bg-white border border-[#E5E7EB] text-[#123B5D] hover:bg-slate-50 transition-all shadow-soft text-base"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl font-semibold bg-white/10 border border-white/20 text-white hover:bg-white/20 backdrop-blur-sm transition-all text-base"
                 >
                   <span>Explore Businesses</span>
-                  <ChevronRight className="w-4 h-4 text-slate-400" />
+                  <ChevronRight className="w-4 h-4 text-blue-200" />
                 </Link>
               </div>
 
               {/* Trust Badges */}
-              <div className="pt-6 border-t border-slate-200/80 flex flex-wrap items-center justify-center lg:justify-start gap-6 text-xs text-[#64748B]">
+              <div className="pt-6 border-t border-white/15 flex flex-wrap items-center justify-center lg:justify-start gap-6 text-xs text-blue-100/80">
                 <span className="flex items-center gap-1.5">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-600" />
+                  <CheckCircle2 className="w-4 h-4 text-emerald-400" />
                   Initial focus on North-East India
                 </span>
                 <span className="flex items-center gap-1.5">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-600" />
+                  <CheckCircle2 className="w-4 h-4 text-emerald-400" />
                   Printable QR Standee Identity
                 </span>
                 <span className="flex items-center gap-1.5">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-600" />
+                  <CheckCircle2 className="w-4 h-4 text-emerald-400" />
                   Fair 20% platform commission
                 </span>
               </div>
@@ -113,7 +115,7 @@ export default function HomePage() {
                 <div className="bg-white rounded-2xl overflow-hidden shadow-card border border-[#E5E7EB] relative z-10">
                   <div className="h-36 bg-slate-100 relative overflow-hidden">
                     <SafeImage
-                      src="https://images.unsplash.com/photo-1607344645866-009c320c5ab8?w=900&auto=format&fit=crop&q=80"
+                      src="https://images.unsplash.com/photo-1544816155-12df9643f363?w=900&auto=format&fit=crop&q=80"
                       alt="Majuli Heritage Weaves traditional handloom craftsmanship"
                       priority={true}
                     />
@@ -200,7 +202,7 @@ export default function HomePage() {
                 headline: 'Your business, online and',
                 highlight: 'ready to discover.',
                 subtext: 'Launch a verified digital storefront, printable QR counter standee, and WhatsApp enquiry flow in minutes.',
-                image: 'https://images.unsplash.com/photo-1607344645866-009c320c5ab8?w=1200&auto=format&fit=crop&q=80',
+                image: 'https://images.unsplash.com/photo-1544816155-12df9643f363?w=1200&auto=format&fit=crop&q=80',
                 ctaLabel: 'Open Business Dashboard',
                 onCta: () => router.push('/dashboard/business'),
               },
@@ -218,7 +220,7 @@ export default function HomePage() {
               {
                 title: 'Majuli Weaves',
                 tag: 'Storefront',
-                image: 'https://images.unsplash.com/photo-1607344645866-009c320c5ab8?w=600&auto=format&fit=crop&q=80',
+                image: 'https://images.unsplash.com/photo-1544816155-12df9643f363?w=600&auto=format&fit=crop&q=80',
               },
               {
                 title: 'Student Studio',

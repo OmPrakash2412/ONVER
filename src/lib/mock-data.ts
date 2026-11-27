@@ -201,10 +201,10 @@ export const INITIAL_BUSINESSES: Business[] = [
     pincode: '785104',
     latitude: 26.9634,
     longitude: 94.2144,
-    logoUrl: 'https://images.unsplash.com/photo-1607344645866-009c320c5ab8?w=300&auto=format&fit=crop&q=80',
+    logoUrl: 'https://images.unsplash.com/photo-1544816155-12df9643f363?w=300&auto=format&fit=crop&q=80',
     coverUrl: 'https://images.unsplash.com/photo-1544816155-12df9643f363?w=1200&auto=format&fit=crop&q=80',
     images: [
-      'https://images.unsplash.com/photo-1607344645866-009c320c5ab8?w=800&auto=format&fit=crop&q=80',
+      'https://images.unsplash.com/photo-1544816155-12df9643f363?w=800&auto=format&fit=crop&q=80',
       'https://images.unsplash.com/photo-1544816155-12df9643f363?w=800&auto=format&fit=crop&q=80',
     ],
     hours: [
@@ -451,7 +451,7 @@ export const INITIAL_CATALOGUE: CatalogueItem[] = [
     category: 'Bespoke Services',
     itemType: 'service',
     isPriceOnRequest: true,
-    imageUrl: 'https://images.unsplash.com/photo-1607344645866-009c320c5ab8?w=600&auto=format&fit=crop&q=80',
+    imageUrl: 'https://images.unsplash.com/photo-1544816155-12df9643f363?w=600&auto=format&fit=crop&q=80',
     isAvailable: true,
     createdAt: '2026-01-12T09:00:00Z',
   },

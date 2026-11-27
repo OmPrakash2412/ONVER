@@ -15,9 +15,9 @@ interface AmbientVideoBackdropProps {
  * so playback never breaks on slow or offline connections.
  */
 export function AmbientVideoBackdrop({
-  posterImage = 'https://images.unsplash.com/photo-1607344645866-009c320c5ab8?w=1200&auto=format&fit=crop&q=80',
-  videoSrc,
-  overlayClassName = 'bg-gradient-to-r from-[#0B253A]/92 via-[#123B5D]/85 to-[#0B253A]/80',
+  posterImage = 'https://images.unsplash.com/photo-1544816155-12df9643f363?w=1200&auto=format&fit=crop&q=80',
+  videoSrc = 'https://videos.pexels.com/video-files/3129671/3129671-uhd_2560_1440_30fps.mp4',
+  overlayClassName = 'bg-gradient-to-r from-[#0B253A]/85 via-[#123B5D]/75 to-[#0B253A]/68',
 }: AmbientVideoBackdropProps) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const [videoFailed, setVideoFailed] = useState(!videoSrc);
@@ -90,9 +90,10 @@ export function AmbientVideoBackdrop({
           loop
           muted
           playsInline
+          preload="metadata"
           poster={posterImage}
           onError={() => setVideoFailed(true)}
-          className="absolute inset-0 w-full h-full object-cover opacity-45"
+          className="absolute inset-0 w-full h-full object-cover opacity-60"
         >
           <source src={videoSrc} type="video/mp4" />
         </video>

@@ -92,7 +92,7 @@ function RegisterContent() {
   const [whatsapp, setWhatsapp] = useState('');
   const [website, setWebsite] = useState('');
 
-  const [logoUrl, setLogoUrl] = useState('https://images.unsplash.com/photo-1607344645866-009c320c5ab8?w=300&auto=format&fit=crop&q=80');
+  const [logoUrl, setLogoUrl] = useState('https://images.unsplash.com/photo-1544816155-12df9643f363?w=300&auto=format&fit=crop&q=80');
   const [coverUrl, setCoverUrl] = useState('https://images.unsplash.com/photo-1544816155-12df9643f363?w=1200&auto=format&fit=crop&q=80');
 
   const [selectedGoals, setSelectedGoals] = useState<string[]>(['Receive online enquiries', 'Get QR table standee']);

@@ -10,7 +10,7 @@ const SCENES = [
     badge: '01 · Digitize',
     title: 'Local shops launch a verified storefront in minutes',
     caption: 'Showcase products, store hours, and WhatsApp ordering without technical complexity.',
-    image: 'https://images.unsplash.com/photo-1607344645866-009c320c5ab8?w=900&auto=format&fit=crop&q=80',
+    image: 'https://images.unsplash.com/photo-1544816155-12df9643f363?w=900&auto=format&fit=crop&q=80',
     alt: 'Local artisan textile workshop in North-East India',
     icon: Store,
   },
