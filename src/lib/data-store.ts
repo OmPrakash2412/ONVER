@@ -28,7 +28,24 @@ import {
   INITIAL_USERS,
 } from './mock-data';
 
-const STORAGE_KEY_PREFIX = 'onver_platform_';
+const LEGACY_STORAGE_PREFIX = 'onver_platform_';
+const STORAGE_KEY_PREFIX = 'onver_global_v1_';
+
+// One-time cleanup of pre-existing demo/legacy localStorage keys in browser
+if (typeof window !== 'undefined') {
+  try {
+    const keysToRemove: string[] = [];
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      if (k && k.startsWith(LEGACY_STORAGE_PREFIX)) {
+        keysToRemove.push(k);
+      }
+    }
+    keysToRemove.forEach((k) => localStorage.removeItem(k));
+  } catch {
+    // Ignore storage access errors
+  }
+}
 
 function loadFromStorage<T>(key: string, fallback: T): T {
   if (typeof window === 'undefined') return fallback;
