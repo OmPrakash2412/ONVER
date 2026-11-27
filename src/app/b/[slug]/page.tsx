@@ -66,7 +66,7 @@ function BusinessStorefrontContent() {
 
         // Generate QR Code SVG for this business storefront
         const pageUrl = typeof window !== 'undefined' ? `${window.location.origin}/b/${slug}?src=qr` : `https://onver.in/b/${slug}?src=qr`;
-        QRCode.toString(pageUrl, { type: 'svg', margin: 1, color: { dark: '#123B5D', light: '#FFFFFF' } }, (err, svg) => {
+        QRCode.toString(pageUrl, { type: 'svg', margin: 1, color: { dark: '#1E293B', light: '#FFFFFF' } }, (err, svg) => {
           if (!err && svg) setQrSvg(svg);
           else if (err) console.warn('QR generation failed:', err.message);
         });
@@ -78,18 +78,18 @@ function BusinessStorefrontContent() {
 
   if (!business) {
     return (
-      <div className="min-h-screen bg-[#F8FAFC] flex items-center justify-center p-4">
-        <div className="bg-white rounded-xl p-8 max-w-md w-full text-center border border-[#E5E7EB] space-y-4">
-          <div className="w-12 h-12 rounded-full bg-blue-50 text-[#2563EB] mx-auto flex items-center justify-center">
+      <div className="min-h-screen bg-[#FAF7F2] flex items-center justify-center p-4">
+        <div className="bg-white rounded-xl p-8 max-w-md w-full text-center border border-[#E7E2D8] space-y-4">
+          <div className="w-12 h-12 rounded-full bg-amber-50 text-[#D97706] mx-auto flex items-center justify-center">
             <Store className="w-6 h-6" />
           </div>
-          <h2 className="text-xl font-bold text-[#123B5D]">Business Not Found</h2>
+          <h2 className="text-xl font-bold text-[#1E293B]">Business Not Found</h2>
           <p className="text-xs text-[#64748B]">
             The business page you requested does not exist or is currently undergoing onboarding verification.
           </p>
           <Link
             href="/explore"
-            className="inline-block px-4 py-2 rounded-lg bg-[#2563EB] text-white text-xs font-semibold"
+            className="inline-block px-4 py-2 rounded-lg bg-[#D97706] text-white text-xs font-semibold"
           >
             Browse Business Directory
           </Link>
@@ -152,7 +152,7 @@ function BusinessStorefrontContent() {
   };
 
   return (
-    <div className="bg-[#F8FAFC] min-h-screen pb-16">
+    <div className="bg-[#FAF7F2] min-h-screen pb-16">
       {/* 1. COVER & HEADER */}
       <div className="relative bg-slate-900 h-56 sm:h-72 w-full overflow-hidden">
         <img
@@ -163,7 +163,7 @@ function BusinessStorefrontContent() {
         <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent"></div>
 
         {/* Floating Verified Badge */}
-        <div className="absolute top-4 right-4 bg-white/95 backdrop-blur-md px-3 py-1 rounded-full text-xs font-semibold text-[#123B5D] flex items-center gap-1.5 shadow-sm">
+        <div className="absolute top-4 right-4 bg-white/95 backdrop-blur-md px-3 py-1 rounded-full text-xs font-semibold text-[#1E293B] flex items-center gap-1.5 shadow-sm">
           <ShieldCheck className="w-4 h-4 text-emerald-600" />
           <span>ONVER Verified Business</span>
         </div>
@@ -171,7 +171,7 @@ function BusinessStorefrontContent() {
 
       {/* 2. BUSINESS IDENTITY PROFILE CARD */}
       <div className="max-w-5xl mx-auto px-4 sm:px-6 -mt-20 relative z-10 space-y-8">
-        <div className="bg-white rounded-2xl p-6 sm:p-8 shadow-card border border-[#E5E7EB] space-y-6">
+        <div className="bg-white rounded-2xl p-6 sm:p-8 shadow-card border border-[#E7E2D8] space-y-6">
           <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
             
             <div className="flex items-center gap-4 sm:gap-6">
@@ -183,10 +183,10 @@ function BusinessStorefrontContent() {
                 />
               </div>
               <div className="space-y-1">
-                <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#2563EB] bg-blue-50 px-2.5 py-0.5 rounded">
+                <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#D97706] bg-amber-50 px-2.5 py-0.5 rounded">
                   {business.category}
                 </div>
-                <h1 className="text-2xl sm:text-3xl font-bold text-[#123B5D] leading-tight">
+                <h1 className="text-2xl sm:text-3xl font-bold text-[#1E293B] leading-tight">
                   {business.name}
                 </h1>
                 <p className="text-xs sm:text-sm text-[#64748B] flex items-center gap-1">
@@ -200,16 +200,16 @@ function BusinessStorefrontContent() {
             <div className="flex items-center gap-2 self-stretch sm:self-auto">
               <button
                 onClick={() => setShowQrStandeeModal(true)}
-                className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-xl border border-[#E5E7EB] bg-[#F8FAFC] hover:bg-slate-100 text-xs font-semibold text-[#123B5D] shadow-sm transition-all"
+                className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-xl border border-[#E7E2D8] bg-[#FAF7F2] hover:bg-slate-100 text-xs font-semibold text-[#1E293B] shadow-sm transition-all"
                 title="View QR Identity Standee"
               >
-                <QrCode className="w-4 h-4 text-[#2563EB]" />
+                <QrCode className="w-4 h-4 text-[#D97706]" />
                 <span>QR Standee</span>
               </button>
 
               <button
                 onClick={handleShare}
-                className="p-2.5 rounded-xl border border-[#E5E7EB] bg-[#F8FAFC] hover:bg-slate-100 text-[#123B5D] transition-all"
+                className="p-2.5 rounded-xl border border-[#E7E2D8] bg-[#FAF7F2] hover:bg-slate-100 text-[#1E293B] transition-all"
                 title="Share Storefront"
               >
                 <Share2 className="w-4 h-4" />
@@ -220,7 +220,7 @@ function BusinessStorefrontContent() {
 
           {/* Tagline & Description */}
           <div className="pt-2 border-t border-slate-100 space-y-2">
-            <p className="text-sm sm:text-base font-semibold text-[#123B5D]">
+            <p className="text-sm sm:text-base font-semibold text-[#1E293B]">
               {business.tagline}
             </p>
             <p className="text-xs sm:text-sm text-[#64748B] leading-relaxed">
@@ -233,9 +233,9 @@ function BusinessStorefrontContent() {
             {business.phone && (
               <a
                 href={`tel:${business.phone}`}
-                className="flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-slate-50 border border-slate-200 text-[#123B5D] hover:bg-slate-100 text-xs font-semibold transition-all"
+                className="flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-slate-50 border border-slate-200 text-[#1E293B] hover:bg-slate-100 text-xs font-semibold transition-all"
               >
-                <Phone className="w-4 h-4 text-blue-600" />
+                <Phone className="w-4 h-4 text-amber-600" />
                 <span>Call Business</span>
               </a>
             )}
@@ -254,7 +254,7 @@ function BusinessStorefrontContent() {
 
             <button
               onClick={() => handleOpenEnquiry()}
-              className="flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-[#2563EB] text-white hover:bg-[#1D4ED8] text-xs font-semibold shadow-soft transition-all"
+              className="flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-[#D97706] text-white hover:bg-[#B45309] text-xs font-semibold shadow-soft transition-all"
             >
               <Send className="w-4 h-4" />
               <span>Send Enquiry</span>
@@ -264,7 +264,7 @@ function BusinessStorefrontContent() {
               href={`https://maps.google.com/?q=${encodeURIComponent(`${business.name} ${business.addressLine} ${business.city} ${business.state}`)}`}
               target="_blank"
               rel="noreferrer"
-              className="flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-slate-50 border border-slate-200 text-[#123B5D] hover:bg-slate-100 text-xs font-semibold transition-all"
+              className="flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-slate-50 border border-slate-200 text-[#1E293B] hover:bg-slate-100 text-xs font-semibold transition-all"
             >
               <MapPin className="w-4 h-4 text-rose-500" />
               <span>Directions</span>
@@ -289,7 +289,7 @@ function BusinessStorefrontContent() {
         <div className="space-y-6">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
-              <h2 className="text-xl sm:text-2xl font-bold text-[#123B5D]">
+              <h2 className="text-xl sm:text-2xl font-bold text-[#1E293B]">
                 Catalogue & Offerings
               </h2>
               <p className="text-xs text-[#64748B]">
@@ -298,13 +298,13 @@ function BusinessStorefrontContent() {
             </div>
 
             {/* Filter Pills */}
-            <div className="flex items-center gap-1.5 bg-white p-1 rounded-lg border border-[#E5E7EB] text-xs">
+            <div className="flex items-center gap-1.5 bg-white p-1 rounded-lg border border-[#E7E2D8] text-xs">
               <button
                 onClick={() => setSelectedType('all')}
                 className={`px-3 py-1.5 rounded-md font-medium transition-all ${
                   selectedType === 'all'
-                    ? 'bg-[#123B5D] text-white shadow-sm'
-                    : 'text-[#64748B] hover:text-[#123B5D]'
+                    ? 'bg-[#1E293B] text-white shadow-sm'
+                    : 'text-[#64748B] hover:text-[#1E293B]'
                 }`}
               >
                 All ({catalogue.length})
@@ -313,8 +313,8 @@ function BusinessStorefrontContent() {
                 onClick={() => setSelectedType('product')}
                 className={`px-3 py-1.5 rounded-md font-medium transition-all ${
                   selectedType === 'product'
-                    ? 'bg-[#123B5D] text-white shadow-sm'
-                    : 'text-[#64748B] hover:text-[#123B5D]'
+                    ? 'bg-[#1E293B] text-white shadow-sm'
+                    : 'text-[#64748B] hover:text-[#1E293B]'
                 }`}
               >
                 Products
@@ -323,8 +323,8 @@ function BusinessStorefrontContent() {
                 onClick={() => setSelectedType('service')}
                 className={`px-3 py-1.5 rounded-md font-medium transition-all ${
                   selectedType === 'service'
-                    ? 'bg-[#123B5D] text-white shadow-sm'
-                    : 'text-[#64748B] hover:text-[#123B5D]'
+                    ? 'bg-[#1E293B] text-white shadow-sm'
+                    : 'text-[#64748B] hover:text-[#1E293B]'
                 }`}
               >
                 Services
@@ -338,7 +338,7 @@ function BusinessStorefrontContent() {
               {filteredCatalogue.map((item) => (
                 <div
                   key={item.id}
-                  className="bg-white rounded-xl overflow-hidden border border-[#E5E7EB] shadow-soft hover:shadow-card transition-all flex flex-col justify-between"
+                  className="bg-white rounded-xl overflow-hidden border border-[#E7E2D8] shadow-soft hover:shadow-card transition-all flex flex-col justify-between"
                 >
                   <div>
                     {item.imageUrl && (
@@ -348,7 +348,7 @@ function BusinessStorefrontContent() {
                           alt={item.name}
                           className="w-full h-full object-cover hover:scale-105 transition-transform duration-300"
                         />
-                        <span className="absolute top-2.5 left-2.5 bg-white/90 backdrop-blur-sm text-[10px] font-bold uppercase tracking-wider text-[#123B5D] px-2 py-0.5 rounded">
+                        <span className="absolute top-2.5 left-2.5 bg-white/90 backdrop-blur-sm text-[10px] font-bold uppercase tracking-wider text-[#1E293B] px-2 py-0.5 rounded">
                           {item.itemType}
                         </span>
                       </div>
@@ -356,7 +356,7 @@ function BusinessStorefrontContent() {
 
                     <div className="p-5 space-y-2">
                       <div className="flex items-start justify-between gap-2">
-                        <h3 className="font-bold text-[#123B5D] text-sm leading-snug">
+                        <h3 className="font-bold text-[#1E293B] text-sm leading-snug">
                           {item.name}
                         </h3>
                       </div>
@@ -370,11 +370,11 @@ function BusinessStorefrontContent() {
                     <div className="pt-3 border-t border-slate-100 flex items-center justify-between">
                       <div>
                         {item.isPriceOnRequest || !item.price ? (
-                          <span className="text-xs font-semibold text-[#2563EB]">
+                          <span className="text-xs font-semibold text-[#D97706]">
                             Price on Request
                           </span>
                         ) : (
-                          <span className="text-sm font-bold text-[#123B5D]">
+                          <span className="text-sm font-bold text-[#1E293B]">
                             {formatINR(item.price)}
                           </span>
                         )}
@@ -382,7 +382,7 @@ function BusinessStorefrontContent() {
 
                       <button
                         onClick={() => handleOpenEnquiry(item)}
-                        className="px-3 py-1.5 rounded-lg bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs font-semibold transition-all shadow-soft"
+                        className="px-3 py-1.5 rounded-lg bg-[#D97706] hover:bg-[#B45309] text-white text-xs font-semibold transition-all shadow-soft"
                       >
                         Enquire
                       </button>
@@ -392,22 +392,22 @@ function BusinessStorefrontContent() {
               ))}
             </div>
           ) : (
-            <div className="bg-white rounded-xl p-10 text-center border border-[#E5E7EB] space-y-2">
+            <div className="bg-white rounded-xl p-10 text-center border border-[#E7E2D8] space-y-2">
               <ShoppingBag className="w-8 h-8 text-slate-300 mx-auto" />
-              <p className="text-sm font-semibold text-[#123B5D]">No catalogue items found</p>
+              <p className="text-sm font-semibold text-[#1E293B]">No catalogue items found</p>
               <p className="text-xs text-[#64748B]">Items in this category will be updated shortly.</p>
             </div>
           )}
         </div>
 
         {/* 4. FOOTER STOREFRONT BADGE */}
-        <div className="bg-white rounded-xl p-6 border border-[#E5E7EB] flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#64748B]">
+        <div className="bg-white rounded-xl p-6 border border-[#E7E2D8] flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#64748B]">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-lg bg-[#123B5D] text-white flex items-center justify-center font-bold text-xs">
+            <div className="w-10 h-10 rounded-lg bg-[#1E293B] text-white flex items-center justify-center font-bold text-xs">
               ONVER
             </div>
             <div>
-              <p className="font-bold text-[#123B5D]">Verified ONVER Digital Storefront</p>
+              <p className="font-bold text-[#1E293B]">Verified ONVER Digital Storefront</p>
               <p className="text-[11px] text-slate-500">
                 A Digital Identity for Every Business • North-East India Network
               </p>
@@ -415,7 +415,7 @@ function BusinessStorefrontContent() {
           </div>
           <Link
             href="/register"
-            className="text-[#2563EB] font-semibold hover:underline flex items-center gap-1"
+            className="text-[#D97706] font-semibold hover:underline flex items-center gap-1"
           >
             Register your own business on ONVER <ChevronRight className="w-3.5 h-3.5" />
           </Link>
@@ -434,15 +434,15 @@ function BusinessStorefrontContent() {
             </button>
 
             <div>
-              <span className="text-[11px] font-bold uppercase tracking-wider text-[#2563EB]">
+              <span className="text-[11px] font-bold uppercase tracking-wider text-[#D97706]">
                 Customer Enquiry
               </span>
-              <h3 className="text-xl font-bold text-[#123B5D] mt-0.5">
+              <h3 className="text-xl font-bold text-[#1E293B] mt-0.5">
                 Contact {business.name}
               </h3>
               {selectedItemForEnquiry && (
                 <p className="text-xs text-slate-500 mt-1">
-                  Inquiring about: <strong className="text-[#123B5D]">{selectedItemForEnquiry.name}</strong>
+                  Inquiring about: <strong className="text-[#1E293B]">{selectedItemForEnquiry.name}</strong>
                 </p>
               )}
             </div>
@@ -458,7 +458,7 @@ function BusinessStorefrontContent() {
             ) : (
               <form onSubmit={handleSubmitEnquiry} className="space-y-4">
                 <div>
-                  <label className="block text-xs font-semibold text-[#123B5D] mb-1">
+                  <label className="block text-xs font-semibold text-[#1E293B] mb-1">
                     Your Full Name *
                   </label>
                   <input
@@ -467,13 +467,13 @@ function BusinessStorefrontContent() {
                     placeholder="e.g. Rahul Sharma"
                     value={customerName}
                     onChange={(e) => setCustomerName(e.target.value)}
-                    className="w-full px-3.5 py-2 rounded-lg border border-[#E5E7EB] text-sm focus:outline-none focus:border-[#2563EB]"
+                    className="w-full px-3.5 py-2 rounded-lg border border-[#E7E2D8] text-sm focus:outline-none focus:border-[#D97706]"
                   />
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
-                    <label className="block text-xs font-semibold text-[#123B5D] mb-1">
+                    <label className="block text-xs font-semibold text-[#1E293B] mb-1">
                       Email Address *
                     </label>
                     <input
@@ -482,11 +482,11 @@ function BusinessStorefrontContent() {
                       placeholder="name@example.com"
                       value={customerEmail}
                       onChange={(e) => setCustomerEmail(e.target.value)}
-                      className="w-full px-3.5 py-2 rounded-lg border border-[#E5E7EB] text-sm focus:outline-none focus:border-[#2563EB]"
+                      className="w-full px-3.5 py-2 rounded-lg border border-[#E7E2D8] text-sm focus:outline-none focus:border-[#D97706]"
                     />
                   </div>
                   <div>
-                    <label className="block text-xs font-semibold text-[#123B5D] mb-1">
+                    <label className="block text-xs font-semibold text-[#1E293B] mb-1">
                       Phone / WhatsApp (Optional)
                     </label>
                     <input
@@ -494,13 +494,13 @@ function BusinessStorefrontContent() {
                       placeholder="+91 98765 43210"
                       value={customerPhone}
                       onChange={(e) => setCustomerPhone(e.target.value)}
-                      className="w-full px-3.5 py-2 rounded-lg border border-[#E5E7EB] text-sm focus:outline-none focus:border-[#2563EB]"
+                      className="w-full px-3.5 py-2 rounded-lg border border-[#E7E2D8] text-sm focus:outline-none focus:border-[#D97706]"
                     />
                   </div>
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-[#123B5D] mb-1">
+                  <label className="block text-xs font-semibold text-[#1E293B] mb-1">
                     Message / Requirement *
                   </label>
                   <textarea
@@ -508,14 +508,14 @@ function BusinessStorefrontContent() {
                     required
                     value={message}
                     onChange={(e) => setMessage(e.target.value)}
-                    className="w-full px-3.5 py-2 rounded-lg border border-[#E5E7EB] text-sm focus:outline-none focus:border-[#2563EB]"
+                    className="w-full px-3.5 py-2 rounded-lg border border-[#E7E2D8] text-sm focus:outline-none focus:border-[#D97706]"
                   />
                 </div>
 
                 <div className="pt-2">
                   <button
                     type="submit"
-                    className="w-full py-3 px-4 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-semibold text-sm shadow-soft transition-all"
+                    className="w-full py-3 px-4 rounded-xl bg-[#D97706] hover:bg-[#B45309] text-white font-semibold text-sm shadow-soft transition-all"
                   >
                     Send Direct Enquiry
                   </button>
@@ -538,30 +538,30 @@ function BusinessStorefrontContent() {
             </button>
 
             <div>
-              <span className="text-[10px] font-bold uppercase tracking-wider text-[#2563EB]">
+              <span className="text-[10px] font-bold uppercase tracking-wider text-[#D97706]">
                 ONVER Digital QR Standee
               </span>
-              <h3 className="text-lg font-bold text-[#123B5D] mt-0.5">
+              <h3 className="text-lg font-bold text-[#1E293B] mt-0.5">
                 {business.name}
               </h3>
               <p className="text-xs text-[#64748B]">Scan with any camera or scanner</p>
             </div>
 
             {/* Rendered QR Code */}
-            <div className="p-4 bg-[#F8FAFC] rounded-xl border border-[#E5E7EB] inline-block shadow-inner">
+            <div className="p-4 bg-[#FAF7F2] rounded-xl border border-[#E7E2D8] inline-block shadow-inner">
               {qrSvg ? (
                 <div
                   className="w-48 h-48 mx-auto"
                   dangerouslySetInnerHTML={{ __html: qrSvg }}
                 />
               ) : (
-                <QrCode className="w-48 h-48 mx-auto text-[#123B5D]" />
+                <QrCode className="w-48 h-48 mx-auto text-[#1E293B]" />
               )}
             </div>
 
             <div className="space-y-1 text-xs text-[#64748B]">
-              <p className="font-semibold text-[#123B5D]">Target URL:</p>
-              <p className="text-[11px] text-blue-600 break-all font-mono">
+              <p className="font-semibold text-[#1E293B]">Target URL:</p>
+              <p className="text-[11px] text-amber-600 break-all font-mono">
                 onver.in/b/{business.slug}
               </p>
               <p className="text-[11px] text-emerald-600 font-semibold pt-1">
@@ -572,13 +572,13 @@ function BusinessStorefrontContent() {
             <div className="pt-2 flex gap-2">
               <button
                 onClick={() => window.print()}
-                className="flex-1 py-2 px-3 rounded-lg bg-[#123B5D] text-white text-xs font-semibold hover:bg-[#1B4F72]"
+                className="flex-1 py-2 px-3 rounded-lg bg-[#1E293B] text-white text-xs font-semibold hover:bg-[#334155]"
               >
                 Print Standee Artwork
               </button>
               <button
                 onClick={() => setShowQrStandeeModal(false)}
-                className="py-2 px-4 rounded-lg border border-[#E5E7EB] text-xs font-semibold text-[#123B5D]"
+                className="py-2 px-4 rounded-lg border border-[#E7E2D8] text-xs font-semibold text-[#1E293B]"
               >
                 Close
               </button>

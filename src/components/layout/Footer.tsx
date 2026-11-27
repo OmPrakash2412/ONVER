@@ -116,7 +116,7 @@ export const Footer: React.FC = () => {
                 </Link>
               </li>
               <li className="pt-2">
-                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-blue-900/60 text-amber-200 text-xs border border-blue-400/20">
+                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-white/10 text-amber-200 text-xs border border-amber-400/30">
                   <Shield className="w-3 h-3 text-emerald-400" />
                   <span>20% Fair Marketplace Model</span>
                 </span>
