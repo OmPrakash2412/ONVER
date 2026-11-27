@@ -10,17 +10,17 @@ const config: Config = {
     extend: {
       colors: {
         brand: {
-          navy: "#123B5D",
-          "navy-light": "#1B4F72",
-          "navy-dark": "#0B253A",
-          blue: "#2563EB",
-          "blue-hover": "#1D4ED8",
-          "blue-light": "#EFF6FF",
-          "blue-subtle": "#DBEAFE",
-          surface: "#F8FAFC",
+          navy: "#1E293B",
+          "navy-light": "#334155",
+          "navy-dark": "#111827",
+          blue: "#D97706",
+          "blue-hover": "#B45309",
+          "blue-light": "#FFFBEB",
+          "blue-subtle": "#FEF3C7",
+          surface: "#FAF7F2",
           slate: "#64748B",
           dark: "#111827",
-          border: "#E5E7EB",
+          border: "#E7E2D8",
         },
       },
       fontFamily: {

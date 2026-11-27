@@ -18,12 +18,12 @@ export function AuthShell({ title, subtitle, children, footer }: AuthShellProps)
             <Logo size="md" showTagline={false} />
           </Link>
           <div className="space-y-1">
-            <h1 className="text-xl font-semibold text-[#173B5D] tracking-tight">{title}</h1>
+            <h1 className="text-xl font-semibold text-[#1E293B] tracking-tight">{title}</h1>
             {subtitle && <p className="text-xs text-[#64748B] leading-relaxed">{subtitle}</p>}
           </div>
         </div>
 
-        <div className="bg-white border border-[#E5E7EB] rounded-xl p-6 sm:p-7">
+        <div className="bg-white border border-[#E7E2D8] rounded-xl p-6 sm:p-7">
           {children}
         </div>
 

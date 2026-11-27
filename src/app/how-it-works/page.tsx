@@ -3,17 +3,17 @@ import Link from 'next/link';
 
 export default function HowItWorksPage() {
   return (
-    <div className="bg-[#F8FAFC] min-h-screen py-16">
+    <div className="bg-[#FAF7F2] min-h-screen py-16">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
         <div className="text-center space-y-3">
-          <span className="text-xs font-bold uppercase tracking-wider text-[#2563EB]">End-to-End Walkthrough</span>
-          <h1 className="text-3xl sm:text-4xl font-bold text-[#123B5D]">How ONVER Works</h1>
+          <span className="text-xs font-bold uppercase tracking-wider text-[#D97706]">End-to-End Walkthrough</span>
+          <h1 className="text-3xl sm:text-4xl font-bold text-[#1E293B]">How ONVER Works</h1>
           <p className="text-sm text-[#64748B]">A simple, transparent journey for both business owners and student partners.</p>
         </div>
 
         {/* For Business Owners */}
-        <div className="bg-white rounded-2xl p-8 border border-[#E5E7EB] shadow-soft space-y-6">
-          <h2 className="text-xl font-bold text-[#123B5D]">For Business Owners</h2>
+        <div className="bg-white rounded-2xl p-8 border border-[#E7E2D8] shadow-soft space-y-6">
+          <h2 className="text-xl font-bold text-[#1E293B]">For Business Owners</h2>
           <div className="space-y-4">
             {[
               { num: '1', title: 'Register your Business', desc: 'Provide name, category, location, and photos via our guided 7-step onboarding flow.' },
@@ -23,11 +23,11 @@ export default function HowItWorksPage() {
               { num: '5', title: 'Review Deliverables & Go Live', desc: 'Review student submissions, request revisions if needed, and approve completion with 1 tap.' },
             ].map((step, idx) => (
               <div key={idx} className="flex items-start gap-4">
-                <span className="w-7 h-7 rounded-full bg-blue-100 text-[#2563EB] flex items-center justify-center font-bold text-xs flex-shrink-0">
+                <span className="w-7 h-7 rounded-full bg-amber-100 text-[#D97706] flex items-center justify-center font-bold text-xs flex-shrink-0">
                   {step.num}
                 </span>
                 <div>
-                  <h4 className="text-sm font-bold text-[#123B5D]">{step.title}</h4>
+                  <h4 className="text-sm font-bold text-[#1E293B]">{step.title}</h4>
                   <p className="text-xs text-[#64748B] mt-0.5">{step.desc}</p>
                 </div>
               </div>
@@ -36,8 +36,8 @@ export default function HowItWorksPage() {
         </div>
 
         {/* For Students */}
-        <div className="bg-white rounded-2xl p-8 border border-[#E5E7EB] shadow-soft space-y-6">
-          <h2 className="text-xl font-bold text-[#123B5D]">For Student Digital Partners</h2>
+        <div className="bg-white rounded-2xl p-8 border border-[#E7E2D8] shadow-soft space-y-6">
+          <h2 className="text-xl font-bold text-[#1E293B]">For Student Digital Partners</h2>
           <div className="space-y-4">
             {[
               { num: '1', title: 'Create Profile & Upload Verification', desc: 'Add your college, course, skills, portfolio links, and student ID verification document.' },
@@ -50,7 +50,7 @@ export default function HowItWorksPage() {
                   {step.num}
                 </span>
                 <div>
-                  <h4 className="text-sm font-bold text-[#123B5D]">{step.title}</h4>
+                  <h4 className="text-sm font-bold text-[#1E293B]">{step.title}</h4>
                   <p className="text-xs text-[#64748B] mt-0.5">{step.desc}</p>
                 </div>
               </div>

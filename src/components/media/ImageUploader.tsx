@@ -129,7 +129,7 @@ export function ImageUploader({
             <button
               type="button"
               onClick={() => inputRef.current?.click()}
-              className="text-[#2563EB] hover:underline inline-flex items-center gap-1"
+              className="text-[#D97706] hover:underline inline-flex items-center gap-1"
             >
               <RefreshCw className="w-3 h-3" />
               <span>Replace</span>
@@ -159,16 +159,16 @@ export function ImageUploader({
       />
 
       {value ? (
-        <div className={`relative w-full ${aspectClass} rounded-lg border border-[#E5E7EB] overflow-hidden bg-slate-50`}>
+        <div className={`relative w-full ${aspectClass} rounded-lg border border-[#E7E2D8] overflow-hidden bg-slate-50`}>
           <SafeImage src={value} alt={label} className="w-full h-full object-cover" />
         </div>
       ) : (
         <button
           type="button"
           onClick={() => inputRef.current?.click()}
-          className={`w-full ${aspectClass} rounded-lg border border-dashed border-[#CBD5E1] bg-[#F8FAFC] hover:border-[#2563EB] hover:bg-[#EFF6FF]/40 transition-colors flex flex-col items-center justify-center gap-1.5 text-[#64748B] px-3`}
+          className={`w-full ${aspectClass} rounded-lg border border-dashed border-[#CBD5E1] bg-[#FAF7F2] hover:border-[#D97706] hover:bg-[#FFFBEB]/40 transition-colors flex flex-col items-center justify-center gap-1.5 text-[#64748B] px-3`}
         >
-          <div className="w-8 h-8 rounded-full bg-white border border-[#E5E7EB] flex items-center justify-center text-[#2563EB]">
+          <div className="w-8 h-8 rounded-full bg-white border border-[#E7E2D8] flex items-center justify-center text-[#D97706]">
             {progress !== null ? <Upload className="w-4 h-4 animate-pulse" /> : <ImageIcon className="w-4 h-4" />}
           </div>
           <span className="font-medium text-[#111827]">Click to upload image</span>
@@ -179,7 +179,7 @@ export function ImageUploader({
       {progress !== null && (
         <div className="w-full h-1.5 bg-slate-100 rounded-full overflow-hidden">
           <div
-            className="h-full bg-[#2563EB] transition-all duration-200"
+            className="h-full bg-[#D97706] transition-all duration-200"
             style={{ width: `${progress}%` }}
           />
         </div>

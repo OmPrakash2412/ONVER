@@ -56,7 +56,7 @@ export default function ResetPasswordPage() {
       title="Set a new password"
       subtitle="Choose a strong password for your ONVER account."
       footer={
-        <Link href="/login" className="text-[#2563EB] font-medium hover:underline">
+        <Link href="/login" className="text-[#D97706] font-medium hover:underline">
           Back to sign in
         </Link>
       }
@@ -80,7 +80,7 @@ export default function ResetPasswordPage() {
               placeholder="Min. 8 chars, uppercase, lowercase & number"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              className="w-full px-3 py-2 pr-9 rounded-lg border border-[#E5E7EB] text-[#111827] focus:outline-none focus:border-[#2563EB]"
+              className="w-full px-3 py-2 pr-9 rounded-lg border border-[#E7E2D8] text-[#111827] focus:outline-none focus:border-[#D97706]"
             />
             <button
               type="button"
@@ -104,14 +104,14 @@ export default function ResetPasswordPage() {
             placeholder="Re-enter your new password"
             value={confirmPassword}
             onChange={(e) => setConfirmPassword(e.target.value)}
-            className="w-full px-3 py-2 rounded-lg border border-[#E5E7EB] text-[#111827] focus:outline-none focus:border-[#2563EB]"
+            className="w-full px-3 py-2 rounded-lg border border-[#E7E2D8] text-[#111827] focus:outline-none focus:border-[#D97706]"
           />
         </div>
 
         <button
           type="submit"
           disabled={isSubmitting}
-          className="w-full py-2.5 px-4 rounded-lg bg-[#2563EB] hover:bg-[#1D4ED8] disabled:opacity-60 text-white font-medium transition-colors"
+          className="w-full py-2.5 px-4 rounded-lg bg-[#D97706] hover:bg-[#B45309] disabled:opacity-60 text-white font-medium transition-colors"
         >
           {isSubmitting ? 'Updating password...' : 'Update password'}
         </button>

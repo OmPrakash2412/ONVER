@@ -25,17 +25,17 @@ export default function FAQPage() {
   ];
 
   return (
-    <div className="bg-[#F8FAFC] min-h-screen py-16">
+    <div className="bg-[#FAF7F2] min-h-screen py-16">
       <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
         <div className="text-center space-y-2">
-          <span className="text-xs font-bold uppercase tracking-wider text-[#2563EB]">Help Center</span>
-          <h1 className="text-3xl font-bold text-[#123B5D]">Frequently Asked Questions</h1>
+          <span className="text-xs font-bold uppercase tracking-wider text-[#D97706]">Help Center</span>
+          <h1 className="text-3xl font-bold text-[#1E293B]">Frequently Asked Questions</h1>
         </div>
 
         <div className="space-y-4">
           {faqs.map((faq, idx) => (
-            <div key={idx} className="bg-white rounded-xl p-6 border border-[#E5E7EB] shadow-soft space-y-2">
-              <h3 className="text-sm font-bold text-[#123B5D]">{faq.q}</h3>
+            <div key={idx} className="bg-white rounded-xl p-6 border border-[#E7E2D8] shadow-soft space-y-2">
+              <h3 className="text-sm font-bold text-[#1E293B]">{faq.q}</h3>
               <p className="text-xs text-[#64748B] leading-relaxed">{faq.a}</p>
             </div>
           ))}

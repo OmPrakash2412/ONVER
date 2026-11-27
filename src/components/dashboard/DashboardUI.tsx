@@ -9,7 +9,7 @@ const TONE_CLASSES: Record<BadgeTone, string> = {
   success: 'bg-emerald-50 text-emerald-700 border-emerald-200',
   warning: 'bg-amber-50 text-amber-700 border-amber-200',
   danger: 'bg-rose-50 text-rose-700 border-rose-200',
-  info: 'bg-blue-50 text-[#2563EB] border-blue-200',
+  info: 'bg-amber-50 text-[#D97706] border-amber-200',
   neutral: 'bg-slate-100 text-slate-600 border-slate-200',
 };
 
@@ -50,7 +50,7 @@ export function EmptyState({
   action?: React.ReactNode;
 }) {
   return (
-    <div className="bg-white rounded-xl border border-[#E5E7EB] p-10 text-center">
+    <div className="bg-white rounded-xl border border-[#E7E2D8] p-10 text-center">
       <Icon className="w-8 h-8 text-slate-300 mx-auto mb-3" />
       <p className="text-sm font-medium text-[#111827]">{title}</p>
       {description && <p className="text-xs text-[#64748B] mt-1 max-w-sm mx-auto">{description}</p>}
@@ -81,9 +81,9 @@ export function Modal({
       <div
         role="dialog"
         aria-modal="true"
-        className={`bg-white rounded-xl border border-[#E5E7EB] shadow-lg w-full ${maxWidth} overflow-hidden`}
+        className={`bg-white rounded-xl border border-[#E7E2D8] shadow-lg w-full ${maxWidth} overflow-hidden`}
       >
-        <div className="flex items-start justify-between px-5 py-4 border-b border-[#E5E7EB]">
+        <div className="flex items-start justify-between px-5 py-4 border-b border-[#E7E2D8]">
           <div>
             <h3 className="text-sm font-semibold text-[#111827]">{title}</h3>
             {subtitle && <p className="text-xs text-[#64748B] mt-0.5">{subtitle}</p>}

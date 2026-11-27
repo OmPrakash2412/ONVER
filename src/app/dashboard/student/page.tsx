@@ -76,9 +76,9 @@ export default function StudentDashboardPage() {
 
   if (isLoading || !student) {
     return (
-      <div className="min-h-screen bg-[#F8FAFC] flex items-center justify-center p-8 text-xs text-[#64748B]">
+      <div className="min-h-screen bg-[#FAF7F2] flex items-center justify-center p-8 text-xs text-[#64748B]">
         <div className="text-center space-y-2">
-          <div className="w-6 h-6 border-2 border-[#2563EB] border-t-transparent rounded-full animate-spin mx-auto" />
+          <div className="w-6 h-6 border-2 border-[#D97706] border-t-transparent rounded-full animate-spin mx-auto" />
           <p>Loading student workspace...</p>
         </div>
       </div>
@@ -197,7 +197,7 @@ export default function StudentDashboardPage() {
         <button
           type="button"
           onClick={() => setActiveNav('find')}
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#2563EB] text-white text-xs font-medium hover:bg-[#1D4ED8]"
+          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#D97706] text-white text-xs font-medium hover:bg-[#B45309]"
         >
           <Search className="w-3.5 h-3.5" />
           <span className="hidden sm:inline">Find Projects</span>
@@ -205,7 +205,7 @@ export default function StudentDashboardPage() {
       }
     >
       {statusMessage && (
-        <div className="mb-5 px-4 py-2.5 rounded-lg bg-white border border-[#E5E7EB] text-xs text-[#111827] flex items-center justify-between">
+        <div className="mb-5 px-4 py-2.5 rounded-lg bg-white border border-[#E7E2D8] text-xs text-[#111827] flex items-center justify-between">
           <span>{statusMessage}</span>
           <button
             type="button"
@@ -268,7 +268,7 @@ export default function StudentDashboardPage() {
             ]}
           />
 
-          <div className="bg-white rounded-xl border border-[#E5E7EB] p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="bg-white rounded-xl border border-[#E7E2D8] p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div className="space-y-1">
               <div className="flex items-center gap-2.5">
                 <h2 className="text-base font-semibold text-[#111827]">{student.fullName}</h2>
@@ -288,7 +288,7 @@ export default function StudentDashboardPage() {
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-            <div className="bg-white rounded-xl border border-[#E5E7EB] p-4 flex items-center justify-between">
+            <div className="bg-white rounded-xl border border-[#E7E2D8] p-4 flex items-center justify-between">
               <div>
                 <p className="text-xs text-[#64748B]">Available Projects</p>
                 <p className="text-xl font-semibold text-[#111827] mt-0.5">{openProjects.length}</p>
@@ -296,13 +296,13 @@ export default function StudentDashboardPage() {
               <button
                 type="button"
                 onClick={() => setActiveNav('find')}
-                className="text-xs font-medium text-[#2563EB] hover:underline"
+                className="text-xs font-medium text-[#D97706] hover:underline"
               >
                 Browse
               </button>
             </div>
 
-            <div className="bg-white rounded-xl border border-[#E5E7EB] p-4 flex items-center justify-between">
+            <div className="bg-white rounded-xl border border-[#E7E2D8] p-4 flex items-center justify-between">
               <div>
                 <p className="text-xs text-[#64748B]">Active Projects</p>
                 <p className="text-xl font-semibold text-[#111827] mt-0.5">{activeWorkProjects.length}</p>
@@ -310,13 +310,13 @@ export default function StudentDashboardPage() {
               <button
                 type="button"
                 onClick={() => setActiveNav('active')}
-                className="text-xs font-medium text-[#2563EB] hover:underline"
+                className="text-xs font-medium text-[#D97706] hover:underline"
               >
                 Open
               </button>
             </div>
 
-            <div className="bg-white rounded-xl border border-[#E5E7EB] p-4 flex items-center justify-between">
+            <div className="bg-white rounded-xl border border-[#E7E2D8] p-4 flex items-center justify-between">
               <div>
                 <p className="text-xs text-[#64748B]">Pending Submissions</p>
                 <p className="text-xl font-semibold text-[#111827] mt-0.5">{pendingSubmissions}</p>
@@ -324,27 +324,27 @@ export default function StudentDashboardPage() {
               <button
                 type="button"
                 onClick={() => setActiveNav('active')}
-                className="text-xs font-medium text-[#2563EB] hover:underline"
+                className="text-xs font-medium text-[#D97706] hover:underline"
               >
                 Submit
               </button>
             </div>
           </div>
 
-          <div className="bg-white rounded-xl border border-[#E5E7EB]">
-            <div className="px-5 py-3.5 border-b border-[#E5E7EB] flex items-center justify-between">
+          <div className="bg-white rounded-xl border border-[#E7E2D8]">
+            <div className="px-5 py-3.5 border-b border-[#E7E2D8] flex items-center justify-between">
               <h3 className="text-sm font-semibold text-[#111827]">Recent Activity</h3>
               <button
                 type="button"
                 onClick={() => setActiveNav('active')}
-                className="text-xs font-medium text-[#2563EB] hover:underline"
+                className="text-xs font-medium text-[#D97706] hover:underline"
               >
                 View all
               </button>
             </div>
 
             {assignedProjects.length > 0 ? (
-              <div className="divide-y divide-[#E5E7EB]">
+              <div className="divide-y divide-[#E7E2D8]">
                 {assignedProjects.slice(0, 4).map((proj) => (
                   <div key={proj.id} className="p-4 flex items-center justify-between gap-3">
                     <div>
@@ -378,7 +378,7 @@ export default function StudentDashboardPage() {
               {openProjects.map((proj) => (
                 <div
                   key={proj.id}
-                  className="bg-white rounded-xl border border-[#E5E7EB] p-5 flex flex-col justify-between space-y-4"
+                  className="bg-white rounded-xl border border-[#E7E2D8] p-5 flex flex-col justify-between space-y-4"
                 >
                   <div className="space-y-2">
                     <div className="flex items-center justify-between gap-2">
@@ -390,7 +390,7 @@ export default function StudentDashboardPage() {
                     <p className="text-[11px] text-[#64748B]">Client: {proj.businessName}</p>
                   </div>
 
-                  <div className="pt-3 border-t border-[#E5E7EB] flex items-center justify-between text-xs">
+                  <div className="pt-3 border-t border-[#E7E2D8] flex items-center justify-between text-xs">
                     <span className="font-medium text-emerald-700">
                       Your share (80%): {formatINR(Math.round(proj.agreedPrice * 0.8))}
                     </span>
@@ -400,7 +400,7 @@ export default function StudentDashboardPage() {
                         setShowApplyModal(proj);
                         setProposedAmount(proj.agreedPrice.toString());
                       }}
-                      className="px-3.5 py-1.5 rounded-lg bg-[#2563EB] text-white font-medium hover:bg-[#1D4ED8]"
+                      className="px-3.5 py-1.5 rounded-lg bg-[#D97706] text-white font-medium hover:bg-[#B45309]"
                     >
                       Apply
                     </button>
@@ -423,7 +423,7 @@ export default function StudentDashboardPage() {
         <div className="space-y-4">
           <p className="text-xs text-[#64748B]">Proposals and assigned projects awaiting client scope approval.</p>
           {pendingApplications.length > 0 ? (
-            <div className="bg-white rounded-xl border border-[#E5E7EB] divide-y divide-[#E5E7EB]">
+            <div className="bg-white rounded-xl border border-[#E7E2D8] divide-y divide-[#E7E2D8]">
               {pendingApplications.map((proj) => (
                 <div key={proj.id} className="p-4 flex items-center justify-between gap-3 text-xs">
                   <div>
@@ -445,7 +445,7 @@ export default function StudentDashboardPage() {
                 <button
                   type="button"
                   onClick={() => setActiveNav('find')}
-                  className="px-4 py-2 rounded-lg bg-[#2563EB] text-white text-xs font-medium"
+                  className="px-4 py-2 rounded-lg bg-[#D97706] text-white text-xs font-medium"
                 >
                   Find Projects
                 </button>
@@ -460,8 +460,8 @@ export default function StudentDashboardPage() {
         <div className="space-y-5">
           {assignedProjects.length > 0 ? (
             assignedProjects.map((proj) => (
-              <div key={proj.id} className="bg-white rounded-xl border border-[#E5E7EB] p-5 space-y-5">
-                <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3 pb-4 border-b border-[#E5E7EB]">
+              <div key={proj.id} className="bg-white rounded-xl border border-[#E7E2D8] p-5 space-y-5">
+                <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3 pb-4 border-b border-[#E7E2D8]">
                   <div>
                     <p className="text-[11px] font-medium text-[#64748B]">{proj.serviceCategory}</p>
                     <h3 className="text-base font-semibold text-[#111827] mt-0.5">{proj.title}</h3>
@@ -473,19 +473,19 @@ export default function StudentDashboardPage() {
                 </div>
 
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
-                  <div className="p-3 rounded-lg bg-[#F8FAFC] border border-[#E5E7EB]">
+                  <div className="p-3 rounded-lg bg-[#FAF7F2] border border-[#E7E2D8]">
                     <span className="text-[#64748B]">Project Value</span>
                     <p className="font-semibold text-[#111827] mt-0.5">{formatINR(proj.agreedPrice)}</p>
                   </div>
-                  <div className="p-3 rounded-lg bg-[#F8FAFC] border border-[#E5E7EB]">
+                  <div className="p-3 rounded-lg bg-[#FAF7F2] border border-[#E7E2D8]">
                     <span className="text-[#64748B]">Your Share (80%)</span>
                     <p className="font-semibold text-[#111827] mt-0.5">{formatINR(proj.studentShare)}</p>
                   </div>
-                  <div className="p-3 rounded-lg bg-[#F8FAFC] border border-[#E5E7EB]">
+                  <div className="p-3 rounded-lg bg-[#FAF7F2] border border-[#E7E2D8]">
                     <span className="text-[#64748B]">Platform Fee (20%)</span>
                     <p className="font-semibold text-[#111827] mt-0.5">{formatINR(proj.platformFee)}</p>
                   </div>
-                  <div className="p-3 rounded-lg bg-[#F8FAFC] border border-[#E5E7EB]">
+                  <div className="p-3 rounded-lg bg-[#FAF7F2] border border-[#E7E2D8]">
                     <span className="text-[#64748B]">Quotation</span>
                     <p className="font-semibold text-[#111827] mt-0.5">
                       {proj.quotation?.isAccepted ? 'Approved' : 'Pending'}
@@ -496,7 +496,7 @@ export default function StudentDashboardPage() {
                 {proj.milestones.length > 0 && (
                   <div className="space-y-2">
                     <h4 className="text-xs font-semibold text-[#111827]">Milestones</h4>
-                    <div className="divide-y divide-[#E5E7EB] border border-[#E5E7EB] rounded-lg">
+                    <div className="divide-y divide-[#E7E2D8] border border-[#E7E2D8] rounded-lg">
                       {proj.milestones.map((ms) => (
                         <div
                           key={ms.id}
@@ -515,7 +515,7 @@ export default function StudentDashboardPage() {
                               <button
                                 type="button"
                                 onClick={() => setShowSubmitModal({ projectId: proj.id, milestoneId: ms.id })}
-                                className="px-3 py-1.5 rounded-lg bg-[#2563EB] text-white font-medium hover:bg-[#1D4ED8] inline-flex items-center gap-1"
+                                className="px-3 py-1.5 rounded-lg bg-[#D97706] text-white font-medium hover:bg-[#B45309] inline-flex items-center gap-1"
                               >
                                 <Upload className="w-3.5 h-3.5" />
                                 <span>Submit</span>
@@ -543,11 +543,11 @@ export default function StudentDashboardPage() {
                   </div>
                 )}
 
-                <div className="pt-3 border-t border-[#E5E7EB] flex flex-wrap items-center justify-between gap-2 text-xs">
+                <div className="pt-3 border-t border-[#E7E2D8] flex flex-wrap items-center justify-between gap-2 text-xs">
                   <button
                     type="button"
                     onClick={() => setSelectedProjectForChat(proj)}
-                    className="px-3 py-1.5 rounded-lg border border-[#E5E7EB] bg-white text-[#111827] font-medium hover:bg-slate-50 inline-flex items-center gap-1.5"
+                    className="px-3 py-1.5 rounded-lg border border-[#E7E2D8] bg-white text-[#111827] font-medium hover:bg-slate-50 inline-flex items-center gap-1.5"
                   >
                     <MessageSquare className="w-3.5 h-3.5 text-[#64748B]" />
                     <span>Messages ({proj.messages.length})</span>
@@ -557,7 +557,7 @@ export default function StudentDashboardPage() {
                     <button
                       type="button"
                       onClick={() => setShowSubmitModal({ projectId: proj.id })}
-                      className="px-3.5 py-1.5 rounded-lg bg-[#173B63] text-white font-medium hover:bg-[#123B5D] inline-flex items-center gap-1.5"
+                      className="px-3.5 py-1.5 rounded-lg bg-[#1E293B] text-white font-medium hover:bg-[#1E293B] inline-flex items-center gap-1.5"
                     >
                       <Plus className="w-3.5 h-3.5" />
                       <span>Submit Deliverable</span>
@@ -575,7 +575,7 @@ export default function StudentDashboardPage() {
                 <button
                   type="button"
                   onClick={() => setActiveNav('find')}
-                  className="px-4 py-2 rounded-lg bg-[#2563EB] text-white text-xs font-medium"
+                  className="px-4 py-2 rounded-lg bg-[#D97706] text-white text-xs font-medium"
                 >
                   Find Projects
                 </button>
@@ -587,7 +587,7 @@ export default function StudentDashboardPage() {
 
       {/* ================= PORTFOLIO ================= */}
       {activeNav === 'portfolio' && (
-        <div className="bg-white rounded-xl border border-[#E5E7EB] p-6 max-w-2xl space-y-5 text-xs">
+        <div className="bg-white rounded-xl border border-[#E7E2D8] p-6 max-w-2xl space-y-5 text-xs">
           <div className="flex items-start justify-between gap-3">
             <div>
               <h2 className="text-base font-semibold text-[#111827]">{student.fullName}</h2>
@@ -601,14 +601,14 @@ export default function StudentDashboardPage() {
             />
           </div>
 
-          <div className="pt-4 border-t border-[#E5E7EB] space-y-3">
+          <div className="pt-4 border-t border-[#E7E2D8] space-y-3">
             <div>
               <span className="text-[#64748B]">Skills</span>
               <div className="flex flex-wrap gap-1.5 mt-1.5">
                 {student.skills.map((s, i) => (
                   <span
                     key={i}
-                    className="px-2.5 py-1 rounded-md bg-[#F8FAFC] border border-[#E5E7EB] text-[#111827] font-medium"
+                    className="px-2.5 py-1 rounded-md bg-[#FAF7F2] border border-[#E7E2D8] text-[#111827] font-medium"
                   >
                     {s}
                   </span>
@@ -628,7 +628,7 @@ export default function StudentDashboardPage() {
                   href={student.portfolioUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="mt-1 text-[#2563EB] hover:underline flex items-center gap-1 font-medium"
+                  className="mt-1 text-[#D97706] hover:underline flex items-center gap-1 font-medium"
                 >
                   <span>{student.portfolioUrl}</span>
                   <ExternalLink className="w-3 h-3" />
@@ -637,7 +637,7 @@ export default function StudentDashboardPage() {
             )}
 
             {/* Profile & Portfolio Media Upload */}
-            <div className="pt-4 border-t border-[#E5E7EB] space-y-4">
+            <div className="pt-4 border-t border-[#E7E2D8] space-y-4">
               <div>
                 <h3 className="text-xs font-semibold text-[#111827]">Profile & Portfolio Media</h3>
                 <p className="text-[11px] text-[#64748B]">Upload your profile photo and featured project screenshot.</p>
@@ -676,28 +676,28 @@ export default function StudentDashboardPage() {
       {activeNav === 'earnings' && (
         <div className="space-y-5">
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-            <div className="bg-white rounded-xl border border-[#E5E7EB] p-4">
+            <div className="bg-white rounded-xl border border-[#E7E2D8] p-4">
               <p className="text-xs text-[#64748B]">Total Payout Received</p>
               <p className="text-xl font-semibold text-[#111827] mt-1">{formatINR(student.totalEarnings)}</p>
             </div>
-            <div className="bg-white rounded-xl border border-[#E5E7EB] p-4">
+            <div className="bg-white rounded-xl border border-[#E7E2D8] p-4">
               <p className="text-xs text-[#64748B]">Completed Projects</p>
               <p className="text-xl font-semibold text-[#111827] mt-1">{student.totalCompletedProjects}</p>
             </div>
-            <div className="bg-white rounded-xl border border-[#E5E7EB] p-4">
+            <div className="bg-white rounded-xl border border-[#E7E2D8] p-4">
               <p className="text-xs text-[#64748B]">Client Rating</p>
               <p className="text-xl font-semibold text-[#111827] mt-1">{student.rating} / 5.0</p>
             </div>
           </div>
 
-          <div className="bg-white rounded-xl border border-[#E5E7EB] overflow-hidden">
-            <div className="px-5 py-3.5 border-b border-[#E5E7EB] text-xs font-semibold text-[#111827]">
+          <div className="bg-white rounded-xl border border-[#E7E2D8] overflow-hidden">
+            <div className="px-5 py-3.5 border-b border-[#E7E2D8] text-xs font-semibold text-[#111827]">
               Settlement Ledger
             </div>
             {transactions.length > 0 ? (
               <div className="overflow-x-auto">
                 <table className="w-full text-left text-xs">
-                  <thead className="bg-[#F8FAFC] border-b border-[#E5E7EB] text-[#64748B]">
+                  <thead className="bg-[#FAF7F2] border-b border-[#E7E2D8] text-[#64748B]">
                     <tr>
                       <th className="px-4 py-3 font-medium">Reference</th>
                       <th className="px-4 py-3 font-medium">Project</th>
@@ -707,7 +707,7 @@ export default function StudentDashboardPage() {
                       <th className="px-4 py-3 font-medium">Status</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-[#E5E7EB] text-[#111827]">
+                  <tbody className="divide-y divide-[#E7E2D8] text-[#111827]">
                     {transactions.map((t) => (
                       <tr key={t.id} className="hover:bg-slate-50/50">
                         <td className="px-4 py-3 font-mono text-[11px] text-[#64748B]">{t.providerReference}</td>
@@ -732,12 +732,12 @@ export default function StudentDashboardPage() {
 
       {/* ================= SETTINGS ================= */}
       {activeNav === 'settings' && (
-        <div className="bg-white rounded-xl border border-[#E5E7EB] p-6 max-w-2xl space-y-4 text-xs">
+        <div className="bg-white rounded-xl border border-[#E7E2D8] p-6 max-w-2xl space-y-4 text-xs">
           <div>
             <h2 className="text-sm font-semibold text-[#111827]">Account Settings</h2>
             <p className="text-[#64748B] mt-0.5">Student verification and availability details.</p>
           </div>
-          <div className="divide-y divide-[#E5E7EB] border-t border-[#E5E7EB]">
+          <div className="divide-y divide-[#E7E2D8] border-t border-[#E7E2D8]">
             <div className="py-3.5 flex items-center justify-between">
               <div>
                 <p className="font-medium text-[#111827]">Academic Verification</p>
@@ -785,7 +785,7 @@ export default function StudentDashboardPage() {
               placeholder="e.g. Storefront Preview"
               value={delivTitle}
               onChange={(e) => setDelivTitle(e.target.value)}
-              className="w-full px-3 py-2 rounded-lg border border-[#E5E7EB] focus:outline-none focus:border-[#2563EB]"
+              className="w-full px-3 py-2 rounded-lg border border-[#E7E2D8] focus:outline-none focus:border-[#D97706]"
             />
           </div>
           <div>
@@ -796,7 +796,7 @@ export default function StudentDashboardPage() {
               placeholder="https://..."
               value={delivUrl}
               onChange={(e) => setDelivUrl(e.target.value)}
-              className="w-full px-3 py-2 rounded-lg border border-[#E5E7EB] focus:outline-none focus:border-[#2563EB]"
+              className="w-full px-3 py-2 rounded-lg border border-[#E7E2D8] focus:outline-none focus:border-[#D97706]"
             />
           </div>
           <div>
@@ -805,20 +805,20 @@ export default function StudentDashboardPage() {
               rows={3}
               value={delivDesc}
               onChange={(e) => setDelivDesc(e.target.value)}
-              className="w-full px-3 py-2 rounded-lg border border-[#E5E7EB]"
+              className="w-full px-3 py-2 rounded-lg border border-[#E7E2D8]"
             />
           </div>
           <div className="pt-2 flex justify-end gap-2">
             <button
               type="button"
               onClick={() => setShowSubmitModal(null)}
-              className="px-4 py-2 rounded-lg border border-[#E5E7EB] font-medium"
+              className="px-4 py-2 rounded-lg border border-[#E7E2D8] font-medium"
             >
               Cancel
             </button>
             <button
               type="submit"
-              className="px-4 py-2 rounded-lg bg-[#2563EB] text-white font-medium hover:bg-[#1D4ED8]"
+              className="px-4 py-2 rounded-lg bg-[#D97706] text-white font-medium hover:bg-[#B45309]"
             >
               Submit Work
             </button>
@@ -843,7 +843,7 @@ export default function StudentDashboardPage() {
               placeholder="Outline your plan and relevant experience..."
               value={proposalText}
               onChange={(e) => setProposalText(e.target.value)}
-              className="w-full px-3 py-2 rounded-lg border border-[#E5E7EB]"
+              className="w-full px-3 py-2 rounded-lg border border-[#E7E2D8]"
             />
           </div>
           <div className="grid grid-cols-2 gap-3">
@@ -853,7 +853,7 @@ export default function StudentDashboardPage() {
                 type="number"
                 value={proposedDays}
                 onChange={(e) => setProposedDays(e.target.value)}
-                className="w-full px-3 py-2 rounded-lg border border-[#E5E7EB]"
+                className="w-full px-3 py-2 rounded-lg border border-[#E7E2D8]"
               />
             </div>
             <div>
@@ -862,7 +862,7 @@ export default function StudentDashboardPage() {
                 type="number"
                 value={proposedAmount}
                 onChange={(e) => setProposedAmount(e.target.value)}
-                className="w-full px-3 py-2 rounded-lg border border-[#E5E7EB]"
+                className="w-full px-3 py-2 rounded-lg border border-[#E7E2D8]"
               />
             </div>
           </div>
@@ -870,13 +870,13 @@ export default function StudentDashboardPage() {
             <button
               type="button"
               onClick={() => setShowApplyModal(null)}
-              className="px-4 py-2 rounded-lg border border-[#E5E7EB] font-medium"
+              className="px-4 py-2 rounded-lg border border-[#E7E2D8] font-medium"
             >
               Cancel
             </button>
             <button
               type="submit"
-              className="px-4 py-2 rounded-lg bg-[#2563EB] text-white font-medium hover:bg-[#1D4ED8]"
+              className="px-4 py-2 rounded-lg bg-[#D97706] text-white font-medium hover:bg-[#B45309]"
             >
               Submit Proposal
             </button>
@@ -900,7 +900,7 @@ export default function StudentDashboardPage() {
                     <span className="text-[10px] text-[#64748B] mb-0.5">{m.senderName}</span>
                     <div
                       className={`px-3 py-2 rounded-lg max-w-[85%] text-xs ${
-                        isMe ? 'bg-[#2563EB] text-white' : 'bg-slate-100 text-[#111827]'
+                        isMe ? 'bg-[#D97706] text-white' : 'bg-slate-100 text-[#111827]'
                       }`}
                     >
                       {m.message}
@@ -912,17 +912,17 @@ export default function StudentDashboardPage() {
               <p className="text-center py-12 text-xs text-[#64748B]">No messages yet.</p>
             )}
           </div>
-          <form onSubmit={handleSendMessage} className="pt-3 mt-3 border-t border-[#E5E7EB] flex gap-2">
+          <form onSubmit={handleSendMessage} className="pt-3 mt-3 border-t border-[#E7E2D8] flex gap-2">
             <input
               type="text"
               placeholder="Write a message..."
               value={newMsg}
               onChange={(e) => setNewMsg(e.target.value)}
-              className="flex-1 px-3 py-2 rounded-lg border border-[#E5E7EB] text-xs focus:outline-none focus:border-[#2563EB]"
+              className="flex-1 px-3 py-2 rounded-lg border border-[#E7E2D8] text-xs focus:outline-none focus:border-[#D97706]"
             />
             <button
               type="submit"
-              className="px-4 py-2 rounded-lg bg-[#2563EB] text-white text-xs font-medium hover:bg-[#1D4ED8]"
+              className="px-4 py-2 rounded-lg bg-[#D97706] text-white text-xs font-medium hover:bg-[#B45309]"
             >
               Send
             </button>

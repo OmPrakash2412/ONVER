@@ -82,11 +82,11 @@ export const VoiceOnboardingModal: React.FC<VoiceOnboardingModalProps> = ({
         </button>
 
         <div>
-          <span className="text-[10px] font-bold uppercase tracking-wider text-[#2563EB] flex items-center gap-1.5">
+          <span className="text-[10px] font-bold uppercase tracking-wider text-[#D97706] flex items-center gap-1.5">
             <Volume2 className="w-3.5 h-3.5" />
             Voice & Multilingual Onboarding
           </span>
-          <h3 className="text-lg font-bold text-[#123B5D] mt-0.5">
+          <h3 className="text-lg font-bold text-[#1E293B] mt-0.5">
             Speak in your Regional Language
           </h3>
           <p className="text-xs text-[#64748B]">
@@ -108,7 +108,7 @@ export const VoiceOnboardingModal: React.FC<VoiceOnboardingModalProps> = ({
               onClick={() => setSelectedLanguage(lang.id as any)}
               className={`px-2.5 py-1 rounded-md font-medium transition-all ${
                 selectedLanguage === lang.id
-                  ? 'bg-[#123B5D] text-white font-semibold'
+                  ? 'bg-[#1E293B] text-white font-semibold'
                   : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
               }`}
             >
@@ -118,19 +118,19 @@ export const VoiceOnboardingModal: React.FC<VoiceOnboardingModalProps> = ({
         </div>
 
         {/* Recording Center */}
-        <div className="p-6 bg-[#F8FAFC] rounded-2xl border border-slate-200 text-center space-y-3">
+        <div className="p-6 bg-[#FAF7F2] rounded-2xl border border-slate-200 text-center space-y-3">
           <button
             type="button"
             onClick={handleStartSimulatedRecording}
             disabled={isRecording || isProcessing}
             className={`w-16 h-16 rounded-full mx-auto flex items-center justify-center text-white shadow-lg transition-all ${
-              isRecording ? 'bg-rose-500 animate-pulse ring-4 ring-rose-200' : 'bg-[#2563EB] hover:bg-[#1D4ED8]'
+              isRecording ? 'bg-rose-500 animate-pulse ring-4 ring-rose-200' : 'bg-[#D97706] hover:bg-[#B45309]'
             }`}
           >
             {isRecording ? <MicOff className="w-7 h-7" /> : <Mic className="w-7 h-7" />}
           </button>
 
-          <p className="text-xs font-semibold text-[#123B5D]">
+          <p className="text-xs font-semibold text-[#1E293B]">
             {isRecording ? 'Listening... Speak about your business' :
              isProcessing ? 'Processing audio & extracting business fields...' :
              'Tap microphone to speak'}

@@ -204,7 +204,7 @@ function RegisterContent() {
   };
 
   return (
-    <div className="min-h-screen bg-[#F8FAFC] py-10 px-4 sm:px-6 lg:px-8">
+    <div className="min-h-screen bg-[#FAF7F2] py-10 px-4 sm:px-6 lg:px-8">
       <div className="max-w-3xl mx-auto space-y-6">
         
         {/* Header */}
@@ -212,7 +212,7 @@ function RegisterContent() {
           <Link href="/" className="inline-block">
             <Logo size="md" showTagline={true} />
           </Link>
-          <h1 className="text-2xl sm:text-3xl font-bold text-[#123B5D]">
+          <h1 className="text-2xl sm:text-3xl font-bold text-[#1E293B]">
             Join the ONVER Digital Ecosystem
           </h1>
           <p className="text-xs text-[#64748B]">
@@ -230,15 +230,15 @@ function RegisterContent() {
             }}
             className={`p-3 rounded-xl border text-left flex items-center gap-3 transition-all ${
               selectedRole === 'business_owner'
-                ? 'border-[#2563EB] bg-blue-50/50 shadow-soft'
-                : 'border-[#E5E7EB] bg-white hover:bg-slate-50'
+                ? 'border-[#D97706] bg-amber-50/50 shadow-soft'
+                : 'border-[#E7E2D8] bg-white hover:bg-slate-50'
             }`}
           >
-            <div className={`p-2 rounded-lg ${selectedRole === 'business_owner' ? 'bg-[#2563EB] text-white' : 'bg-slate-100 text-slate-600'}`}>
+            <div className={`p-2 rounded-lg ${selectedRole === 'business_owner' ? 'bg-[#D97706] text-white' : 'bg-slate-100 text-slate-600'}`}>
               <Store className="w-4 h-4" />
             </div>
             <div>
-              <p className="font-bold text-xs text-[#123B5D]">Business Owner</p>
+              <p className="font-bold text-xs text-[#1E293B]">Business Owner</p>
               <p className="text-[10px] text-[#64748B]">Register shop/craft</p>
             </div>
           </button>
@@ -248,15 +248,15 @@ function RegisterContent() {
             onClick={() => setSelectedRole('student_partner')}
             className={`p-3 rounded-xl border text-left flex items-center gap-3 transition-all ${
               selectedRole === 'student_partner'
-                ? 'border-[#2563EB] bg-blue-50/50 shadow-soft'
-                : 'border-[#E5E7EB] bg-white hover:bg-slate-50'
+                ? 'border-[#D97706] bg-amber-50/50 shadow-soft'
+                : 'border-[#E7E2D8] bg-white hover:bg-slate-50'
             }`}
           >
-            <div className={`p-2 rounded-lg ${selectedRole === 'student_partner' ? 'bg-[#2563EB] text-white' : 'bg-slate-100 text-slate-600'}`}>
+            <div className={`p-2 rounded-lg ${selectedRole === 'student_partner' ? 'bg-[#D97706] text-white' : 'bg-slate-100 text-slate-600'}`}>
               <GraduationCap className="w-4 h-4" />
             </div>
             <div>
-              <p className="font-bold text-xs text-[#123B5D]">Student Partner</p>
+              <p className="font-bold text-xs text-[#1E293B]">Student Partner</p>
               <p className="text-[10px] text-[#64748B]">Offer digital skills</p>
             </div>
           </button>
@@ -264,11 +264,11 @@ function RegisterContent() {
 
         {/* ================= BUSINESS OWNER 7-STEP FLOW ================= */}
         {selectedRole === 'business_owner' && (
-          <div className="bg-white rounded-2xl p-6 sm:p-8 border border-[#E5E7EB] shadow-card space-y-6">
+          <div className="bg-white rounded-2xl p-6 sm:p-8 border border-[#E7E2D8] shadow-card space-y-6">
             
             {/* Step Progress Indicator */}
             <div className="space-y-2">
-              <div className="flex items-center justify-between text-xs font-semibold text-[#123B5D]">
+              <div className="flex items-center justify-between text-xs font-semibold text-[#1E293B]">
                 <span>Step {step} of 7: {
                   step === 1 ? 'Account Setup' :
                   step === 2 ? 'Business Details' :
@@ -282,17 +282,17 @@ function RegisterContent() {
                   <button
                     type="button"
                     onClick={() => setShowVoiceModal(true)}
-                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-blue-50 border border-blue-200 text-[#2563EB] text-[11px] font-semibold hover:bg-blue-100 transition-all"
+                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-amber-50 border border-amber-200 text-[#D97706] text-[11px] font-semibold hover:bg-amber-100 transition-all"
                   >
-                    <Mic className="w-3 h-3 text-[#2563EB]" />
+                    <Mic className="w-3 h-3 text-[#D97706]" />
                     <span>Voice Onboarding (অসমীয়া / বাংলা / हिन्दी)</span>
                   </button>
-                  <span className="text-[#2563EB]">{Math.round((step / 7) * 100)}% Completed</span>
+                  <span className="text-[#D97706]">{Math.round((step / 7) * 100)}% Completed</span>
                 </div>
               </div>
               <div className="w-full bg-slate-100 rounded-full h-1.5 overflow-hidden">
                 <div
-                  className="bg-[#2563EB] h-full transition-all duration-300"
+                  className="bg-[#D97706] h-full transition-all duration-300"
                   style={{ width: `${(step / 7) * 100}%` }}
                 ></div>
               </div>
@@ -301,29 +301,29 @@ function RegisterContent() {
             {/* STEP 1: ACCOUNT DETAILS */}
             {step === 1 && (
               <div className="space-y-4 text-xs animate-in fade-in">
-                <h3 className="text-sm font-bold text-[#123B5D]">Step 1: Your Owner Account</h3>
+                <h3 className="text-sm font-bold text-[#1E293B]">Step 1: Your Owner Account</h3>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
-                    <label className="block font-semibold text-[#123B5D] mb-1">Full Name *</label>
+                    <label className="block font-semibold text-[#1E293B] mb-1">Full Name *</label>
                     <input
                       type="text"
                       required
                       placeholder="e.g. Deborah Saikia"
                       value={ownerName}
                       onChange={(e) => { setOwnerName(e.target.value); setErrors((prev) => ({ ...prev, ownerName: '' })); }}
-                      className={`w-full px-3 py-2 rounded-lg border focus:outline-none focus:border-[#2563EB] ${errors.ownerName ? 'border-red-400' : 'border-[#E5E7EB]'}`}
+                      className={`w-full px-3 py-2 rounded-lg border focus:outline-none focus:border-[#D97706] ${errors.ownerName ? 'border-red-400' : 'border-[#E7E2D8]'}`}
                     />
                     {errors.ownerName && <p className="text-red-500 text-[11px] mt-0.5">{errors.ownerName}</p>}
                   </div>
                   <div>
-                    <label className="block font-semibold text-[#123B5D] mb-1">Phone Number *</label>
+                    <label className="block font-semibold text-[#1E293B] mb-1">Phone Number *</label>
                     <input
                       type="tel"
                       required
                       placeholder="+91 94350 88712"
                       value={phone}
                       onChange={(e) => { setPhone(e.target.value); setErrors((prev) => ({ ...prev, phone: '' })); }}
-                      className={`w-full px-3 py-2 rounded-lg border focus:outline-none focus:border-[#2563EB] ${errors.phone ? 'border-red-400' : 'border-[#E5E7EB]'}`}
+                      className={`w-full px-3 py-2 rounded-lg border focus:outline-none focus:border-[#D97706] ${errors.phone ? 'border-red-400' : 'border-[#E7E2D8]'}`}
                     />
                     {errors.phone && <p className="text-red-500 text-[11px] mt-0.5">{errors.phone}</p>}
                   </div>
@@ -331,26 +331,26 @@ function RegisterContent() {
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
-                    <label className="block font-semibold text-[#123B5D] mb-1">Email Address *</label>
+                    <label className="block font-semibold text-[#1E293B] mb-1">Email Address *</label>
                     <input
                       type="email"
                       required
                       placeholder="owner@domain.in"
                       value={email}
                       onChange={(e) => { setEmail(e.target.value); setErrors((prev) => ({ ...prev, email: '' })); }}
-                      className={`w-full px-3 py-2 rounded-lg border focus:outline-none focus:border-[#2563EB] ${errors.email ? 'border-red-400' : 'border-[#E5E7EB]'}`}
+                      className={`w-full px-3 py-2 rounded-lg border focus:outline-none focus:border-[#D97706] ${errors.email ? 'border-red-400' : 'border-[#E7E2D8]'}`}
                     />
                     {errors.email && <p className="text-red-500 text-[11px] mt-0.5">{errors.email}</p>}
                   </div>
                   <div>
-                    <label className="block font-semibold text-[#123B5D] mb-1">Password *</label>
+                    <label className="block font-semibold text-[#1E293B] mb-1">Password *</label>
                     <input
                       type="password"
                       required
                       placeholder="••••••••"
                       value={password}
                       onChange={(e) => { setPassword(e.target.value); setErrors((prev) => ({ ...prev, password: '' })); }}
-                      className={`w-full px-3 py-2 rounded-lg border focus:outline-none focus:border-[#2563EB] ${errors.password ? 'border-red-400' : 'border-[#E5E7EB]'}`}
+                      className={`w-full px-3 py-2 rounded-lg border focus:outline-none focus:border-[#D97706] ${errors.password ? 'border-red-400' : 'border-[#E7E2D8]'}`}
                     />
                     {errors.password && <p className="text-red-500 text-[11px] mt-0.5">{errors.password}</p>}
                   </div>
@@ -361,27 +361,27 @@ function RegisterContent() {
             {/* STEP 2: BUSINESS DETAILS */}
             {step === 2 && (
               <div className="space-y-4 text-xs animate-in fade-in">
-                <h3 className="text-sm font-bold text-[#123B5D]">Step 2: Basic Business Information</h3>
+                <h3 className="text-sm font-bold text-[#1E293B]">Step 2: Basic Business Information</h3>
                 <div>
-                  <label className="block font-semibold text-[#123B5D] mb-1">Business Name *</label>
+                  <label className="block font-semibold text-[#1E293B] mb-1">Business Name *</label>
                   <input
                     type="text"
                     required
                     placeholder="e.g. Majuli Heritage Weaves"
                     value={businessName}
                     onChange={(e) => { setBusinessName(e.target.value); setErrors((prev) => ({ ...prev, businessName: '' })); }}
-                    className={`w-full px-3 py-2 rounded-lg border focus:outline-none focus:border-[#2563EB] ${errors.businessName ? 'border-red-400' : 'border-[#E5E7EB]'}`}
+                    className={`w-full px-3 py-2 rounded-lg border focus:outline-none focus:border-[#D97706] ${errors.businessName ? 'border-red-400' : 'border-[#E7E2D8]'}`}
                   />
                   {errors.businessName && <p className="text-red-500 text-[11px] mt-0.5">{errors.businessName}</p>}
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
-                    <label className="block font-semibold text-[#123B5D] mb-1">Business Category *</label>
+                    <label className="block font-semibold text-[#1E293B] mb-1">Business Category *</label>
                     <select
                       value={category}
                       onChange={(e) => setCategory(e.target.value)}
-                      className="w-full px-3 py-2 rounded-lg border border-[#E5E7EB] focus:outline-none focus:border-[#2563EB] text-[#123B5D]"
+                      className="w-full px-3 py-2 rounded-lg border border-[#E7E2D8] focus:outline-none focus:border-[#D97706] text-[#1E293B]"
                     >
                       {categoriesList.map((c) => (
                         <option key={c} value={c}>{c}</option>
@@ -389,36 +389,36 @@ function RegisterContent() {
                     </select>
                   </div>
                   <div>
-                    <label className="block font-semibold text-[#123B5D] mb-1">Subcategory (Optional)</label>
+                    <label className="block font-semibold text-[#1E293B] mb-1">Subcategory (Optional)</label>
                     <input
                       type="text"
                       placeholder="e.g. Pure Muga & Eri Silk"
                       value={subcategory}
                       onChange={(e) => setSubcategory(e.target.value)}
-                      className="w-full px-3 py-2 rounded-lg border border-[#E5E7EB] focus:outline-none focus:border-[#2563EB]"
+                      className="w-full px-3 py-2 rounded-lg border border-[#E7E2D8] focus:outline-none focus:border-[#D97706]"
                     />
                   </div>
                 </div>
 
                 <div>
-                  <label className="block font-semibold text-[#123B5D] mb-1">One-line Tagline</label>
+                  <label className="block font-semibold text-[#1E293B] mb-1">One-line Tagline</label>
                   <input
                     type="text"
                     placeholder="e.g. Authentic hand-spun Ahimsa silk from the river island of Majuli"
                     value={tagline}
                     onChange={(e) => setTagline(e.target.value)}
-                    className="w-full px-3 py-2 rounded-lg border border-[#E5E7EB] focus:outline-none focus:border-[#2563EB]"
+                    className="w-full px-3 py-2 rounded-lg border border-[#E7E2D8] focus:outline-none focus:border-[#D97706]"
                   />
                 </div>
 
                 <div>
-                  <label className="block font-semibold text-[#123B5D] mb-1">Description / Heritage Story</label>
+                  <label className="block font-semibold text-[#1E293B] mb-1">Description / Heritage Story</label>
                   <textarea
                     rows={3}
                     placeholder="Tell customers about your craftsmanship, materials, and mission..."
                     value={description}
                     onChange={(e) => setDescription(e.target.value)}
-                    className="w-full px-3 py-2 rounded-lg border border-[#E5E7EB] focus:outline-none focus:border-[#2563EB]"
+                    className="w-full px-3 py-2 rounded-lg border border-[#E7E2D8] focus:outline-none focus:border-[#D97706]"
                   />
                 </div>
               </div>
@@ -427,14 +427,14 @@ function RegisterContent() {
             {/* STEP 3: LOCATION & CONTACT */}
             {step === 3 && (
               <div className="space-y-4 text-xs animate-in fade-in">
-                <h3 className="text-sm font-bold text-[#123B5D]">Step 3: Location and Contact Details</h3>
+                <h3 className="text-sm font-bold text-[#1E293B]">Step 3: Location and Contact Details</h3>
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                   <div>
-                    <label className="block font-semibold text-[#123B5D] mb-1">State *</label>
+                    <label className="block font-semibold text-[#1E293B] mb-1">State *</label>
                     <select
                       value={state}
                       onChange={(e) => setState(e.target.value)}
-                      className="w-full px-3 py-2 rounded-lg border border-[#E5E7EB] focus:outline-none focus:border-[#2563EB]"
+                      className="w-full px-3 py-2 rounded-lg border border-[#E7E2D8] focus:outline-none focus:border-[#D97706]"
                     >
                       {['Assam', 'Meghalaya', 'Sikkim', 'Nagaland', 'Arunachal Pradesh', 'Manipur', 'Mizoram', 'Tripura'].map((st) => (
                         <option key={st} value={st}>{st}</option>
@@ -442,24 +442,24 @@ function RegisterContent() {
                     </select>
                   </div>
                   <div>
-                    <label className="block font-semibold text-[#123B5D] mb-1">District</label>
+                    <label className="block font-semibold text-[#1E293B] mb-1">District</label>
                     <input
                       type="text"
                       placeholder="e.g. Majuli"
                       value={district}
                       onChange={(e) => setDistrict(e.target.value)}
-                      className="w-full px-3 py-2 rounded-lg border border-[#E5E7EB] focus:outline-none focus:border-[#2563EB]"
+                      className="w-full px-3 py-2 rounded-lg border border-[#E7E2D8] focus:outline-none focus:border-[#D97706]"
                     />
                   </div>
                   <div>
-                    <label className="block font-semibold text-[#123B5D] mb-1">City / Town *</label>
+                    <label className="block font-semibold text-[#1E293B] mb-1">City / Town *</label>
                     <input
                       type="text"
                       required
                       placeholder="e.g. Garumur"
                       value={city}
                       onChange={(e) => { setCity(e.target.value); setErrors((prev) => ({ ...prev, city: '' })); }}
-                      className={`w-full px-3 py-2 rounded-lg border focus:outline-none focus:border-[#2563EB] ${errors.city ? 'border-red-400' : 'border-[#E5E7EB]'}`}
+                      className={`w-full px-3 py-2 rounded-lg border focus:outline-none focus:border-[#D97706] ${errors.city ? 'border-red-400' : 'border-[#E7E2D8]'}`}
                     />
                     {errors.city && <p className="text-red-500 text-[11px] mt-0.5">{errors.city}</p>}
                   </div>
@@ -467,23 +467,23 @@ function RegisterContent() {
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
-                    <label className="block font-semibold text-[#123B5D] mb-1">Street Address</label>
+                    <label className="block font-semibold text-[#1E293B] mb-1">Street Address</label>
                     <input
                       type="text"
                       placeholder="Ghat Road, Near Kamalabari Satra"
                       value={addressLine}
                       onChange={(e) => setAddressLine(e.target.value)}
-                      className="w-full px-3 py-2 rounded-lg border border-[#E5E7EB] focus:outline-none focus:border-[#2563EB]"
+                      className="w-full px-3 py-2 rounded-lg border border-[#E7E2D8] focus:outline-none focus:border-[#D97706]"
                     />
                   </div>
                   <div>
-                    <label className="block font-semibold text-[#123B5D] mb-1">PIN Code</label>
+                    <label className="block font-semibold text-[#1E293B] mb-1">PIN Code</label>
                     <input
                       type="text"
                       placeholder="785104"
                       value={pincode}
                       onChange={(e) => { setPincode(e.target.value); setErrors((prev) => ({ ...prev, pincode: '' })); }}
-                      className={`w-full px-3 py-2 rounded-lg border focus:outline-none focus:border-[#2563EB] ${errors.pincode ? 'border-red-400' : 'border-[#E5E7EB]'}`}
+                      className={`w-full px-3 py-2 rounded-lg border focus:outline-none focus:border-[#D97706] ${errors.pincode ? 'border-red-400' : 'border-[#E7E2D8]'}`}
                     />
                     {errors.pincode && <p className="text-red-500 text-[11px] mt-0.5">{errors.pincode}</p>}
                   </div>
@@ -491,23 +491,23 @@ function RegisterContent() {
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
-                    <label className="block font-semibold text-[#123B5D] mb-1">WhatsApp Business Number</label>
+                    <label className="block font-semibold text-[#1E293B] mb-1">WhatsApp Business Number</label>
                     <input
                       type="tel"
                       placeholder="+91 94350 88712"
                       value={whatsapp}
                       onChange={(e) => setWhatsapp(e.target.value)}
-                      className="w-full px-3 py-2 rounded-lg border border-[#E5E7EB] focus:outline-none focus:border-[#2563EB]"
+                      className="w-full px-3 py-2 rounded-lg border border-[#E7E2D8] focus:outline-none focus:border-[#D97706]"
                     />
                   </div>
                   <div>
-                    <label className="block font-semibold text-[#123B5D] mb-1">Website URL (Optional)</label>
+                    <label className="block font-semibold text-[#1E293B] mb-1">Website URL (Optional)</label>
                     <input
                       type="url"
                       placeholder="https://..."
                       value={website}
                       onChange={(e) => { setWebsite(e.target.value); setErrors((prev) => ({ ...prev, website: '' })); }}
-                      className={`w-full px-3 py-2 rounded-lg border focus:outline-none focus:border-[#2563EB] ${errors.website ? 'border-red-400' : 'border-[#E5E7EB]'}`}
+                      className={`w-full px-3 py-2 rounded-lg border focus:outline-none focus:border-[#D97706] ${errors.website ? 'border-red-400' : 'border-[#E7E2D8]'}`}
                     />
                     {errors.website && <p className="text-red-500 text-[11px] mt-0.5">{errors.website}</p>}
                   </div>
@@ -518,17 +518,17 @@ function RegisterContent() {
             {/* STEP 4: BRANDING & PHOTOS */}
             {step === 4 && (
               <div className="space-y-4 text-xs animate-in fade-in">
-                <h3 className="text-sm font-bold text-[#123B5D]">Step 4: Business Logo & Cover Imagery</h3>
+                <h3 className="text-sm font-bold text-[#1E293B]">Step 4: Business Logo & Cover Imagery</h3>
                 <p className="text-[#64748B]">You can use provided high-quality North-East imagery or input custom URLs.</p>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div className="p-3 border rounded-xl space-y-2">
-                    <span className="font-semibold text-[#123B5D]">Logo / Emblem URL</span>
+                    <span className="font-semibold text-[#1E293B]">Logo / Emblem URL</span>
                     <input
                       type="url"
                       value={logoUrl}
                       onChange={(e) => setLogoUrl(e.target.value)}
-                      className="w-full px-3 py-1.5 rounded-lg border border-[#E5E7EB] text-[11px]"
+                      className="w-full px-3 py-1.5 rounded-lg border border-[#E7E2D8] text-[11px]"
                     />
                     <div className="w-16 h-16 rounded-lg overflow-hidden border">
                       <img src={logoUrl} alt="Logo preview" className="w-full h-full object-cover" />
@@ -536,12 +536,12 @@ function RegisterContent() {
                   </div>
 
                   <div className="p-3 border rounded-xl space-y-2">
-                    <span className="font-semibold text-[#123B5D]">Storefront Cover Image URL</span>
+                    <span className="font-semibold text-[#1E293B]">Storefront Cover Image URL</span>
                     <input
                       type="url"
                       value={coverUrl}
                       onChange={(e) => setCoverUrl(e.target.value)}
-                      className="w-full px-3 py-1.5 rounded-lg border border-[#E5E7EB] text-[11px]"
+                      className="w-full px-3 py-1.5 rounded-lg border border-[#E7E2D8] text-[11px]"
                     />
                     <div className="h-16 rounded-lg overflow-hidden border">
                       <img src={coverUrl} alt="Cover preview" className="w-full h-full object-cover" />
@@ -554,7 +554,7 @@ function RegisterContent() {
             {/* STEP 5: BUSINESS GOALS */}
             {step === 5 && (
               <div className="space-y-4 text-xs animate-in fade-in">
-                <h3 className="text-sm font-bold text-[#123B5D]">Step 5: Business Objectives</h3>
+                <h3 className="text-sm font-bold text-[#1E293B]">Step 5: Business Objectives</h3>
                 <p className="text-[#64748B]">What do you hope to achieve with your ONVER digital identity?</p>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
@@ -576,11 +576,11 @@ function RegisterContent() {
                           else setSelectedGoals([...selectedGoals, goal]);
                         }}
                         className={`p-3 rounded-xl border text-left flex items-center justify-between text-xs transition-all ${
-                          isSelected ? 'border-[#2563EB] bg-blue-50 text-[#123B5D] font-medium' : 'border-[#E5E7EB] text-slate-600'
+                          isSelected ? 'border-[#D97706] bg-amber-50 text-[#1E293B] font-medium' : 'border-[#E7E2D8] text-slate-600'
                         }`}
                       >
                         <span>{goal}</span>
-                        {isSelected && <Check className="w-4 h-4 text-[#2563EB]" />}
+                        {isSelected && <Check className="w-4 h-4 text-[#D97706]" />}
                       </button>
                     );
                   })}
@@ -591,7 +591,7 @@ function RegisterContent() {
             {/* STEP 6: TRANSFORMATION SERVICES */}
             {step === 6 && (
               <div className="space-y-4 text-xs animate-in fade-in">
-                <h3 className="text-sm font-bold text-[#123B5D]">Step 6: Digital Services Required</h3>
+                <h3 className="text-sm font-bold text-[#1E293B]">Step 6: Digital Services Required</h3>
                 <p className="text-[#64748B]">Would you like to request any student digital services immediately?</p>
 
                 <div className="space-y-2">
@@ -613,11 +613,11 @@ function RegisterContent() {
                           else setSelectedServices([...selectedServices, srv.name]);
                         }}
                         className={`w-full p-3 rounded-xl border text-left flex items-center justify-between text-xs transition-all ${
-                          isSelected ? 'border-[#2563EB] bg-blue-50 text-[#123B5D] font-medium' : 'border-[#E5E7EB] text-slate-600'
+                          isSelected ? 'border-[#D97706] bg-amber-50 text-[#1E293B] font-medium' : 'border-[#E7E2D8] text-slate-600'
                         }`}
                       >
                         <span>{srv.name}</span>
-                        <span className="font-bold text-[#2563EB]">{srv.price}</span>
+                        <span className="font-bold text-[#D97706]">{srv.price}</span>
                       </button>
                     );
                   })}
@@ -628,8 +628,8 @@ function RegisterContent() {
             {/* STEP 7: REVIEW & SUBMIT */}
             {step === 7 && (
               <div className="space-y-4 text-xs animate-in fade-in">
-                <h3 className="text-sm font-bold text-[#123B5D]">Step 7: Review & Submit for Verification</h3>
-                <div className="bg-[#F8FAFC] p-4 rounded-xl border border-[#E5E7EB] space-y-2">
+                <h3 className="text-sm font-bold text-[#1E293B]">Step 7: Review & Submit for Verification</h3>
+                <div className="bg-[#FAF7F2] p-4 rounded-xl border border-[#E7E2D8] space-y-2">
                   <p><strong>Business Name:</strong> {businessName || 'Majuli Heritage Weaves'}</p>
                   <p><strong>Owner:</strong> {ownerName || 'Deborah Saikia'} ({email || 'owner@domain.in'})</p>
                   <p><strong>Category:</strong> {category}</p>
@@ -637,7 +637,7 @@ function RegisterContent() {
                   <p><strong>WhatsApp:</strong> {whatsapp || phone || '+91 94350 88712'}</p>
                   <p><strong>Selected Services:</strong> {selectedServices.join(', ') || 'None selected'}</p>
                 </div>
-                <div className="p-3 bg-blue-50 rounded-lg text-[#123B5D] text-xs">
+                <div className="p-3 bg-amber-50 rounded-lg text-[#1E293B] text-xs">
                   Upon submission, your application will be routed to the ONVER Admin Dashboard for review. Once verified, your public storefront slug and QR standee will be published.
                 </div>
               </div>
@@ -649,7 +649,7 @@ function RegisterContent() {
                 <button
                   type="button"
                   onClick={() => setStep(step - 1)}
-                  className="px-4 py-2 rounded-lg border border-[#E5E7EB] text-xs font-semibold text-[#123B5D] hover:bg-slate-50 flex items-center gap-1"
+                  className="px-4 py-2 rounded-lg border border-[#E7E2D8] text-xs font-semibold text-[#1E293B] hover:bg-slate-50 flex items-center gap-1"
                 >
                   <ArrowLeft className="w-3.5 h-3.5" />
                   <span>Previous</span>
@@ -662,7 +662,7 @@ function RegisterContent() {
                 <button
                   type="button"
                   onClick={handleNext}
-                  className="px-5 py-2.5 rounded-lg bg-[#2563EB] text-white text-xs font-semibold hover:bg-[#1D4ED8] flex items-center gap-1 shadow-soft"
+                  className="px-5 py-2.5 rounded-lg bg-[#D97706] text-white text-xs font-semibold hover:bg-[#B45309] flex items-center gap-1 shadow-soft"
                 >
                   <span>Continue</span>
                   <ArrowRight className="w-3.5 h-3.5" />
@@ -684,35 +684,35 @@ function RegisterContent() {
 
         {/* ================= STUDENT PARTNER REGISTRATION ================= */}
         {selectedRole === 'student_partner' && (
-          <div className="bg-white rounded-2xl p-6 sm:p-8 border border-[#E5E7EB] shadow-card space-y-6">
+          <div className="bg-white rounded-2xl p-6 sm:p-8 border border-[#E7E2D8] shadow-card space-y-6">
             <div className="space-y-1">
-              <h2 className="text-lg font-bold text-[#123B5D]">Student Partner Application</h2>
+              <h2 className="text-lg font-bold text-[#1E293B]">Student Partner Application</h2>
               <p className="text-xs text-[#64748B]">Join our network of college digital creators across North-East India.</p>
             </div>
 
             <div className="space-y-4 text-xs">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block font-semibold text-[#123B5D] mb-1">Full Name *</label>
+                  <label className="block font-semibold text-[#1E293B] mb-1">Full Name *</label>
                   <input
                     type="text"
                     required
                     placeholder="e.g. Ananya Baruah"
                     value={ownerName}
                     onChange={(e) => { setOwnerName(e.target.value); setErrors((prev) => ({ ...prev, ownerName: '' })); }}
-                    className={`w-full px-3 py-2 rounded-lg border focus:outline-none focus:border-[#2563EB] ${errors.ownerName ? 'border-red-400' : 'border-[#E5E7EB]'}`}
+                    className={`w-full px-3 py-2 rounded-lg border focus:outline-none focus:border-[#D97706] ${errors.ownerName ? 'border-red-400' : 'border-[#E7E2D8]'}`}
                   />
                   {errors.ownerName && <p className="text-red-500 text-[11px] mt-0.5">{errors.ownerName}</p>}
                 </div>
                 <div>
-                  <label className="block font-semibold text-[#123B5D] mb-1">Email Address *</label>
+                  <label className="block font-semibold text-[#1E293B] mb-1">Email Address *</label>
                   <input
                     type="email"
                     required
                     placeholder="student@tezu.ac.in"
                     value={email}
                     onChange={(e) => { setEmail(e.target.value); setErrors((prev) => ({ ...prev, email: '' })); }}
-                    className={`w-full px-3 py-2 rounded-lg border focus:outline-none focus:border-[#2563EB] ${errors.email ? 'border-red-400' : 'border-[#E5E7EB]'}`}
+                    className={`w-full px-3 py-2 rounded-lg border focus:outline-none focus:border-[#D97706] ${errors.email ? 'border-red-400' : 'border-[#E7E2D8]'}`}
                   />
                   {errors.email && <p className="text-red-500 text-[11px] mt-0.5">{errors.email}</p>}
                 </div>
@@ -720,32 +720,32 @@ function RegisterContent() {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block font-semibold text-[#123B5D] mb-1">College / Institution *</label>
+                  <label className="block font-semibold text-[#1E293B] mb-1">College / Institution *</label>
                   <input
                     type="text"
                     required
                     placeholder="e.g. Tezpur University"
                     value={college}
                     onChange={(e) => { setCollege(e.target.value); setErrors((prev) => ({ ...prev, college: '' })); }}
-                    className={`w-full px-3 py-2 rounded-lg border focus:outline-none focus:border-[#2563EB] ${errors.college ? 'border-red-400' : 'border-[#E5E7EB]'}`}
+                    className={`w-full px-3 py-2 rounded-lg border focus:outline-none focus:border-[#D97706] ${errors.college ? 'border-red-400' : 'border-[#E7E2D8]'}`}
                   />
                   {errors.college && <p className="text-red-500 text-[11px] mt-0.5">{errors.college}</p>}
                 </div>
                 <div>
-                  <label className="block font-semibold text-[#123B5D] mb-1">Course & Degree *</label>
+                  <label className="block font-semibold text-[#1E293B] mb-1">Course & Degree *</label>
                   <input
                     type="text"
                     required
                     placeholder="e.g. B.Tech Computer Science"
                     value={course}
                     onChange={(e) => setCourse(e.target.value)}
-                    className="w-full px-3 py-2 rounded-lg border border-[#E5E7EB] focus:outline-none focus:border-[#2563EB]"
+                    className="w-full px-3 py-2 rounded-lg border border-[#E7E2D8] focus:outline-none focus:border-[#D97706]"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block font-semibold text-[#123B5D] mb-1.5">Select Your Skills *</label>
+                <label className="block font-semibold text-[#1E293B] mb-1.5">Select Your Skills *</label>
                 <div className="flex flex-wrap gap-1.5">
                   {allSkills.map((sk) => {
                     const isSelected = studentSkills.includes(sk);
@@ -758,7 +758,7 @@ function RegisterContent() {
                           else setStudentSkills([...studentSkills, sk]);
                         }}
                         className={`px-3 py-1.5 rounded-lg text-xs font-medium border transition-all ${
-                          isSelected ? 'bg-[#123B5D] text-white border-[#123B5D]' : 'bg-[#F8FAFC] border-[#E5E7EB] text-[#64748B]'
+                          isSelected ? 'bg-[#1E293B] text-white border-[#1E293B]' : 'bg-[#FAF7F2] border-[#E7E2D8] text-[#64748B]'
                         }`}
                       >
                         {sk}
@@ -770,35 +770,35 @@ function RegisterContent() {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block font-semibold text-[#123B5D] mb-1">Portfolio Link / Behance</label>
+                  <label className="block font-semibold text-[#1E293B] mb-1">Portfolio Link / Behance</label>
                   <input
                     type="url"
                     placeholder="https://myportfolio.com"
                     value={portfolioUrl}
                     onChange={(e) => setPortfolioUrl(e.target.value)}
-                    className="w-full px-3 py-2 rounded-lg border border-[#E5E7EB] focus:outline-none focus:border-[#2563EB]"
+                    className="w-full px-3 py-2 rounded-lg border border-[#E7E2D8] focus:outline-none focus:border-[#D97706]"
                   />
                 </div>
                 <div>
-                  <label className="block font-semibold text-[#123B5D] mb-1">GitHub / LinkedIn URL</label>
+                  <label className="block font-semibold text-[#1E293B] mb-1">GitHub / LinkedIn URL</label>
                   <input
                     type="url"
                     placeholder="https://github.com/..."
                     value={githubUrl}
                     onChange={(e) => setGithubUrl(e.target.value)}
-                    className="w-full px-3 py-2 rounded-lg border border-[#E5E7EB] focus:outline-none focus:border-[#2563EB]"
+                    className="w-full px-3 py-2 rounded-lg border border-[#E7E2D8] focus:outline-none focus:border-[#D97706]"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block font-semibold text-[#123B5D] mb-1">Bio / Past Experience</label>
+                <label className="block font-semibold text-[#1E293B] mb-1">Bio / Past Experience</label>
                 <textarea
                   rows={3}
                   placeholder="Tell businesses about projects you have built or design tools you master..."
                   value={studentBio}
                   onChange={(e) => setStudentBio(e.target.value)}
-                  className="w-full px-3 py-2 rounded-lg border border-[#E5E7EB] focus:outline-none focus:border-[#2563EB]"
+                  className="w-full px-3 py-2 rounded-lg border border-[#E7E2D8] focus:outline-none focus:border-[#D97706]"
                 />
               </div>
 
@@ -819,7 +819,7 @@ function RegisterContent() {
                     }
                     handleFinishStudentOnboarding();
                   }}
-                  className="w-full py-3 px-4 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs font-semibold shadow-soft flex items-center justify-center gap-2"
+                  className="w-full py-3 px-4 rounded-xl bg-[#D97706] hover:bg-[#B45309] text-white text-xs font-semibold shadow-soft flex items-center justify-center gap-2"
                 >
                   <CheckCircle2 className="w-4 h-4" />
                   <span>Submit Student Application for Review</span>
@@ -832,7 +832,7 @@ function RegisterContent() {
 
         <div className="text-center text-xs text-[#64748B]">
           Already have an account?{' '}
-          <Link href="/login" className="text-[#2563EB] font-semibold hover:underline">
+          <Link href="/login" className="text-[#D97706] font-semibold hover:underline">
             Sign In here
           </Link>
         </div>

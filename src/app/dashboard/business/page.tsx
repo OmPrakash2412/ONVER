@@ -107,7 +107,7 @@ function BusinessDashboardContent() {
             : `https://onver.in/b/${biz.slug}?src=qr`;
         QRCode.toString(
           url,
-          { type: 'svg', margin: 1, color: { dark: '#173B63', light: '#FFFFFF' } },
+          { type: 'svg', margin: 1, color: { dark: '#1E293B', light: '#FFFFFF' } },
           (err, svg) => {
             if (!err && svg) setQrSvg(svg);
             else if (err) console.warn('QR generation failed:', err.message);
@@ -127,9 +127,9 @@ function BusinessDashboardContent() {
 
   if (!business) {
     return (
-      <div className="min-h-screen bg-[#F8FAFC] flex items-center justify-center p-8 text-xs text-[#64748B]">
+      <div className="min-h-screen bg-[#FAF7F2] flex items-center justify-center p-8 text-xs text-[#64748B]">
         <div className="text-center space-y-2">
-          <div className="w-6 h-6 border-2 border-[#2563EB] border-t-transparent rounded-full animate-spin mx-auto" />
+          <div className="w-6 h-6 border-2 border-[#D97706] border-t-transparent rounded-full animate-spin mx-auto" />
           <p>Loading business workspace...</p>
         </div>
       </div>
@@ -336,7 +336,7 @@ function BusinessDashboardContent() {
         <button
           type="button"
           onClick={() => setShowRequestServiceModal(true)}
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#2563EB] text-white text-xs font-medium hover:bg-[#1D4ED8] transition-colors"
+          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#D97706] text-white text-xs font-medium hover:bg-[#B45309] transition-colors"
         >
           <Plus className="w-3.5 h-3.5" />
           <span className="hidden sm:inline">Request Service</span>
@@ -344,7 +344,7 @@ function BusinessDashboardContent() {
       }
     >
       {statusNotice && (
-        <div className="mb-5 px-4 py-2.5 rounded-lg bg-white border border-[#E5E7EB] text-xs text-[#111827] flex items-center justify-between">
+        <div className="mb-5 px-4 py-2.5 rounded-lg bg-white border border-[#E7E2D8] text-xs text-[#111827] flex items-center justify-between">
           <span>{statusNotice}</span>
           <button
             type="button"
@@ -409,7 +409,7 @@ function BusinessDashboardContent() {
           />
 
           {/* Status & Profile Completion Bar */}
-          <div className="bg-white rounded-xl border border-[#E5E7EB] p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="bg-white rounded-xl border border-[#E7E2D8] p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div className="space-y-1">
               <div className="flex items-center gap-2.5">
                 <h2 className="text-base font-semibold text-[#111827]">{business.name}</h2>
@@ -427,7 +427,7 @@ function BusinessDashboardContent() {
               <Link
                 href={`/b/${business.slug}`}
                 target="_blank"
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#E5E7EB] bg-white text-xs font-medium text-[#111827] hover:bg-slate-50"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#E7E2D8] bg-white text-xs font-medium text-[#111827] hover:bg-slate-50"
               >
                 <span>Storefront</span>
                 <ExternalLink className="w-3.5 h-3.5 text-[#64748B]" />
@@ -435,7 +435,7 @@ function BusinessDashboardContent() {
               <button
                 type="button"
                 onClick={() => setActiveNav('qr')}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#E5E7EB] bg-white text-xs font-medium text-[#111827] hover:bg-slate-50"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#E7E2D8] bg-white text-xs font-medium text-[#111827] hover:bg-slate-50"
               >
                 <QrCode className="w-3.5 h-3.5 text-[#64748B]" />
                 <span>QR Standee</span>
@@ -445,20 +445,20 @@ function BusinessDashboardContent() {
 
           {/* Key Operational Row */}
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-            <div className="bg-white rounded-xl border border-[#E5E7EB] p-4 space-y-2">
+            <div className="bg-white rounded-xl border border-[#E7E2D8] p-4 space-y-2">
               <div className="flex items-center justify-between text-xs text-[#64748B]">
                 <span>Profile Completion</span>
                 <span className="font-semibold text-[#111827]">{business.profileCompletionPct}%</span>
               </div>
               <div className="w-full h-1.5 bg-slate-100 rounded-full overflow-hidden">
                 <div
-                  className="h-full bg-[#2563EB] rounded-full"
+                  className="h-full bg-[#D97706] rounded-full"
                   style={{ width: `${business.profileCompletionPct}%` }}
                 />
               </div>
             </div>
 
-            <div className="bg-white rounded-xl border border-[#E5E7EB] p-4 flex items-center justify-between">
+            <div className="bg-white rounded-xl border border-[#E7E2D8] p-4 flex items-center justify-between">
               <div>
                 <p className="text-xs text-[#64748B]">Active Projects</p>
                 <p className="text-xl font-semibold text-[#111827] mt-0.5">{activeProjects.length}</p>
@@ -466,13 +466,13 @@ function BusinessDashboardContent() {
               <button
                 type="button"
                 onClick={() => setActiveNav('projects')}
-                className="text-xs font-medium text-[#2563EB] hover:underline"
+                className="text-xs font-medium text-[#D97706] hover:underline"
               >
                 Open
               </button>
             </div>
 
-            <div className="bg-white rounded-xl border border-[#E5E7EB] p-4 flex items-center justify-between">
+            <div className="bg-white rounded-xl border border-[#E7E2D8] p-4 flex items-center justify-between">
               <div>
                 <p className="text-xs text-[#64748B]">New Enquiries</p>
                 <p className="text-xl font-semibold text-[#111827] mt-0.5">{newEnquiriesCount}</p>
@@ -483,7 +483,7 @@ function BusinessDashboardContent() {
                   setActiveNav('business');
                   setBusinessSubTab('enquiries');
                 }}
-                className="text-xs font-medium text-[#2563EB] hover:underline"
+                className="text-xs font-medium text-[#D97706] hover:underline"
               >
                 Inbox
               </button>
@@ -493,20 +493,20 @@ function BusinessDashboardContent() {
           {/* Two-column Actionable Workspace */}
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
             {/* Active Projects & Pending Actions */}
-            <div className="lg:col-span-2 bg-white rounded-xl border border-[#E5E7EB]">
-              <div className="px-5 py-3.5 border-b border-[#E5E7EB] flex items-center justify-between">
+            <div className="lg:col-span-2 bg-white rounded-xl border border-[#E7E2D8]">
+              <div className="px-5 py-3.5 border-b border-[#E7E2D8] flex items-center justify-between">
                 <h3 className="text-sm font-semibold text-[#111827]">Active Projects</h3>
                 <button
                   type="button"
                   onClick={() => setActiveNav('projects')}
-                  className="text-xs font-medium text-[#2563EB] hover:underline"
+                  className="text-xs font-medium text-[#D97706] hover:underline"
                 >
                   View all
                 </button>
               </div>
 
               {projects.length > 0 ? (
-                <div className="divide-y divide-[#E5E7EB]">
+                <div className="divide-y divide-[#E7E2D8]">
                   {projects.slice(0, 3).map((proj) => (
                     <div key={proj.id} className="p-4 space-y-2.5">
                       <div className="flex items-start justify-between gap-3">
@@ -530,7 +530,7 @@ function BusinessDashboardContent() {
                           <button
                             type="button"
                             onClick={() => handleApproveQuotation(proj.id)}
-                            className="px-2.5 py-1 rounded-md bg-[#2563EB] text-white font-medium hover:bg-[#1D4ED8] flex-shrink-0"
+                            className="px-2.5 py-1 rounded-md bg-[#D97706] text-white font-medium hover:bg-[#B45309] flex-shrink-0"
                           >
                             Approve
                           </button>
@@ -547,8 +547,8 @@ function BusinessDashboardContent() {
             </div>
 
             {/* Recent Enquiries */}
-            <div className="bg-white rounded-xl border border-[#E5E7EB]">
-              <div className="px-5 py-3.5 border-b border-[#E5E7EB] flex items-center justify-between">
+            <div className="bg-white rounded-xl border border-[#E7E2D8]">
+              <div className="px-5 py-3.5 border-b border-[#E7E2D8] flex items-center justify-between">
                 <h3 className="text-sm font-semibold text-[#111827]">Recent Activity</h3>
                 <button
                   type="button"
@@ -556,13 +556,13 @@ function BusinessDashboardContent() {
                     setActiveNav('business');
                     setBusinessSubTab('enquiries');
                   }}
-                  className="text-xs font-medium text-[#2563EB] hover:underline"
+                  className="text-xs font-medium text-[#D97706] hover:underline"
                 >
                   All enquiries
                 </button>
               </div>
               {enquiries.length > 0 ? (
-                <div className="divide-y divide-[#E5E7EB]">
+                <div className="divide-y divide-[#E7E2D8]">
                   {enquiries.slice(0, 4).map((enq) => (
                     <div key={enq.id} className="p-4 space-y-1">
                       <div className="flex items-center justify-between gap-2">
@@ -585,7 +585,7 @@ function BusinessDashboardContent() {
       {/* ================= MY BUSINESS (PROFILE, ENQUIRIES, AI) ================= */}
       {activeNav === 'business' && (
         <div className="space-y-6">
-          <div className="flex items-center gap-1 border-b border-[#E5E7EB]">
+          <div className="flex items-center gap-1 border-b border-[#E7E2D8]">
             {[
               { id: 'profile', label: 'Business Profile' },
               { id: 'enquiries', label: `Customer Enquiries (${enquiries.length})` },
@@ -597,7 +597,7 @@ function BusinessDashboardContent() {
                 onClick={() => setBusinessSubTab(tab.id as any)}
                 className={`px-4 py-2.5 text-xs font-medium border-b-2 transition-colors ${
                   businessSubTab === tab.id
-                    ? 'border-[#2563EB] text-[#2563EB]'
+                    ? 'border-[#D97706] text-[#D97706]'
                     : 'border-transparent text-[#64748B] hover:text-[#111827]'
                 }`}
               >
@@ -607,10 +607,10 @@ function BusinessDashboardContent() {
           </div>
 
           {businessSubTab === 'profile' && (
-            <div className="bg-white rounded-xl border border-[#E5E7EB] p-6 space-y-5 max-w-3xl">
+            <div className="bg-white rounded-xl border border-[#E7E2D8] p-6 space-y-5 max-w-3xl">
               <div className="flex items-start justify-between gap-4">
                 <div className="flex items-center gap-3.5">
-                  <div className="w-12 h-12 rounded-lg border border-[#E5E7EB] overflow-hidden bg-slate-50 flex-shrink-0">
+                  <div className="w-12 h-12 rounded-lg border border-[#E7E2D8] overflow-hidden bg-slate-50 flex-shrink-0">
                     <img
                       src={business.logoUrl || business.coverUrl}
                       alt={business.name}
@@ -625,7 +625,7 @@ function BusinessDashboardContent() {
                 <StatusBadge label={business.status.replace('_', ' ')} tone={getStatusTone(business.status)} />
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4 border-t border-[#E5E7EB] text-xs">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4 border-t border-[#E7E2D8] text-xs">
                 <div>
                   <span className="text-[#64748B]">Category</span>
                   <p className="font-medium text-[#111827] mt-0.5">{business.category}</p>
@@ -645,20 +645,20 @@ function BusinessDashboardContent() {
                   <Link
                     href={`/b/${business.slug}`}
                     target="_blank"
-                    className="block font-medium text-[#2563EB] hover:underline mt-0.5"
+                    className="block font-medium text-[#D97706] hover:underline mt-0.5"
                   >
                     onver.in/b/{business.slug}
                   </Link>
                 </div>
               </div>
 
-              <div className="pt-4 border-t border-[#E5E7EB] text-xs">
+              <div className="pt-4 border-t border-[#E7E2D8] text-xs">
                 <span className="text-[#64748B]">Description</span>
                 <p className="text-[#111827] mt-1 leading-relaxed">{business.description}</p>
               </div>
 
               {/* Brand & Storefront Media Upload */}
-              <div className="pt-4 border-t border-[#E5E7EB] space-y-4">
+              <div className="pt-4 border-t border-[#E7E2D8] space-y-4">
                 <div>
                   <h3 className="text-xs font-semibold text-[#111827]">Storefront Media</h3>
                   <p className="text-[11px] text-[#64748B]">Upload your business logo, cover banner, and gallery photo.</p>
@@ -707,7 +707,7 @@ function BusinessDashboardContent() {
             <div className="space-y-3">
               {enquiries.length > 0 ? (
                 enquiries.map((enq) => (
-                  <div key={enq.id} className="bg-white rounded-xl border border-[#E5E7EB] p-5 space-y-3 text-xs">
+                  <div key={enq.id} className="bg-white rounded-xl border border-[#E7E2D8] p-5 space-y-3 text-xs">
                     <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                       <div>
                         <p className="text-sm font-semibold text-[#111827]">{enq.customerName}</p>
@@ -722,9 +722,9 @@ function BusinessDashboardContent() {
                       </div>
                     </div>
 
-                    <div className="p-3 rounded-lg bg-[#F8FAFC] border border-[#E5E7EB] text-[#111827]">
+                    <div className="p-3 rounded-lg bg-[#FAF7F2] border border-[#E7E2D8] text-[#111827]">
                       {enq.itemName && (
-                        <p className="font-medium mb-1 text-[#173B63]">Item: {enq.itemName}</p>
+                        <p className="font-medium mb-1 text-[#1E293B]">Item: {enq.itemName}</p>
                       )}
                       <p>{enq.message}</p>
                     </div>
@@ -741,7 +741,7 @@ function BusinessDashboardContent() {
                             )}`}
                             target="_blank"
                             rel="noreferrer"
-                            className="px-3 py-1.5 rounded-lg border border-[#E5E7EB] bg-white text-[#111827] font-medium hover:bg-slate-50"
+                            className="px-3 py-1.5 rounded-lg border border-[#E7E2D8] bg-white text-[#111827] font-medium hover:bg-slate-50"
                           >
                             WhatsApp Reply
                           </a>
@@ -753,7 +753,7 @@ function BusinessDashboardContent() {
                             dataStore.updateEnquiryStatus(enq.id, nextStatus);
                             refreshData();
                           }}
-                          className="px-3 py-1.5 rounded-lg border border-[#E5E7EB] bg-white text-[#111827] font-medium hover:bg-slate-50"
+                          className="px-3 py-1.5 rounded-lg border border-[#E7E2D8] bg-white text-[#111827] font-medium hover:bg-slate-50"
                         >
                           Mark {enq.status === 'new' ? 'Contacted' : 'Resolved'}
                         </button>
@@ -783,10 +783,10 @@ function BusinessDashboardContent() {
                     key={opt.id}
                     type="button"
                     onClick={() => handleGenerateAiContent(opt.id as any)}
-                    className="p-4 bg-white rounded-xl border border-[#E5E7EB] text-left hover:border-[#2563EB] transition-colors"
+                    className="p-4 bg-white rounded-xl border border-[#E7E2D8] text-left hover:border-[#D97706] transition-colors"
                   >
                     <div className="flex items-center gap-2 text-xs font-semibold text-[#111827]">
-                      <Sparkles className="w-3.5 h-3.5 text-[#2563EB]" />
+                      <Sparkles className="w-3.5 h-3.5 text-[#D97706]" />
                       <span>{opt.title}</span>
                     </div>
                     <p className="text-[11px] text-[#64748B] mt-1">{opt.sub}</p>
@@ -794,7 +794,7 @@ function BusinessDashboardContent() {
                 ))}
               </div>
 
-              <div className="bg-white rounded-xl border border-[#E5E7EB] p-5 space-y-3">
+              <div className="bg-white rounded-xl border border-[#E7E2D8] p-5 space-y-3">
                 <div className="flex items-center justify-between text-xs">
                   <span className="font-semibold text-[#111827]">Draft Output</span>
                   {aiGeneratedOutput && (
@@ -804,7 +804,7 @@ function BusinessDashboardContent() {
                         navigator.clipboard.writeText(aiGeneratedOutput);
                         setStatusNotice('Draft copied to clipboard.');
                       }}
-                      className="text-[#2563EB] font-medium hover:underline"
+                      className="text-[#D97706] font-medium hover:underline"
                     >
                       Copy
                     </button>
@@ -812,11 +812,11 @@ function BusinessDashboardContent() {
                 </div>
                 {isAiGenerating ? (
                   <div className="py-8 text-center text-xs text-[#64748B] flex items-center justify-center gap-2">
-                    <RefreshCw className="w-3.5 h-3.5 animate-spin text-[#2563EB]" />
+                    <RefreshCw className="w-3.5 h-3.5 animate-spin text-[#D97706]" />
                     <span>Generating draft...</span>
                   </div>
                 ) : aiGeneratedOutput ? (
-                  <pre className="p-3.5 rounded-lg bg-[#F8FAFC] border border-[#E5E7EB] text-xs text-[#111827] whitespace-pre-wrap font-sans leading-relaxed">
+                  <pre className="p-3.5 rounded-lg bg-[#FAF7F2] border border-[#E7E2D8] text-xs text-[#111827] whitespace-pre-wrap font-sans leading-relaxed">
                     {aiGeneratedOutput}
                   </pre>
                 ) : (
@@ -838,7 +838,7 @@ function BusinessDashboardContent() {
             <button
               type="button"
               onClick={() => setShowAddCatalogueModal(true)}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[#2563EB] text-white text-xs font-medium hover:bg-[#1D4ED8]"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[#D97706] text-white text-xs font-medium hover:bg-[#B45309]"
             >
               <Plus className="w-3.5 h-3.5" />
               <span>Add Item</span>
@@ -850,7 +850,7 @@ function BusinessDashboardContent() {
               {catalogue.map((item) => (
                 <div
                   key={item.id}
-                  className="bg-white rounded-xl border border-[#E5E7EB] overflow-hidden flex flex-col justify-between"
+                  className="bg-white rounded-xl border border-[#E7E2D8] overflow-hidden flex flex-col justify-between"
                 >
                   <div>
                     {item.imageUrl && (
@@ -867,7 +867,7 @@ function BusinessDashboardContent() {
                     </div>
                   </div>
 
-                  <div className="px-4 py-3 border-t border-[#E5E7EB] flex items-center justify-between">
+                  <div className="px-4 py-3 border-t border-[#E7E2D8] flex items-center justify-between">
                     <span className="text-xs font-semibold text-[#111827]">
                       {item.isPriceOnRequest || !item.price ? 'Price on Request' : formatINR(item.price)}
                     </span>
@@ -897,7 +897,7 @@ function BusinessDashboardContent() {
                 <button
                   type="button"
                   onClick={() => setShowAddCatalogueModal(true)}
-                  className="px-4 py-2 rounded-lg bg-[#2563EB] text-white text-xs font-medium"
+                  className="px-4 py-2 rounded-lg bg-[#D97706] text-white text-xs font-medium"
                 >
                   Add First Item
                 </button>
@@ -915,7 +915,7 @@ function BusinessDashboardContent() {
             <button
               type="button"
               onClick={() => setShowRequestServiceModal(true)}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[#2563EB] text-white text-xs font-medium hover:bg-[#1D4ED8]"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[#D97706] text-white text-xs font-medium hover:bg-[#B45309]"
             >
               <Plus className="w-3.5 h-3.5" />
               <span>Request Service</span>
@@ -925,8 +925,8 @@ function BusinessDashboardContent() {
           {projects.length > 0 ? (
             <div className="space-y-4">
               {projects.map((proj) => (
-                <div key={proj.id} className="bg-white rounded-xl border border-[#E5E7EB] p-5 space-y-5">
-                  <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3 pb-4 border-b border-[#E5E7EB]">
+                <div key={proj.id} className="bg-white rounded-xl border border-[#E7E2D8] p-5 space-y-5">
+                  <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3 pb-4 border-b border-[#E7E2D8]">
                     <div>
                       <p className="text-[11px] font-medium text-[#64748B]">{proj.serviceCategory}</p>
                       <h3 className="text-base font-semibold text-[#111827] mt-0.5">{proj.title}</h3>
@@ -937,19 +937,19 @@ function BusinessDashboardContent() {
 
                   {/* Compact Financial Summary */}
                   <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
-                    <div className="p-3 rounded-lg bg-[#F8FAFC] border border-[#E5E7EB]">
+                    <div className="p-3 rounded-lg bg-[#FAF7F2] border border-[#E7E2D8]">
                       <span className="text-[#64748B]">Total</span>
                       <p className="font-semibold text-[#111827] mt-0.5">{formatINR(proj.agreedPrice)}</p>
                     </div>
-                    <div className="p-3 rounded-lg bg-[#F8FAFC] border border-[#E5E7EB]">
+                    <div className="p-3 rounded-lg bg-[#FAF7F2] border border-[#E7E2D8]">
                       <span className="text-[#64748B]">Student (80%)</span>
                       <p className="font-semibold text-[#111827] mt-0.5">{formatINR(proj.studentShare)}</p>
                     </div>
-                    <div className="p-3 rounded-lg bg-[#F8FAFC] border border-[#E5E7EB]">
+                    <div className="p-3 rounded-lg bg-[#FAF7F2] border border-[#E7E2D8]">
                       <span className="text-[#64748B]">Platform (20%)</span>
                       <p className="font-semibold text-[#111827] mt-0.5">{formatINR(proj.platformFee)}</p>
                     </div>
-                    <div className="p-3 rounded-lg bg-[#F8FAFC] border border-[#E5E7EB]">
+                    <div className="p-3 rounded-lg bg-[#FAF7F2] border border-[#E7E2D8]">
                       <span className="text-[#64748B]">Target Date</span>
                       <p className="font-semibold text-[#111827] mt-0.5">{proj.targetCompletionDate || 'Flexible'}</p>
                     </div>
@@ -957,7 +957,7 @@ function BusinessDashboardContent() {
 
                   {/* Quotation */}
                   {proj.quotation && (
-                    <div className="p-4 rounded-lg border border-[#E5E7EB] bg-[#F8FAFC] space-y-2 text-xs">
+                    <div className="p-4 rounded-lg border border-[#E7E2D8] bg-[#FAF7F2] space-y-2 text-xs">
                       <div className="flex items-center justify-between gap-2">
                         <span className="font-semibold text-[#111827]">Quotation Scope</span>
                         {proj.quotation.isAccepted ? (
@@ -966,7 +966,7 @@ function BusinessDashboardContent() {
                           <button
                             type="button"
                             onClick={() => handleApproveQuotation(proj.id)}
-                            className="px-3 py-1.5 rounded-lg bg-[#2563EB] text-white font-medium hover:bg-[#1D4ED8]"
+                            className="px-3 py-1.5 rounded-lg bg-[#D97706] text-white font-medium hover:bg-[#B45309]"
                           >
                             Approve Scope
                           </button>
@@ -980,7 +980,7 @@ function BusinessDashboardContent() {
                   {proj.milestones.length > 0 && (
                     <div className="space-y-2">
                       <h4 className="text-xs font-semibold text-[#111827]">Milestones</h4>
-                      <div className="divide-y divide-[#E5E7EB] border border-[#E5E7EB] rounded-lg">
+                      <div className="divide-y divide-[#E7E2D8] border border-[#E7E2D8] rounded-lg">
                         {proj.milestones.map((ms) => (
                           <div key={ms.id} className="p-3 flex items-center justify-between gap-3 text-xs">
                             <div>
@@ -1003,7 +1003,7 @@ function BusinessDashboardContent() {
                       <h4 className="text-xs font-semibold text-[#111827]">Deliverables</h4>
                       <div className="space-y-2">
                         {proj.deliverables.map((deliv) => (
-                          <div key={deliv.id} className="p-3.5 rounded-lg border border-[#E5E7EB] space-y-2.5 text-xs">
+                          <div key={deliv.id} className="p-3.5 rounded-lg border border-[#E7E2D8] space-y-2.5 text-xs">
                             <div className="flex items-start justify-between gap-3">
                               <div>
                                 <p className="font-medium text-[#111827]">{deliv.title}</p>
@@ -1013,7 +1013,7 @@ function BusinessDashboardContent() {
                                     href={deliv.externalUrl}
                                     target="_blank"
                                     rel="noreferrer"
-                                    className="inline-flex items-center gap-1 text-[#2563EB] hover:underline mt-1"
+                                    className="inline-flex items-center gap-1 text-[#D97706] hover:underline mt-1"
                                   >
                                     <span>Preview Link</span>
                                     <ExternalLink className="w-3 h-3" />
@@ -1031,7 +1031,7 @@ function BusinessDashboardContent() {
                                 <button
                                   type="button"
                                   onClick={() => handleApproveDeliverable(proj.id, deliv.id)}
-                                  className="px-3 py-1.5 rounded-lg bg-[#2563EB] text-white font-medium hover:bg-[#1D4ED8] inline-flex items-center gap-1"
+                                  className="px-3 py-1.5 rounded-lg bg-[#D97706] text-white font-medium hover:bg-[#B45309] inline-flex items-center gap-1"
                                 >
                                   <Check className="w-3.5 h-3.5" />
                                   <span>Approve</span>
@@ -1039,7 +1039,7 @@ function BusinessDashboardContent() {
                                 <button
                                   type="button"
                                   onClick={() => setShowRevisionModal({ projectId: proj.id, deliverableId: deliv.id })}
-                                  className="px-3 py-1.5 rounded-lg border border-[#E5E7EB] bg-white text-[#111827] font-medium hover:bg-slate-50"
+                                  className="px-3 py-1.5 rounded-lg border border-[#E7E2D8] bg-white text-[#111827] font-medium hover:bg-slate-50"
                                 >
                                   Request Revision
                                 </button>
@@ -1051,11 +1051,11 @@ function BusinessDashboardContent() {
                     </div>
                   )}
 
-                  <div className="pt-3 border-t border-[#E5E7EB] flex flex-wrap items-center justify-between gap-2 text-xs">
+                  <div className="pt-3 border-t border-[#E7E2D8] flex flex-wrap items-center justify-between gap-2 text-xs">
                     <button
                       type="button"
                       onClick={() => setSelectedProjectForChat(proj)}
-                      className="px-3 py-1.5 rounded-lg border border-[#E5E7EB] bg-white text-[#111827] font-medium hover:bg-slate-50 inline-flex items-center gap-1.5"
+                      className="px-3 py-1.5 rounded-lg border border-[#E7E2D8] bg-white text-[#111827] font-medium hover:bg-slate-50 inline-flex items-center gap-1.5"
                     >
                       <MessageSquare className="w-3.5 h-3.5 text-[#64748B]" />
                       <span>Messages ({proj.messages.length})</span>
@@ -1065,7 +1065,7 @@ function BusinessDashboardContent() {
                       <button
                         type="button"
                         onClick={() => handleCompleteProject(proj.id)}
-                        className="px-3.5 py-1.5 rounded-lg bg-[#173B63] text-white font-medium hover:bg-[#123B5D] inline-flex items-center gap-1.5"
+                        className="px-3.5 py-1.5 rounded-lg bg-[#1E293B] text-white font-medium hover:bg-[#1E293B] inline-flex items-center gap-1.5"
                       >
                         <CheckCircle2 className="w-3.5 h-3.5" />
                         <span>Approve & Complete Project</span>
@@ -1084,7 +1084,7 @@ function BusinessDashboardContent() {
                 <button
                   type="button"
                   onClick={() => setShowRequestServiceModal(true)}
-                  className="px-4 py-2 rounded-lg bg-[#2563EB] text-white text-xs font-medium"
+                  className="px-4 py-2 rounded-lg bg-[#D97706] text-white text-xs font-medium"
                 >
                   Request Service
                 </button>
@@ -1106,16 +1106,16 @@ function BusinessDashboardContent() {
             <button
               type="button"
               onClick={() => window.print()}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#2563EB] text-white text-xs font-medium hover:bg-[#1D4ED8]"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#D97706] text-white text-xs font-medium hover:bg-[#B45309]"
             >
               <Printer className="w-3.5 h-3.5" />
               <span>Print Standee Artwork</span>
             </button>
           </div>
 
-          <div className="max-w-sm mx-auto bg-white rounded-2xl p-8 border border-[#E5E7EB] text-center space-y-5">
+          <div className="max-w-sm mx-auto bg-white rounded-2xl p-8 border border-[#E7E2D8] text-center space-y-5">
             <div className="space-y-1">
-              <p className="text-[11px] font-semibold uppercase tracking-wider text-[#2563EB]">
+              <p className="text-[11px] font-semibold uppercase tracking-wider text-[#D97706]">
                 ONVER Digital Identity
               </p>
               <h3 className="text-lg font-semibold text-[#111827]">{business.name}</h3>
@@ -1124,11 +1124,11 @@ function BusinessDashboardContent() {
               </p>
             </div>
 
-            <div className="p-4 bg-[#F8FAFC] rounded-xl border border-[#E5E7EB] inline-block">
+            <div className="p-4 bg-[#FAF7F2] rounded-xl border border-[#E7E2D8] inline-block">
               {qrSvg ? (
                 <div className="w-48 h-48 mx-auto" dangerouslySetInnerHTML={{ __html: qrSvg }} />
               ) : (
-                <QrCode className="w-48 h-48 mx-auto text-[#173B63]" />
+                <QrCode className="w-48 h-48 mx-auto text-[#1E293B]" />
               )}
             </div>
 
@@ -1142,13 +1142,13 @@ function BusinessDashboardContent() {
 
       {/* ================= SETTINGS ================= */}
       {activeNav === 'settings' && (
-        <div className="bg-white rounded-xl border border-[#E5E7EB] p-6 max-w-2xl space-y-5 text-xs">
+        <div className="bg-white rounded-xl border border-[#E7E2D8] p-6 max-w-2xl space-y-5 text-xs">
           <div>
             <h2 className="text-sm font-semibold text-[#111827]">Workspace Settings</h2>
             <p className="text-[#64748B] mt-0.5">Account and storefront configuration.</p>
           </div>
 
-          <div className="divide-y divide-[#E5E7EB] border-t border-[#E5E7EB]">
+          <div className="divide-y divide-[#E7E2D8] border-t border-[#E7E2D8]">
             <div className="py-3.5 flex items-center justify-between">
               <div>
                 <p className="font-medium text-[#111827]">Verification Status</p>
@@ -1164,7 +1164,7 @@ function BusinessDashboardContent() {
               <Link
                 href={`/b/${business.slug}`}
                 target="_blank"
-                className="px-3 py-1.5 rounded-lg border border-[#E5E7EB] text-[#111827] font-medium hover:bg-slate-50"
+                className="px-3 py-1.5 rounded-lg border border-[#E7E2D8] text-[#111827] font-medium hover:bg-slate-50"
               >
                 Open
               </Link>
@@ -1195,7 +1195,7 @@ function BusinessDashboardContent() {
               placeholder="e.g. Muga Silk Scarf"
               value={itemName}
               onChange={(e) => setItemName(e.target.value)}
-              className="w-full px-3 py-2 rounded-lg border border-[#E5E7EB] focus:outline-none focus:border-[#2563EB]"
+              className="w-full px-3 py-2 rounded-lg border border-[#E7E2D8] focus:outline-none focus:border-[#D97706]"
             />
           </div>
           <div className="grid grid-cols-2 gap-3">
@@ -1204,7 +1204,7 @@ function BusinessDashboardContent() {
               <select
                 value={itemType}
                 onChange={(e) => setItemType(e.target.value as any)}
-                className="w-full px-3 py-2 rounded-lg border border-[#E5E7EB]"
+                className="w-full px-3 py-2 rounded-lg border border-[#E7E2D8]"
               >
                 <option value="product">Product</option>
                 <option value="service">Service</option>
@@ -1217,7 +1217,7 @@ function BusinessDashboardContent() {
                 placeholder="e.g. Silk Attire"
                 value={itemCat}
                 onChange={(e) => setItemCat(e.target.value)}
-                className="w-full px-3 py-2 rounded-lg border border-[#E5E7EB]"
+                className="w-full px-3 py-2 rounded-lg border border-[#E7E2D8]"
               />
             </div>
           </div>
@@ -1229,14 +1229,14 @@ function BusinessDashboardContent() {
               disabled={isPriceOnRequest}
               value={itemPrice}
               onChange={(e) => setItemPrice(e.target.value)}
-              className="w-full px-3 py-2 rounded-lg border border-[#E5E7EB] disabled:bg-slate-100"
+              className="w-full px-3 py-2 rounded-lg border border-[#E7E2D8] disabled:bg-slate-100"
             />
             <label className="flex items-center gap-2 mt-1.5 text-[#64748B] cursor-pointer">
               <input
                 type="checkbox"
                 checked={isPriceOnRequest}
                 onChange={(e) => setIsPriceOnRequest(e.target.checked)}
-                className="rounded text-[#2563EB]"
+                className="rounded text-[#D97706]"
               />
               <span>Price on Request</span>
             </label>
@@ -1247,7 +1247,7 @@ function BusinessDashboardContent() {
               rows={2}
               value={itemDesc}
               onChange={(e) => setItemDesc(e.target.value)}
-              className="w-full px-3 py-2 rounded-lg border border-[#E5E7EB]"
+              className="w-full px-3 py-2 rounded-lg border border-[#E7E2D8]"
             />
           </div>
           <ImageUploader
@@ -1261,13 +1261,13 @@ function BusinessDashboardContent() {
             <button
               type="button"
               onClick={() => setShowAddCatalogueModal(false)}
-              className="px-4 py-2 rounded-lg border border-[#E5E7EB] font-medium text-[#111827]"
+              className="px-4 py-2 rounded-lg border border-[#E7E2D8] font-medium text-[#111827]"
             >
               Cancel
             </button>
             <button
               type="submit"
-              className="px-4 py-2 rounded-lg bg-[#2563EB] text-white font-medium hover:bg-[#1D4ED8]"
+              className="px-4 py-2 rounded-lg bg-[#D97706] text-white font-medium hover:bg-[#B45309]"
             >
               Save Item
             </button>
@@ -1287,7 +1287,7 @@ function BusinessDashboardContent() {
             <select
               value={reqServiceCat}
               onChange={(e) => setReqServiceCat(e.target.value)}
-              className="w-full px-3 py-2 rounded-lg border border-[#E5E7EB]"
+              className="w-full px-3 py-2 rounded-lg border border-[#E7E2D8]"
             >
               {services.map((s) => (
                 <option key={s.id} value={s.title}>
@@ -1304,7 +1304,7 @@ function BusinessDashboardContent() {
               placeholder="e.g. Product Photography for Winter Collection"
               value={reqTitle}
               onChange={(e) => setReqTitle(e.target.value)}
-              className="w-full px-3 py-2 rounded-lg border border-[#E5E7EB]"
+              className="w-full px-3 py-2 rounded-lg border border-[#E7E2D8]"
             />
           </div>
           <div>
@@ -1314,7 +1314,7 @@ function BusinessDashboardContent() {
               required
               value={reqDesc}
               onChange={(e) => setReqDesc(e.target.value)}
-              className="w-full px-3 py-2 rounded-lg border border-[#E5E7EB]"
+              className="w-full px-3 py-2 rounded-lg border border-[#E7E2D8]"
             />
           </div>
           <div className="grid grid-cols-2 gap-3">
@@ -1324,7 +1324,7 @@ function BusinessDashboardContent() {
                 type="number"
                 value={reqBudget}
                 onChange={(e) => setReqBudget(e.target.value)}
-                className="w-full px-3 py-2 rounded-lg border border-[#E5E7EB]"
+                className="w-full px-3 py-2 rounded-lg border border-[#E7E2D8]"
               />
             </div>
             <div>
@@ -1333,7 +1333,7 @@ function BusinessDashboardContent() {
                 type="date"
                 value={reqDate}
                 onChange={(e) => setReqDate(e.target.value)}
-                className="w-full px-3 py-2 rounded-lg border border-[#E5E7EB]"
+                className="w-full px-3 py-2 rounded-lg border border-[#E7E2D8]"
               />
             </div>
           </div>
@@ -1341,13 +1341,13 @@ function BusinessDashboardContent() {
             <button
               type="button"
               onClick={() => setShowRequestServiceModal(false)}
-              className="px-4 py-2 rounded-lg border border-[#E5E7EB] font-medium text-[#111827]"
+              className="px-4 py-2 rounded-lg border border-[#E7E2D8] font-medium text-[#111827]"
             >
               Cancel
             </button>
             <button
               type="submit"
-              className="px-4 py-2 rounded-lg bg-[#2563EB] text-white font-medium hover:bg-[#1D4ED8]"
+              className="px-4 py-2 rounded-lg bg-[#D97706] text-white font-medium hover:bg-[#B45309]"
             >
               Submit Request
             </button>
@@ -1371,7 +1371,7 @@ function BusinessDashboardContent() {
                     <span className="text-[10px] text-[#64748B] mb-0.5">{m.senderName}</span>
                     <div
                       className={`px-3 py-2 rounded-lg max-w-[85%] text-xs ${
-                        isMe ? 'bg-[#2563EB] text-white' : 'bg-slate-100 text-[#111827]'
+                        isMe ? 'bg-[#D97706] text-white' : 'bg-slate-100 text-[#111827]'
                       }`}
                     >
                       {m.message}
@@ -1383,17 +1383,17 @@ function BusinessDashboardContent() {
               <p className="text-center py-12 text-xs text-[#64748B]">No messages yet.</p>
             )}
           </div>
-          <form onSubmit={handleSendMessage} className="pt-3 mt-3 border-t border-[#E5E7EB] flex gap-2">
+          <form onSubmit={handleSendMessage} className="pt-3 mt-3 border-t border-[#E7E2D8] flex gap-2">
             <input
               type="text"
               placeholder="Write a message..."
               value={newMessageText}
               onChange={(e) => setNewMessageText(e.target.value)}
-              className="flex-1 px-3 py-2 rounded-lg border border-[#E5E7EB] text-xs focus:outline-none focus:border-[#2563EB]"
+              className="flex-1 px-3 py-2 rounded-lg border border-[#E7E2D8] text-xs focus:outline-none focus:border-[#D97706]"
             />
             <button
               type="submit"
-              className="px-4 py-2 rounded-lg bg-[#2563EB] text-white text-xs font-medium hover:bg-[#1D4ED8]"
+              className="px-4 py-2 rounded-lg bg-[#D97706] text-white text-xs font-medium hover:bg-[#B45309]"
             >
               Send
             </button>
@@ -1415,19 +1415,19 @@ function BusinessDashboardContent() {
             placeholder="Explain requested changes..."
             value={revisionFeedback}
             onChange={(e) => setRevisionFeedback(e.target.value)}
-            className="w-full px-3 py-2 rounded-lg border border-[#E5E7EB]"
+            className="w-full px-3 py-2 rounded-lg border border-[#E7E2D8]"
           />
           <div className="flex justify-end gap-2">
             <button
               type="button"
               onClick={() => setShowRevisionModal(null)}
-              className="px-4 py-2 rounded-lg border border-[#E5E7EB] font-medium"
+              className="px-4 py-2 rounded-lg border border-[#E7E2D8] font-medium"
             >
               Cancel
             </button>
             <button
               type="submit"
-              className="px-4 py-2 rounded-lg bg-[#2563EB] text-white font-medium hover:bg-[#1D4ED8]"
+              className="px-4 py-2 rounded-lg bg-[#D97706] text-white font-medium hover:bg-[#B45309]"
             >
               Send Feedback
             </button>

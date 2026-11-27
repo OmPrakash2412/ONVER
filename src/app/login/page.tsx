@@ -89,7 +89,7 @@ function LoginContent() {
       footer={
         <>
           Don&apos;t have an account?{' '}
-          <Link href="/signup" className="text-[#2563EB] font-medium hover:underline">
+          <Link href="/signup" className="text-[#D97706] font-medium hover:underline">
             Create an account
           </Link>
         </>
@@ -108,7 +108,7 @@ function LoginContent() {
             {needsVerificationEmail && (
               <Link
                 href={`/verify-email?email=${encodeURIComponent(needsVerificationEmail)}`}
-                className="inline-block font-medium text-[#2563EB] hover:underline"
+                className="inline-block font-medium text-[#D97706] hover:underline"
               >
                 Verify your email now →
               </Link>
@@ -127,7 +127,7 @@ function LoginContent() {
             placeholder="name@example.com"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            className="w-full px-3 py-2 rounded-lg border border-[#E5E7EB] text-[#111827] focus:outline-none focus:border-[#2563EB]"
+            className="w-full px-3 py-2 rounded-lg border border-[#E7E2D8] text-[#111827] focus:outline-none focus:border-[#D97706]"
           />
         </div>
 
@@ -136,7 +136,7 @@ function LoginContent() {
             <label htmlFor="loginPassword" className="font-medium text-[#111827]">
               Password
             </label>
-            <Link href="/forgot-password" className="text-[#2563EB] hover:underline">
+            <Link href="/forgot-password" className="text-[#D97706] hover:underline">
               Forgot password?
             </Link>
           </div>
@@ -148,7 +148,7 @@ function LoginContent() {
               placeholder="Enter your password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              className="w-full px-3 py-2 pr-9 rounded-lg border border-[#E5E7EB] text-[#111827] focus:outline-none focus:border-[#2563EB]"
+              className="w-full px-3 py-2 pr-9 rounded-lg border border-[#E7E2D8] text-[#111827] focus:outline-none focus:border-[#D97706]"
             />
             <button
               type="button"
@@ -166,7 +166,7 @@ function LoginContent() {
             type="checkbox"
             checked={rememberMe}
             onChange={(e) => setRememberMe(e.target.checked)}
-            className="rounded border-[#E5E7EB] text-[#2563EB]"
+            className="rounded border-[#E7E2D8] text-[#D97706]"
           />
           <span>Keep me signed in</span>
         </label>
@@ -174,7 +174,7 @@ function LoginContent() {
         <button
           type="submit"
           disabled={isSubmitting}
-          className="w-full py-2.5 px-4 rounded-lg bg-[#2563EB] hover:bg-[#1D4ED8] disabled:opacity-60 text-white font-medium transition-colors"
+          className="w-full py-2.5 px-4 rounded-lg bg-[#D97706] hover:bg-[#B45309] disabled:opacity-60 text-white font-medium transition-colors"
         >
           {isSubmitting ? 'Signing in...' : 'Sign in'}
         </button>

@@ -122,7 +122,7 @@ export default function FreelancerOnboardingPage() {
             placeholder="e.g. Tezpur University"
             value={institution}
             onChange={(e) => setInstitution(e.target.value)}
-            className="w-full px-3 py-2 rounded-lg border border-[#E5E7EB] text-[#111827] focus:outline-none focus:border-[#2563EB]"
+            className="w-full px-3 py-2 rounded-lg border border-[#E7E2D8] text-[#111827] focus:outline-none focus:border-[#D97706]"
           />
         </div>
 
@@ -136,7 +136,7 @@ export default function FreelancerOnboardingPage() {
             placeholder="e.g. B.Tech Computer Science"
             value={course}
             onChange={(e) => setCourse(e.target.value)}
-            className="w-full px-3 py-2 rounded-lg border border-[#E5E7EB] text-[#111827] focus:outline-none focus:border-[#2563EB]"
+            className="w-full px-3 py-2 rounded-lg border border-[#E7E2D8] text-[#111827] focus:outline-none focus:border-[#D97706]"
           />
         </div>
 
@@ -152,8 +152,8 @@ export default function FreelancerOnboardingPage() {
                   onClick={() => toggleSkill(skill)}
                   className={`px-2.5 py-1 rounded-md border text-[11px] font-medium transition-colors ${
                     selected
-                      ? 'bg-[#173B5D] text-white border-[#173B5D]'
-                      : 'bg-white text-[#64748B] border-[#E5E7EB] hover:text-[#111827]'
+                      ? 'bg-[#1E293B] text-white border-[#1E293B]'
+                      : 'bg-white text-[#64748B] border-[#E7E2D8] hover:text-[#111827]'
                   }`}
                 >
                   {skill}
@@ -173,7 +173,7 @@ export default function FreelancerOnboardingPage() {
             placeholder="https://..."
             value={portfolioUrl}
             onChange={(e) => setPortfolioUrl(e.target.value)}
-            className="w-full px-3 py-2 rounded-lg border border-[#E5E7EB] text-[#111827] focus:outline-none focus:border-[#2563EB]"
+            className="w-full px-3 py-2 rounded-lg border border-[#E7E2D8] text-[#111827] focus:outline-none focus:border-[#D97706]"
           />
         </div>
 
@@ -187,14 +187,14 @@ export default function FreelancerOnboardingPage() {
             placeholder="Describe your digital experience..."
             value={bio}
             onChange={(e) => setBio(e.target.value)}
-            className="w-full px-3 py-2 rounded-lg border border-[#E5E7EB] text-[#111827] focus:outline-none focus:border-[#2563EB]"
+            className="w-full px-3 py-2 rounded-lg border border-[#E7E2D8] text-[#111827] focus:outline-none focus:border-[#D97706]"
           />
         </div>
 
         <button
           type="submit"
           disabled={isSubmitting}
-          className="w-full py-2.5 px-4 rounded-lg bg-[#2563EB] hover:bg-[#1D4ED8] disabled:opacity-60 text-white font-medium transition-colors"
+          className="w-full py-2.5 px-4 rounded-lg bg-[#D97706] hover:bg-[#B45309] disabled:opacity-60 text-white font-medium transition-colors"
         >
           {isSubmitting ? 'Saving profile...' : 'Continue to workspace'}
         </button>

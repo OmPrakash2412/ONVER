@@ -35,7 +35,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" className={inter.variable}>
-      <body className="min-h-screen flex flex-col bg-[#F8FAFC] text-[#111827] font-sans">
+      <body className="min-h-screen flex flex-col bg-[#FAF7F2] text-[#111827] font-sans">
         <AuthProvider>
           <SiteChrome>{children}</SiteChrome>
         </AuthProvider>

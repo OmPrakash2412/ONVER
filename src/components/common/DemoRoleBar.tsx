@@ -11,10 +11,10 @@ export const DemoRoleBar: React.FC = () => {
   const pathname = usePathname();
 
   return (
-    <div className="bg-[#123B5D] text-white text-xs border-b border-[#1B4F72] py-1.5 px-4 sticky top-0 z-50">
+    <div className="bg-[#1E293B] text-white text-xs border-b border-[#334155] py-1.5 px-4 sticky top-0 z-50">
       <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-2">
-          <span className="inline-flex items-center gap-1 font-semibold text-blue-200">
+          <span className="inline-flex items-center gap-1 font-semibold text-amber-200">
             <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
             ONVER Founder/Evaluator Bar:
           </span>
@@ -30,7 +30,7 @@ export const DemoRoleBar: React.FC = () => {
             onClick={() => switchRole('business_owner')}
             className={`px-2 py-0.5 rounded flex items-center gap-1 transition-all ${
               role === 'business_owner'
-                ? 'bg-[#2563EB] text-white font-medium shadow-sm'
+                ? 'bg-[#D97706] text-white font-medium shadow-sm'
                 : 'bg-white/10 hover:bg-white/20 text-slate-200'
             }`}
           >
@@ -42,7 +42,7 @@ export const DemoRoleBar: React.FC = () => {
             onClick={() => switchRole('student_partner')}
             className={`px-2 py-0.5 rounded flex items-center gap-1 transition-all ${
               role === 'student_partner'
-                ? 'bg-[#2563EB] text-white font-medium shadow-sm'
+                ? 'bg-[#D97706] text-white font-medium shadow-sm'
                 : 'bg-white/10 hover:bg-white/20 text-slate-200'
             }`}
           >
@@ -54,7 +54,7 @@ export const DemoRoleBar: React.FC = () => {
             onClick={() => switchRole('admin')}
             className={`px-2 py-0.5 rounded flex items-center gap-1 transition-all ${
               role === 'admin'
-                ? 'bg-[#2563EB] text-white font-medium shadow-sm'
+                ? 'bg-[#D97706] text-white font-medium shadow-sm'
                 : 'bg-white/10 hover:bg-white/20 text-slate-200'
             }`}
           >
@@ -67,7 +67,7 @@ export const DemoRoleBar: React.FC = () => {
             {role === 'business_owner' && (
               <Link
                 href="/dashboard/business"
-                className="text-blue-300 hover:text-white flex items-center gap-1 underline underline-offset-2"
+                className="text-amber-300 hover:text-white flex items-center gap-1 underline underline-offset-2"
               >
                 Go to Business Portal <ArrowRight className="w-3 h-3" />
               </Link>
@@ -75,7 +75,7 @@ export const DemoRoleBar: React.FC = () => {
             {role === 'student_partner' && (
               <Link
                 href="/dashboard/student"
-                className="text-blue-300 hover:text-white flex items-center gap-1 underline underline-offset-2"
+                className="text-amber-300 hover:text-white flex items-center gap-1 underline underline-offset-2"
               >
                 Go to Student Portal <ArrowRight className="w-3 h-3" />
               </Link>
@@ -83,7 +83,7 @@ export const DemoRoleBar: React.FC = () => {
             {role === 'admin' && (
               <Link
                 href="/admin"
-                className="text-blue-300 hover:text-white flex items-center gap-1 underline underline-offset-2"
+                className="text-amber-300 hover:text-white flex items-center gap-1 underline underline-offset-2"
               >
                 Go to Admin Portal <ArrowRight className="w-3 h-3" />
               </Link>

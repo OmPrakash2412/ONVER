@@ -94,7 +94,7 @@ function VerifyEmailContent() {
       title="Verify your email"
       subtitle="We've sent a verification code to your email address. Enter the code below to continue."
       footer={
-        <Link href="/login" className="text-[#2563EB] font-medium hover:underline">
+        <Link href="/login" className="text-[#D97706] font-medium hover:underline">
           Back to sign in
         </Link>
       }
@@ -113,7 +113,7 @@ function VerifyEmailContent() {
             </div>
           )}
           {info && (
-            <div className="p-3 rounded-lg bg-blue-50 border border-blue-200 text-[#173B5D]">
+            <div className="p-3 rounded-lg bg-amber-50 border border-amber-200 text-[#1E293B]">
               {info}
             </div>
           )}
@@ -130,13 +130,13 @@ function VerifyEmailContent() {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="name@example.com"
-                  className="flex-1 px-3 py-2 rounded-lg border border-[#E5E7EB] focus:outline-none focus:border-[#2563EB]"
+                  className="flex-1 px-3 py-2 rounded-lg border border-[#E7E2D8] focus:outline-none focus:border-[#D97706]"
                 />
                 {initialEmail && (
                   <button
                     type="button"
                     onClick={() => setEditingEmail(false)}
-                    className="px-3 py-2 rounded-lg border border-[#E5E7EB] text-[#111827] font-medium"
+                    className="px-3 py-2 rounded-lg border border-[#E7E2D8] text-[#111827] font-medium"
                   >
                     Done
                   </button>
@@ -144,12 +144,12 @@ function VerifyEmailContent() {
               </div>
             </div>
           ) : (
-            <div className="flex items-center justify-between px-3 py-2 rounded-lg bg-[#F8FAFC] border border-[#E5E7EB]">
+            <div className="flex items-center justify-between px-3 py-2 rounded-lg bg-[#FAF7F2] border border-[#E7E2D8]">
               <span className="text-[#111827] font-medium truncate">{email}</span>
               <button
                 type="button"
                 onClick={() => setEditingEmail(true)}
-                className="text-[#2563EB] font-medium hover:underline ml-2 flex-shrink-0"
+                className="text-[#D97706] font-medium hover:underline ml-2 flex-shrink-0"
               >
                 Change email
               </button>
@@ -169,14 +169,14 @@ function VerifyEmailContent() {
               placeholder="000000"
               value={otp}
               onChange={(e) => setOtp(e.target.value.replace(/[^0-9]/g, '').slice(0, 6))}
-              className="w-full px-3 py-2.5 rounded-lg border border-[#E5E7EB] text-center tracking-[0.4em] font-mono text-base text-[#111827] focus:outline-none focus:border-[#2563EB]"
+              className="w-full px-3 py-2.5 rounded-lg border border-[#E7E2D8] text-center tracking-[0.4em] font-mono text-base text-[#111827] focus:outline-none focus:border-[#D97706]"
             />
           </div>
 
           <button
             type="submit"
             disabled={isVerifying}
-            className="w-full py-2.5 px-4 rounded-lg bg-[#2563EB] hover:bg-[#1D4ED8] disabled:opacity-60 text-white font-medium transition-colors"
+            className="w-full py-2.5 px-4 rounded-lg bg-[#D97706] hover:bg-[#B45309] disabled:opacity-60 text-white font-medium transition-colors"
           >
             {isVerifying ? 'Verifying...' : 'Verify'}
           </button>
@@ -189,7 +189,7 @@ function VerifyEmailContent() {
                 type="button"
                 onClick={handleResend}
                 disabled={isResending}
-                className="text-[#2563EB] font-medium hover:underline disabled:opacity-60"
+                className="text-[#D97706] font-medium hover:underline disabled:opacity-60"
               >
                 {isResending ? 'Sending...' : 'Resend code'}
               </button>

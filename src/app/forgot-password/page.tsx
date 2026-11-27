@@ -48,7 +48,7 @@ export default function ForgotPasswordPage() {
       title="Reset your password"
       subtitle="Enter your email address and we'll send you a recovery link."
       footer={
-        <Link href="/login" className="text-[#2563EB] font-medium hover:underline">
+        <Link href="/login" className="text-[#D97706] font-medium hover:underline">
           Back to sign in
         </Link>
       }
@@ -80,14 +80,14 @@ export default function ForgotPasswordPage() {
               placeholder="name@example.com"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className="w-full px-3 py-2 rounded-lg border border-[#E5E7EB] text-[#111827] focus:outline-none focus:border-[#2563EB]"
+              className="w-full px-3 py-2 rounded-lg border border-[#E7E2D8] text-[#111827] focus:outline-none focus:border-[#D97706]"
             />
           </div>
 
           <button
             type="submit"
             disabled={isSubmitting}
-            className="w-full py-2.5 px-4 rounded-lg bg-[#2563EB] hover:bg-[#1D4ED8] disabled:opacity-60 text-white font-medium transition-colors"
+            className="w-full py-2.5 px-4 rounded-lg bg-[#D97706] hover:bg-[#B45309] disabled:opacity-60 text-white font-medium transition-colors"
           >
             {isSubmitting ? 'Sending link...' : 'Send recovery link'}
           </button>

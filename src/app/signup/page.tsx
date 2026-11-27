@@ -95,7 +95,7 @@ export default function SignupPage() {
       footer={
         <>
           Already have an account?{' '}
-          <Link href="/login" className="text-[#2563EB] font-medium hover:underline">
+          <Link href="/login" className="text-[#D97706] font-medium hover:underline">
             Sign in
           </Link>
         </>
@@ -109,18 +109,18 @@ export default function SignupPage() {
               onClick={() => setAccountType('customer')}
               className={`w-full p-4 rounded-lg border text-left transition-colors flex items-start justify-between gap-3 ${
                 accountType === 'customer'
-                  ? 'border-[#2563EB] bg-[#EFF6FF]/60'
-                  : 'border-[#E5E7EB] bg-white hover:border-slate-300'
+                  ? 'border-[#D97706] bg-[#FFFBEB]/60'
+                  : 'border-[#E7E2D8] bg-white hover:border-slate-300'
               }`}
             >
               <div>
-                <p className="text-xs font-semibold tracking-wide text-[#173B5D]">CUSTOMER</p>
+                <p className="text-xs font-semibold tracking-wide text-[#1E293B]">CUSTOMER</p>
                 <p className="text-xs text-[#64748B] mt-1">
                   Discover local businesses, products and services.
                 </p>
               </div>
               {accountType === 'customer' && (
-                <span className="w-5 h-5 rounded-full bg-[#2563EB] text-white flex items-center justify-center flex-shrink-0">
+                <span className="w-5 h-5 rounded-full bg-[#D97706] text-white flex items-center justify-center flex-shrink-0">
                   <Check className="w-3 h-3" />
                 </span>
               )}
@@ -131,18 +131,18 @@ export default function SignupPage() {
               onClick={() => setAccountType('freelancer')}
               className={`w-full p-4 rounded-lg border text-left transition-colors flex items-start justify-between gap-3 ${
                 accountType === 'freelancer'
-                  ? 'border-[#2563EB] bg-[#EFF6FF]/60'
-                  : 'border-[#E5E7EB] bg-white hover:border-slate-300'
+                  ? 'border-[#D97706] bg-[#FFFBEB]/60'
+                  : 'border-[#E7E2D8] bg-white hover:border-slate-300'
               }`}
             >
               <div>
-                <p className="text-xs font-semibold tracking-wide text-[#173B5D]">FREELANCER</p>
+                <p className="text-xs font-semibold tracking-wide text-[#1E293B]">FREELANCER</p>
                 <p className="text-xs text-[#64748B] mt-1">
                   Join ONVER and work on digital projects.
                 </p>
               </div>
               {accountType === 'freelancer' && (
-                <span className="w-5 h-5 rounded-full bg-[#2563EB] text-white flex items-center justify-center flex-shrink-0">
+                <span className="w-5 h-5 rounded-full bg-[#D97706] text-white flex items-center justify-center flex-shrink-0">
                   <Check className="w-3 h-3" />
                 </span>
               )}
@@ -152,7 +152,7 @@ export default function SignupPage() {
           <button
             type="button"
             onClick={() => setStep(2)}
-            className="w-full py-2.5 px-4 rounded-lg bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs font-medium flex items-center justify-center gap-1.5 transition-colors"
+            className="w-full py-2.5 px-4 rounded-lg bg-[#D97706] hover:bg-[#B45309] text-white text-xs font-medium flex items-center justify-center gap-1.5 transition-colors"
           >
             <span>Continue</span>
             <ArrowRight className="w-3.5 h-3.5" />
@@ -180,8 +180,8 @@ export default function SignupPage() {
                 setFullName(e.target.value);
                 setErrors((p) => ({ ...p, fullName: '' }));
               }}
-              className={`w-full px-3 py-2 rounded-lg border text-[#111827] focus:outline-none focus:border-[#2563EB] ${
-                errors.fullName ? 'border-rose-400' : 'border-[#E5E7EB]'
+              className={`w-full px-3 py-2 rounded-lg border text-[#111827] focus:outline-none focus:border-[#D97706] ${
+                errors.fullName ? 'border-rose-400' : 'border-[#E7E2D8]'
               }`}
             />
             {errors.fullName && <p className="text-rose-600 text-[11px] mt-1">{errors.fullName}</p>}
@@ -201,8 +201,8 @@ export default function SignupPage() {
                 setEmail(e.target.value);
                 setErrors((p) => ({ ...p, email: '' }));
               }}
-              className={`w-full px-3 py-2 rounded-lg border text-[#111827] focus:outline-none focus:border-[#2563EB] ${
-                errors.email ? 'border-rose-400' : 'border-[#E5E7EB]'
+              className={`w-full px-3 py-2 rounded-lg border text-[#111827] focus:outline-none focus:border-[#D97706] ${
+                errors.email ? 'border-rose-400' : 'border-[#E7E2D8]'
               }`}
             />
             {errors.email && <p className="text-rose-600 text-[11px] mt-1">{errors.email}</p>}
@@ -223,8 +223,8 @@ export default function SignupPage() {
                   setPassword(e.target.value);
                   setErrors((p) => ({ ...p, password: '' }));
                 }}
-                className={`w-full px-3 py-2 pr-9 rounded-lg border text-[#111827] focus:outline-none focus:border-[#2563EB] ${
-                  errors.password ? 'border-rose-400' : 'border-[#E5E7EB]'
+                className={`w-full px-3 py-2 pr-9 rounded-lg border text-[#111827] focus:outline-none focus:border-[#D97706] ${
+                  errors.password ? 'border-rose-400' : 'border-[#E7E2D8]'
                 }`}
               />
               <button
@@ -254,8 +254,8 @@ export default function SignupPage() {
                   setConfirmPassword(e.target.value);
                   setErrors((p) => ({ ...p, confirmPassword: '' }));
                 }}
-                className={`w-full px-3 py-2 pr-9 rounded-lg border text-[#111827] focus:outline-none focus:border-[#2563EB] ${
-                  errors.confirmPassword ? 'border-rose-400' : 'border-[#E5E7EB]'
+                className={`w-full px-3 py-2 pr-9 rounded-lg border text-[#111827] focus:outline-none focus:border-[#D97706] ${
+                  errors.confirmPassword ? 'border-rose-400' : 'border-[#E7E2D8]'
                 }`}
               />
               <button
@@ -281,15 +281,15 @@ export default function SignupPage() {
                   setAcceptedTerms(e.target.checked);
                   setErrors((p) => ({ ...p, acceptedTerms: '' }));
                 }}
-                className="mt-0.5 rounded border-[#E5E7EB] text-[#2563EB]"
+                className="mt-0.5 rounded border-[#E7E2D8] text-[#D97706]"
               />
               <span>
                 I agree to the{' '}
-                <Link href="/terms" className="text-[#2563EB] hover:underline">
+                <Link href="/terms" className="text-[#D97706] hover:underline">
                   Terms of Service
                 </Link>{' '}
                 and{' '}
-                <Link href="/privacy" className="text-[#2563EB] hover:underline">
+                <Link href="/privacy" className="text-[#D97706] hover:underline">
                   Privacy Policy
                 </Link>
                 .
@@ -304,7 +304,7 @@ export default function SignupPage() {
             <button
               type="button"
               onClick={() => setStep(1)}
-              className="px-3.5 py-2.5 rounded-lg border border-[#E5E7EB] text-[#111827] font-medium hover:bg-slate-50 inline-flex items-center gap-1"
+              className="px-3.5 py-2.5 rounded-lg border border-[#E7E2D8] text-[#111827] font-medium hover:bg-slate-50 inline-flex items-center gap-1"
             >
               <ArrowLeft className="w-3.5 h-3.5" />
               <span>Back</span>
@@ -312,7 +312,7 @@ export default function SignupPage() {
             <button
               type="submit"
               disabled={isSubmitting}
-              className="flex-1 py-2.5 px-4 rounded-lg bg-[#2563EB] hover:bg-[#1D4ED8] disabled:opacity-60 text-white font-medium transition-colors"
+              className="flex-1 py-2.5 px-4 rounded-lg bg-[#D97706] hover:bg-[#B45309] disabled:opacity-60 text-white font-medium transition-colors"
             >
               {isSubmitting ? 'Creating account...' : 'Create account'}
             </button>

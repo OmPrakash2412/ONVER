@@ -107,9 +107,9 @@ export default function AdminDashboardPage() {
 
   if (isLoading) {
     return (
-      <div className="min-h-screen bg-[#F8FAFC] flex items-center justify-center">
+      <div className="min-h-screen bg-[#FAF7F2] flex items-center justify-center">
         <div className="text-center space-y-2 text-xs text-[#64748B]">
-          <div className="w-6 h-6 border-2 border-[#2563EB] border-t-transparent rounded-full animate-spin mx-auto" />
+          <div className="w-6 h-6 border-2 border-[#D97706] border-t-transparent rounded-full animate-spin mx-auto" />
           <p>Loading admin workspace...</p>
         </div>
       </div>
@@ -118,8 +118,8 @@ export default function AdminDashboardPage() {
 
   if (user?.role !== 'admin') {
     return (
-      <div className="min-h-screen bg-[#F8FAFC] flex items-center justify-center p-6">
-        <div className="text-center max-w-sm space-y-3 bg-white p-8 rounded-xl border border-[#E5E7EB]">
+      <div className="min-h-screen bg-[#FAF7F2] flex items-center justify-center p-6">
+        <div className="text-center max-w-sm space-y-3 bg-white p-8 rounded-xl border border-[#E7E2D8]">
           <ShieldCheck className="w-8 h-8 text-slate-400 mx-auto" />
           <h2 className="text-base font-semibold text-[#111827]">Admin Access Required</h2>
           <p className="text-xs text-[#64748B]">
@@ -127,7 +127,7 @@ export default function AdminDashboardPage() {
           </p>
           <Link
             href="/login?redirect=/admin&required_role=admin"
-            className="inline-block px-4 py-2 rounded-lg bg-[#2563EB] text-white text-xs font-medium"
+            className="inline-block px-4 py-2 rounded-lg bg-[#D97706] text-white text-xs font-medium"
           >
             Go to Sign In
           </Link>
@@ -223,21 +223,21 @@ export default function AdminDashboardPage() {
         <div className="space-y-6">
           {/* Essential Action & Transaction Summary */}
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-            <div className="bg-white rounded-xl border border-[#E5E7EB] p-4">
+            <div className="bg-white rounded-xl border border-[#E7E2D8] p-4">
               <p className="text-xs text-[#64748B]">Pending Businesses</p>
               <p className="text-xl font-semibold text-[#111827] mt-1">{pendingBusinesses.length}</p>
             </div>
-            <div className="bg-white rounded-xl border border-[#E5E7EB] p-4">
+            <div className="bg-white rounded-xl border border-[#E7E2D8] p-4">
               <p className="text-xs text-[#64748B]">Pending Students</p>
               <p className="text-xl font-semibold text-[#111827] mt-1">{pendingStudents.length}</p>
             </div>
-            <div className="bg-white rounded-xl border border-[#E5E7EB] p-4">
+            <div className="bg-white rounded-xl border border-[#E7E2D8] p-4">
               <p className="text-xs text-[#64748B]">Gross Volume</p>
               <p className="text-xl font-semibold text-[#111827] mt-1">
                 {formatINR(metrics.totalTransactionVolume)}
               </p>
             </div>
-            <div className="bg-white rounded-xl border border-[#E5E7EB] p-4">
+            <div className="bg-white rounded-xl border border-[#E7E2D8] p-4">
               <p className="text-xs text-[#64748B]">Platform Commission (20%)</p>
               <p className="text-xl font-semibold text-emerald-700 mt-1">
                 {formatINR(metrics.totalCommissionsEarned)}
@@ -247,19 +247,19 @@ export default function AdminDashboardPage() {
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
             {/* Pending Business Approvals */}
-            <div className="bg-white rounded-xl border border-[#E5E7EB]">
-              <div className="px-5 py-3.5 border-b border-[#E5E7EB] flex items-center justify-between">
+            <div className="bg-white rounded-xl border border-[#E7E2D8]">
+              <div className="px-5 py-3.5 border-b border-[#E7E2D8] flex items-center justify-between">
                 <h3 className="text-sm font-semibold text-[#111827]">Pending Business Approvals</h3>
                 <button
                   type="button"
                   onClick={() => setActiveNav('businesses')}
-                  className="text-xs font-medium text-[#2563EB] hover:underline"
+                  className="text-xs font-medium text-[#D97706] hover:underline"
                 >
                   View all
                 </button>
               </div>
               {pendingBusinesses.length > 0 ? (
-                <div className="divide-y divide-[#E5E7EB]">
+                <div className="divide-y divide-[#E7E2D8]">
                   {pendingBusinesses.map((biz) => (
                     <div key={biz.id} className="p-4 flex items-center justify-between gap-3 text-xs">
                       <div>
@@ -272,14 +272,14 @@ export default function AdminDashboardPage() {
                         <button
                           type="button"
                           onClick={() => handleUpdateBusinessStatus(biz.id, 'approved')}
-                          className="px-2.5 py-1 rounded-md bg-[#2563EB] text-white font-medium hover:bg-[#1D4ED8]"
+                          className="px-2.5 py-1 rounded-md bg-[#D97706] text-white font-medium hover:bg-[#B45309]"
                         >
                           Approve
                         </button>
                         <button
                           type="button"
                           onClick={() => handleUpdateBusinessStatus(biz.id, 'rejected')}
-                          className="px-2.5 py-1 rounded-md border border-[#E5E7EB] text-rose-600 font-medium hover:bg-rose-50"
+                          className="px-2.5 py-1 rounded-md border border-[#E7E2D8] text-rose-600 font-medium hover:bg-rose-50"
                         >
                           Reject
                         </button>
@@ -295,19 +295,19 @@ export default function AdminDashboardPage() {
             </div>
 
             {/* Pending Student Verifications */}
-            <div className="bg-white rounded-xl border border-[#E5E7EB]">
-              <div className="px-5 py-3.5 border-b border-[#E5E7EB] flex items-center justify-between">
+            <div className="bg-white rounded-xl border border-[#E7E2D8]">
+              <div className="px-5 py-3.5 border-b border-[#E7E2D8] flex items-center justify-between">
                 <h3 className="text-sm font-semibold text-[#111827]">Pending Student Verifications</h3>
                 <button
                   type="button"
                   onClick={() => setActiveNav('students')}
-                  className="text-xs font-medium text-[#2563EB] hover:underline"
+                  className="text-xs font-medium text-[#D97706] hover:underline"
                 >
                   View all
                 </button>
               </div>
               {pendingStudents.length > 0 ? (
-                <div className="divide-y divide-[#E5E7EB]">
+                <div className="divide-y divide-[#E7E2D8]">
                   {pendingStudents.map((stud) => (
                     <div key={stud.id} className="p-4 flex items-center justify-between gap-3 text-xs">
                       <div>
@@ -317,7 +317,7 @@ export default function AdminDashboardPage() {
                       <button
                         type="button"
                         onClick={() => handleUpdateStudentVerification(stud.id, 'verified')}
-                        className="px-2.5 py-1 rounded-md bg-[#2563EB] text-white font-medium hover:bg-[#1D4ED8]"
+                        className="px-2.5 py-1 rounded-md bg-[#D97706] text-white font-medium hover:bg-[#B45309]"
                       >
                         Verify
                       </button>
@@ -334,19 +334,19 @@ export default function AdminDashboardPage() {
 
           {/* Projects Requiring Attention & Open Disputes */}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-            <div className="bg-white rounded-xl border border-[#E5E7EB]">
-              <div className="px-5 py-3.5 border-b border-[#E5E7EB] flex items-center justify-between">
+            <div className="bg-white rounded-xl border border-[#E7E2D8]">
+              <div className="px-5 py-3.5 border-b border-[#E7E2D8] flex items-center justify-between">
                 <h3 className="text-sm font-semibold text-[#111827]">Projects Requiring Attention</h3>
                 <button
                   type="button"
                   onClick={() => setActiveNav('projects')}
-                  className="text-xs font-medium text-[#2563EB] hover:underline"
+                  className="text-xs font-medium text-[#D97706] hover:underline"
                 >
                   Manage
                 </button>
               </div>
               {attentionProjects.length > 0 ? (
-                <div className="divide-y divide-[#E5E7EB]">
+                <div className="divide-y divide-[#E7E2D8]">
                   {attentionProjects.map((proj) => (
                     <div key={proj.id} className="p-4 flex items-center justify-between gap-3 text-xs">
                       <div>
@@ -359,7 +359,7 @@ export default function AdminDashboardPage() {
                           setShowQuoteModal(proj);
                           setQuotePrice(proj.agreedPrice.toString());
                         }}
-                        className="px-2.5 py-1 rounded-md border border-[#E5E7EB] text-[#111827] font-medium hover:bg-slate-50"
+                        className="px-2.5 py-1 rounded-md border border-[#E7E2D8] text-[#111827] font-medium hover:bg-slate-50"
                       >
                         Quote / Assign
                       </button>
@@ -373,19 +373,19 @@ export default function AdminDashboardPage() {
               )}
             </div>
 
-            <div className="bg-white rounded-xl border border-[#E5E7EB]">
-              <div className="px-5 py-3.5 border-b border-[#E5E7EB] flex items-center justify-between">
+            <div className="bg-white rounded-xl border border-[#E7E2D8]">
+              <div className="px-5 py-3.5 border-b border-[#E7E2D8] flex items-center justify-between">
                 <h3 className="text-sm font-semibold text-[#111827]">Pending Disputes</h3>
                 <button
                   type="button"
                   onClick={() => setActiveNav('disputes')}
-                  className="text-xs font-medium text-[#2563EB] hover:underline"
+                  className="text-xs font-medium text-[#D97706] hover:underline"
                 >
                   Disputes
                 </button>
               </div>
               {openDisputes.length > 0 ? (
-                <div className="divide-y divide-[#E5E7EB]">
+                <div className="divide-y divide-[#E7E2D8]">
                   {openDisputes.map((d) => (
                     <div key={d.id} className="p-4 text-xs">
                       <p className="font-medium text-[#111827]">{d.reason}</p>
@@ -413,8 +413,8 @@ export default function AdminDashboardPage() {
                   onClick={() => setBizFilter(f)}
                   className={`px-3 py-1.5 rounded-lg text-xs font-medium capitalize border transition-colors ${
                     bizFilter === f
-                      ? 'bg-[#173B63] text-white border-[#173B63]'
-                      : 'bg-white text-[#64748B] border-[#E5E7EB] hover:text-[#111827]'
+                      ? 'bg-[#1E293B] text-white border-[#1E293B]'
+                      : 'bg-white text-[#64748B] border-[#E7E2D8] hover:text-[#111827]'
                   }`}
                 >
                   {f}
@@ -424,10 +424,10 @@ export default function AdminDashboardPage() {
             <span className="text-xs text-[#64748B]">{filteredBusinesses.length} listing(s)</span>
           </div>
 
-          <div className="bg-white rounded-xl border border-[#E5E7EB] overflow-hidden">
+          <div className="bg-white rounded-xl border border-[#E7E2D8] overflow-hidden">
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs">
-                <thead className="bg-[#F8FAFC] border-b border-[#E5E7EB] text-[#64748B]">
+                <thead className="bg-[#FAF7F2] border-b border-[#E7E2D8] text-[#64748B]">
                   <tr>
                     <th className="px-4 py-3 font-medium">Business</th>
                     <th className="px-4 py-3 font-medium">Category</th>
@@ -437,7 +437,7 @@ export default function AdminDashboardPage() {
                     <th className="px-4 py-3 font-medium text-right">Actions</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#E5E7EB] text-[#111827]">
+                <tbody className="divide-y divide-[#E7E2D8] text-[#111827]">
                   {filteredBusinesses.map((biz) => (
                     <tr key={biz.id} className="hover:bg-slate-50/50">
                       <td className="px-4 py-3 font-medium">
@@ -447,7 +447,7 @@ export default function AdminDashboardPage() {
                             href={`/b/${biz.slug}`}
                             target="_blank"
                             aria-label={`Open ${biz.name} storefront`}
-                            className="text-[#2563EB]"
+                            className="text-[#D97706]"
                           >
                             <ExternalLink className="w-3.5 h-3.5" />
                           </Link>
@@ -468,7 +468,7 @@ export default function AdminDashboardPage() {
                           <button
                             type="button"
                             onClick={() => handleUpdateBusinessStatus(biz.id, 'approved')}
-                            className="px-2.5 py-1 rounded-md bg-[#2563EB] text-white text-[11px] font-medium hover:bg-[#1D4ED8]"
+                            className="px-2.5 py-1 rounded-md bg-[#D97706] text-white text-[11px] font-medium hover:bg-[#B45309]"
                           >
                             Approve
                           </button>
@@ -476,7 +476,7 @@ export default function AdminDashboardPage() {
                           <button
                             type="button"
                             onClick={() => handleUpdateBusinessStatus(biz.id, 'suspended')}
-                            className="px-2.5 py-1 rounded-md border border-[#E5E7EB] text-rose-600 text-[11px] font-medium hover:bg-rose-50"
+                            className="px-2.5 py-1 rounded-md border border-[#E7E2D8] text-rose-600 text-[11px] font-medium hover:bg-rose-50"
                           >
                             Suspend
                           </button>
@@ -503,8 +503,8 @@ export default function AdminDashboardPage() {
                   onClick={() => setStudentFilter(f)}
                   className={`px-3 py-1.5 rounded-lg text-xs font-medium capitalize border transition-colors ${
                     studentFilter === f
-                      ? 'bg-[#173B63] text-white border-[#173B63]'
-                      : 'bg-white text-[#64748B] border-[#E5E7EB] hover:text-[#111827]'
+                      ? 'bg-[#1E293B] text-white border-[#1E293B]'
+                      : 'bg-white text-[#64748B] border-[#E7E2D8] hover:text-[#111827]'
                   }`}
                 >
                   {f}
@@ -514,10 +514,10 @@ export default function AdminDashboardPage() {
             <span className="text-xs text-[#64748B]">{filteredStudents.length} partner(s)</span>
           </div>
 
-          <div className="bg-white rounded-xl border border-[#E5E7EB] overflow-hidden">
+          <div className="bg-white rounded-xl border border-[#E7E2D8] overflow-hidden">
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs">
-                <thead className="bg-[#F8FAFC] border-b border-[#E5E7EB] text-[#64748B]">
+                <thead className="bg-[#FAF7F2] border-b border-[#E7E2D8] text-[#64748B]">
                   <tr>
                     <th className="px-4 py-3 font-medium">Student</th>
                     <th className="px-4 py-3 font-medium">Institution</th>
@@ -527,7 +527,7 @@ export default function AdminDashboardPage() {
                     <th className="px-4 py-3 font-medium text-right">Actions</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#E5E7EB] text-[#111827]">
+                <tbody className="divide-y divide-[#E7E2D8] text-[#111827]">
                   {filteredStudents.map((stud) => (
                     <tr key={stud.id} className="hover:bg-slate-50/50">
                       <td className="px-4 py-3 font-medium">{stud.fullName}</td>
@@ -547,7 +547,7 @@ export default function AdminDashboardPage() {
                           <button
                             type="button"
                             onClick={() => handleUpdateStudentVerification(stud.id, 'verified')}
-                            className="px-2.5 py-1 rounded-md bg-[#2563EB] text-white text-[11px] font-medium hover:bg-[#1D4ED8]"
+                            className="px-2.5 py-1 rounded-md bg-[#D97706] text-white text-[11px] font-medium hover:bg-[#B45309]"
                           >
                             Verify
                           </button>
@@ -555,7 +555,7 @@ export default function AdminDashboardPage() {
                           <button
                             type="button"
                             onClick={() => handleUpdateStudentVerification(stud.id, 'unverified')}
-                            className="px-2.5 py-1 rounded-md border border-[#E5E7EB] text-[#64748B] text-[11px] font-medium hover:bg-slate-50"
+                            className="px-2.5 py-1 rounded-md border border-[#E7E2D8] text-[#64748B] text-[11px] font-medium hover:bg-slate-50"
                           >
                             Revoke
                           </button>
@@ -574,7 +574,7 @@ export default function AdminDashboardPage() {
       {activeNav === 'projects' && (
         <div className="space-y-4">
           {projects.map((proj) => (
-            <div key={proj.id} className="bg-white rounded-xl border border-[#E5E7EB] p-5 space-y-3 text-xs">
+            <div key={proj.id} className="bg-white rounded-xl border border-[#E7E2D8] p-5 space-y-3 text-xs">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                 <div>
                   <p className="text-[11px] text-[#64748B]">{proj.serviceCategory}</p>
@@ -589,7 +589,7 @@ export default function AdminDashboardPage() {
                 </div>
               </div>
 
-              <p className="text-[#64748B] bg-[#F8FAFC] p-3 rounded-lg border border-[#E5E7EB]">{proj.description}</p>
+              <p className="text-[#64748B] bg-[#FAF7F2] p-3 rounded-lg border border-[#E7E2D8]">{proj.description}</p>
 
               <div className="pt-1 flex items-center justify-between">
                 <span className="text-[11px] text-[#64748B]">
@@ -601,7 +601,7 @@ export default function AdminDashboardPage() {
                     setShowQuoteModal(proj);
                     setQuotePrice(proj.agreedPrice.toString());
                   }}
-                  className="px-3.5 py-1.5 rounded-lg bg-[#173B63] text-white font-medium hover:bg-[#123B5D]"
+                  className="px-3.5 py-1.5 rounded-lg bg-[#1E293B] text-white font-medium hover:bg-[#1E293B]"
                 >
                   Issue Quote & Assign
                 </button>
@@ -613,15 +613,15 @@ export default function AdminDashboardPage() {
 
       {/* ================= TRANSACTIONS ================= */}
       {activeNav === 'transactions' && (
-        <div className="bg-white rounded-xl border border-[#E5E7EB] overflow-hidden">
-          <div className="px-5 py-3.5 border-b border-[#E5E7EB] flex items-center justify-between text-xs">
+        <div className="bg-white rounded-xl border border-[#E7E2D8] overflow-hidden">
+          <div className="px-5 py-3.5 border-b border-[#E7E2D8] flex items-center justify-between text-xs">
             <span className="font-semibold text-[#111827]">20% Commission Ledger</span>
             <span className="text-[#64748B]">{transactions.length} transaction(s)</span>
           </div>
           {transactions.length > 0 ? (
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs">
-                <thead className="bg-[#F8FAFC] border-b border-[#E5E7EB] text-[#64748B]">
+                <thead className="bg-[#FAF7F2] border-b border-[#E7E2D8] text-[#64748B]">
                   <tr>
                     <th className="px-4 py-3 font-medium">Reference</th>
                     <th className="px-4 py-3 font-medium">Business</th>
@@ -632,14 +632,14 @@ export default function AdminDashboardPage() {
                     <th className="px-4 py-3 font-medium">Status</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#E5E7EB] text-[#111827]">
+                <tbody className="divide-y divide-[#E7E2D8] text-[#111827]">
                   {transactions.map((t) => (
                     <tr key={t.id} className="hover:bg-slate-50/50">
                       <td className="px-4 py-3 font-mono text-[11px] text-[#64748B]">{t.providerReference}</td>
                       <td className="px-4 py-3 font-medium">{t.businessName}</td>
                       <td className="px-4 py-3 text-[#64748B]">{t.studentName || '—'}</td>
                       <td className="px-4 py-3 font-medium">{formatINR(t.grossAmount)}</td>
-                      <td className="px-4 py-3 text-[#2563EB] font-medium">{formatINR(t.commissionAmount)}</td>
+                      <td className="px-4 py-3 text-[#D97706] font-medium">{formatINR(t.commissionAmount)}</td>
                       <td className="px-4 py-3 text-emerald-700 font-medium">{formatINR(t.studentGrossShare)}</td>
                       <td className="px-4 py-3">
                         <StatusBadge label={t.settlementStatus || 'settled'} tone="success" />
@@ -659,7 +659,7 @@ export default function AdminDashboardPage() {
       {activeNav === 'disputes' && (
         <div className="space-y-4">
           {disputes.length > 0 ? (
-            <div className="bg-white rounded-xl border border-[#E5E7EB] divide-y divide-[#E5E7EB]">
+            <div className="bg-white rounded-xl border border-[#E7E2D8] divide-y divide-[#E7E2D8]">
               {disputes.map((d) => (
                 <div key={d.id} className="p-4 flex items-center justify-between gap-3 text-xs">
                   <div>
@@ -682,12 +682,12 @@ export default function AdminDashboardPage() {
 
       {/* ================= SETTINGS ================= */}
       {activeNav === 'settings' && (
-        <div className="bg-white rounded-xl border border-[#E5E7EB] p-6 max-w-2xl space-y-4 text-xs">
+        <div className="bg-white rounded-xl border border-[#E7E2D8] p-6 max-w-2xl space-y-4 text-xs">
           <div>
             <h2 className="text-sm font-semibold text-[#111827]">Platform Configuration</h2>
             <p className="text-[#64748B] mt-0.5">Core marketplace governance parameters.</p>
           </div>
-          <div className="divide-y divide-[#E5E7EB] border-t border-[#E5E7EB]">
+          <div className="divide-y divide-[#E7E2D8] border-t border-[#E7E2D8]">
             <div className="py-3.5 flex items-center justify-between">
               <div>
                 <p className="font-medium text-[#111827]">Platform Commission Rate</p>
@@ -729,7 +729,7 @@ export default function AdminDashboardPage() {
                 required
                 value={quotePrice}
                 onChange={(e) => setQuotePrice(e.target.value)}
-                className="w-full px-3 py-2 rounded-lg border border-[#E5E7EB]"
+                className="w-full px-3 py-2 rounded-lg border border-[#E7E2D8]"
               />
             </div>
             <div>
@@ -739,7 +739,7 @@ export default function AdminDashboardPage() {
                 required
                 value={quoteDays}
                 onChange={(e) => setQuoteDays(e.target.value)}
-                className="w-full px-3 py-2 rounded-lg border border-[#E5E7EB]"
+                className="w-full px-3 py-2 rounded-lg border border-[#E7E2D8]"
               />
             </div>
           </div>
@@ -749,7 +749,7 @@ export default function AdminDashboardPage() {
             <select
               value={selectedStudentId}
               onChange={(e) => setSelectedStudentId(e.target.value)}
-              className="w-full px-3 py-2 rounded-lg border border-[#E5E7EB]"
+              className="w-full px-3 py-2 rounded-lg border border-[#E7E2D8]"
             >
               <option value="">Select a student partner...</option>
               {students.map((s) => (
@@ -767,11 +767,11 @@ export default function AdminDashboardPage() {
               placeholder="Outline deliverables and expectations..."
               value={quoteScope}
               onChange={(e) => setQuoteScope(e.target.value)}
-              className="w-full px-3 py-2 rounded-lg border border-[#E5E7EB]"
+              className="w-full px-3 py-2 rounded-lg border border-[#E7E2D8]"
             />
           </div>
 
-          <div className="p-3 rounded-lg bg-[#F8FAFC] border border-[#E5E7EB] text-[#64748B]">
+          <div className="p-3 rounded-lg bg-[#FAF7F2] border border-[#E7E2D8] text-[#64748B]">
             20% ONVER fee: <strong className="text-[#111827]">{formatINR(Math.round(Number(quotePrice) * 0.2))}</strong> ·
             80% student payout: <strong className="text-[#111827]">{formatINR(Math.round(Number(quotePrice) * 0.8))}</strong>
           </div>
@@ -780,13 +780,13 @@ export default function AdminDashboardPage() {
             <button
               type="button"
               onClick={() => setShowQuoteModal(null)}
-              className="px-4 py-2 rounded-lg border border-[#E5E7EB] font-medium"
+              className="px-4 py-2 rounded-lg border border-[#E7E2D8] font-medium"
             >
               Cancel
             </button>
             <button
               type="submit"
-              className="px-4 py-2 rounded-lg bg-[#2563EB] text-white font-medium hover:bg-[#1D4ED8]"
+              className="px-4 py-2 rounded-lg bg-[#D97706] text-white font-medium hover:bg-[#B45309]"
             >
               Issue Quotation
             </button>

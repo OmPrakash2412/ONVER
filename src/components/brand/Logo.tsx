@@ -26,8 +26,8 @@ export const Logo: React.FC<LogoProps> = ({
 
   const currentSize = sizeMap[size];
   const isWhite = variant === 'white';
-  const textColor = isWhite ? 'text-white' : 'text-[#173B63]';
-  const taglineColor = isWhite ? 'text-blue-200' : 'text-[#64748B]';
+  const textColor = isWhite ? 'text-white' : 'text-[#1E293B]';
+  const taglineColor = isWhite ? 'text-amber-200' : 'text-[#64748B]';
 
   return (
     <div className={`inline-flex items-center gap-2.5 select-none group ${className}`}>
@@ -43,14 +43,14 @@ export const Logo: React.FC<LogoProps> = ({
       >
         <defs>
           <linearGradient id={oGradId} x1="4" y1="7" x2="29" y2="33" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stopColor={isWhite ? '#FFFFFF' : '#1E40AF'} />
-            <stop offset="100%" stopColor={isWhite ? '#DBEAFE' : '#2563EB'} />
+            <stop offset="0%" stopColor={isWhite ? '#FFFFFF' : '#1E293B'} />
+            <stop offset="100%" stopColor={isWhite ? '#FEF3C7' : '#334155'} />
           </linearGradient>
 
           <linearGradient id={vGradId} x1="19" y1="8" x2="38" y2="35" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stopColor={isWhite ? '#7DD3FC' : '#60A5FA'} />
-            <stop offset="55%" stopColor={isWhite ? '#38BDF8' : '#3B82F6'} />
-            <stop offset="100%" stopColor={isWhite ? '#0EA5E9' : '#2563EB'} />
+            <stop offset="0%" stopColor={isWhite ? '#FDE68A' : '#FBBF24'} />
+            <stop offset="55%" stopColor={isWhite ? '#FBBF24' : '#F59E0B'} />
+            <stop offset="100%" stopColor={isWhite ? '#F59E0B' : '#D97706'} />
           </linearGradient>
 
           <filter id={shadowId} x="-20%" y="-20%" width="140%" height="140%">
@@ -58,7 +58,7 @@ export const Logo: React.FC<LogoProps> = ({
               dx="0"
               dy="1.5"
               stdDeviation="1.4"
-              floodColor={isWhite ? '#091E36' : '#123B5D'}
+              floodColor={isWhite ? '#111827' : '#1E293B'}
               floodOpacity="0.22"
             />
           </filter>

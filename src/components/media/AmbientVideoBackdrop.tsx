@@ -17,7 +17,7 @@ interface AmbientVideoBackdropProps {
 export function AmbientVideoBackdrop({
   posterImage = 'https://images.unsplash.com/photo-1544816155-12df9643f363?w=1200&auto=format&fit=crop&q=80',
   videoSrc = 'https://videos.pexels.com/video-files/3129671/3129671-uhd_2560_1440_30fps.mp4',
-  overlayClassName = 'bg-gradient-to-r from-[#0B253A]/85 via-[#123B5D]/75 to-[#0B253A]/68',
+  overlayClassName = 'bg-gradient-to-r from-[#111827]/88 via-[#1E293B]/78 to-[#111827]/70',
 }: AmbientVideoBackdropProps) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const [videoFailed, setVideoFailed] = useState(!videoSrc);
@@ -38,7 +38,7 @@ export function AmbientVideoBackdrop({
 
       ctx.clearRect(0, 0, w, h);
 
-      // Soft moving ambient light orbs in ONVER Navy & Blue
+      // Soft moving ambient light orbs in Charcoal & Amber
       const g1 = ctx.createRadialGradient(
         w * (0.25 + 0.12 * Math.sin(t)),
         h * (0.35 + 0.15 * Math.cos(t * 0.8)),
@@ -47,8 +47,8 @@ export function AmbientVideoBackdrop({
         h * 0.4,
         w * 0.55
       );
-      g1.addColorStop(0, 'rgba(37, 99, 235, 0.38)');
-      g1.addColorStop(1, 'rgba(11, 37, 58, 0)');
+      g1.addColorStop(0, 'rgba(245, 158, 11, 0.28)');
+      g1.addColorStop(1, 'rgba(17, 24, 39, 0)');
 
       const g2 = ctx.createRadialGradient(
         w * (0.78 + 0.1 * Math.cos(t * 0.7)),
@@ -58,8 +58,8 @@ export function AmbientVideoBackdrop({
         h * 0.6,
         w * 0.5
       );
-      g2.addColorStop(0, 'rgba(56, 189, 248, 0.25)');
-      g2.addColorStop(1, 'rgba(11, 37, 58, 0)');
+      g2.addColorStop(0, 'rgba(217, 119, 6, 0.22)');
+      g2.addColorStop(1, 'rgba(17, 24, 39, 0)');
 
       ctx.fillStyle = g1;
       ctx.fillRect(0, 0, w, h);

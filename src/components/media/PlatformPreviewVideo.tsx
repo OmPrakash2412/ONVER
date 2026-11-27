@@ -55,7 +55,7 @@ export function PlatformPreviewVideo() {
   const Icon = scene.icon;
 
   return (
-    <div className="bg-white rounded-2xl border border-[#E5E7EB] overflow-hidden shadow-card">
+    <div className="bg-white rounded-2xl border border-[#E7E2D8] overflow-hidden shadow-card">
       <div className="relative aspect-[16/9] bg-slate-900 overflow-hidden">
         <SafeImage
           src={scene.image}
@@ -64,27 +64,27 @@ export function PlatformPreviewVideo() {
             isPlaying ? 'scale-105' : 'scale-100'
           }`}
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#0B253A]/85 via-[#0B253A]/30 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#111827]/85 via-[#111827]/30 to-transparent" />
 
-        <div className="absolute top-3 left-3 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/95 text-[11px] font-semibold text-[#173B63]">
-          <Icon className="w-3.5 h-3.5 text-[#2563EB]" />
+        <div className="absolute top-3 left-3 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/95 text-[11px] font-semibold text-[#1E293B]">
+          <Icon className="w-3.5 h-3.5 text-[#D97706]" />
           <span>{scene.badge}</span>
         </div>
 
         <div className="absolute bottom-4 left-4 right-4 text-white space-y-1">
           <h4 className="text-sm sm:text-base font-semibold leading-snug">{scene.title}</h4>
-          <p className="text-xs text-blue-100/90 line-clamp-2">{scene.caption}</p>
+          <p className="text-xs text-amber-100/90 line-clamp-2">{scene.caption}</p>
         </div>
       </div>
 
       {/* Player Controls */}
-      <div className="px-4 py-3 bg-[#F8FAFC] border-t border-[#E5E7EB] flex flex-wrap items-center justify-between gap-3">
+      <div className="px-4 py-3 bg-[#FAF7F2] border-t border-[#E7E2D8] flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-2">
           <button
             type="button"
             onClick={() => setIsPlaying(!isPlaying)}
             aria-label={isPlaying ? 'Pause walkthrough' : 'Play walkthrough'}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#2563EB] text-white text-xs font-medium hover:bg-[#1D4ED8] transition-colors"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#D97706] text-white text-xs font-medium hover:bg-[#B45309] transition-colors"
           >
             {isPlaying ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5" />}
             <span>{isPlaying ? 'Pause' : 'Play Preview'}</span>
@@ -96,7 +96,7 @@ export function PlatformPreviewVideo() {
               setActiveIndex(0);
             }}
             aria-label="Restart walkthrough"
-            className="p-1.5 rounded-lg border border-[#E5E7EB] bg-white text-[#64748B] hover:text-[#111827]"
+            className="p-1.5 rounded-lg border border-[#E7E2D8] bg-white text-[#64748B] hover:text-[#111827]"
           >
             <RotateCcw className="w-3.5 h-3.5" />
           </button>
@@ -113,8 +113,8 @@ export function PlatformPreviewVideo() {
               }}
               className={`px-2.5 py-1 rounded-md text-[11px] font-medium transition-colors ${
                 activeIndex === idx
-                  ? 'bg-[#173B63] text-white'
-                  : 'bg-white border border-[#E5E7EB] text-[#64748B] hover:text-[#111827]'
+                  ? 'bg-[#1E293B] text-white'
+                  : 'bg-white border border-[#E7E2D8] text-[#64748B] hover:text-[#111827]'
               }`}
             >
               Step {idx + 1}
