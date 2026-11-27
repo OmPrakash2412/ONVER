@@ -107,16 +107,16 @@ export default function HomePage() {
               </div>
             </div>
 
-            {/* Right Column: Premium Digital Portal Visual Mockup */}
+            {/* Right Column: Generic Digital Storefront Preview */}
             <div className="lg:col-span-5 relative">
-              <div className="relative mx-auto max-w-md lg:max-w-none">
+              <div className="relative mx-auto max-w-md lg:max-w-none space-y-3">
                 
                 {/* Main Card: Business Storefront Preview */}
                 <div className="bg-white rounded-2xl overflow-hidden shadow-card border border-[#E7E2D8] relative z-10">
                   <div className="h-36 bg-slate-100 relative overflow-hidden">
                     <SafeImage
                       src="https://images.unsplash.com/photo-1544816155-12df9643f363?w=900&auto=format&fit=crop&q=80"
-                      alt="Artisan craft studio storefront showcase"
+                      alt="Business storefront cover preview"
                       priority={true}
                     />
                     <span className="absolute top-3 right-3 px-2.5 py-1 rounded-full text-[11px] font-medium bg-white/95 text-emerald-700 border border-emerald-200 shadow-sm">
@@ -127,16 +127,16 @@ export default function HomePage() {
                     <div className="flex items-start justify-between">
                       <div className="flex items-center gap-3">
                         <div className="w-11 h-11 rounded-xl bg-[#FFFBEB] border border-[#FDE68A] overflow-hidden flex items-center justify-center text-sm font-bold text-[#1E293B]">
-                          AS
+                          ON
                         </div>
                         <div>
                           <div className="flex items-center gap-1.5">
-                            <h3 className="font-bold text-[#1E293B] text-base">Artisan Studio & Craft</h3>
+                            <h3 className="font-bold text-[#1E293B] text-base">Your Business Name</h3>
                             <span className="w-4 h-4 rounded-full bg-amber-100 text-amber-600 flex items-center justify-center text-[10px] font-bold">✓</span>
                           </div>
                           <p className="text-xs text-[#64748B] flex items-center gap-1">
                             <MapPin className="w-3 h-3 text-slate-400" />
-                            Global Digital Storefront
+                            City, Country • Digital Storefront
                           </p>
                         </div>
                       </div>
@@ -146,15 +146,15 @@ export default function HomePage() {
                     <div className="bg-[#FAF7F2] rounded-xl p-3 border border-[#E7E2D8] flex items-center justify-between gap-2">
                       <div className="space-y-0.5">
                         <span className="text-[10px] text-slate-500 uppercase tracking-wider font-semibold">Catalogue Highlight</span>
-                        <p className="text-xs font-semibold text-[#1E293B]">Handcrafted Studio Collection</p>
-                        <p className="text-xs text-[#D97706] font-bold">{formatINR(240, 'USD')}</p>
+                        <p className="text-xs font-semibold text-[#1E293B]">Featured Product or Service</p>
+                        <p className="text-xs text-[#D97706] font-bold">Local Currency Pricing</p>
                       </div>
                       <span className="text-[11px] px-2.5 py-1 rounded-md bg-[#D97706] text-white font-medium whitespace-nowrap">
                         Direct Enquiry
                       </span>
                     </div>
 
-                    {/* QR Floating Nexus */}
+                    {/* QR Identity Row */}
                     <div className="flex items-center justify-between pt-2 border-t border-slate-100">
                       <div className="flex items-center gap-2">
                         <div className="w-9 h-9 rounded-lg bg-[#1E293B] text-white flex items-center justify-center">
@@ -162,7 +162,7 @@ export default function HomePage() {
                         </div>
                         <div>
                           <p className="text-xs font-semibold text-[#1E293B]">ONVER QR Identity</p>
-                          <p className="text-[11px] text-slate-500">Scan to visit onver.in/b/artisan-studio</p>
+                          <p className="text-[11px] text-slate-500">onver.in/b/your-business</p>
                         </div>
                       </div>
                       <span className="text-xs font-bold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded">
@@ -172,16 +172,18 @@ export default function HomePage() {
                   </div>
                 </div>
 
-                {/* Floating Partner Pill */}
-                <div className="absolute -bottom-6 -left-4 sm:-left-8 bg-white rounded-xl p-3.5 shadow-float border border-[#E7E2D8] z-20 flex items-center gap-3">
-                  <div className="w-9 h-9 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center font-bold text-xs">
-                    ML
+                {/* Partner Strip (Cleanly positioned below card with no overlap) */}
+                <div className="bg-white rounded-xl p-3.5 shadow-float border border-[#E7E2D8] flex items-center justify-between gap-3">
+                  <div className="flex items-center gap-3">
+                    <div className="w-9 h-9 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center font-bold text-xs">
+                      VP
+                    </div>
+                    <div>
+                      <p className="text-xs font-bold text-[#1E293B]">Verified Digital Partner</p>
+                      <p className="text-[11px] text-[#64748B]">Web, Design &amp; Branding Support</p>
+                    </div>
                   </div>
-                  <div>
-                    <p className="text-xs font-bold text-[#1E293B]">Maya Lin</p>
-                    <p className="text-[11px] text-[#64748B]">Digital Designer • Verified Partner</p>
-                  </div>
-                  <span className="ml-2 text-xs font-bold text-[#D97706]">★ 4.95</span>
+                  <span className="text-xs font-bold text-[#D97706] whitespace-nowrap">80% Payout</span>
                 </div>
 
               </div>
@@ -629,18 +631,18 @@ export default function HomePage() {
             <div className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
               {[
                 {
-                  name: 'Maya Lin',
-                  institution: 'Digital Designer • Singapore',
+                  name: 'Web & UI/UX Partner',
+                  institution: 'Student & Freelance Track • Global',
                   skills: ['Website development', 'UI/UX', 'SEO'],
-                  earnings: '$1,250 earned',
-                  rating: '★ 4.95 (4 projects)',
+                  earnings: '80% project payout',
+                  rating: 'Verified milestones',
                 },
                 {
-                  name: 'Daniel Okafor',
-                  institution: 'Full-Stack Developer • London, UK',
+                  name: 'Branding & Media Partner',
+                  institution: 'Creative & Design Track • Global',
                   skills: ['Branding', 'Logo design', 'Photography'],
-                  earnings: '$980 earned',
-                  rating: '★ 5.0 (3 projects)',
+                  earnings: '80% project payout',
+                  rating: 'Portfolio verified',
                 },
               ].map((stud, idx) => (
                 <div key={idx} className="bg-white rounded-xl p-5 border border-[#E7E2D8] shadow-soft space-y-3">
