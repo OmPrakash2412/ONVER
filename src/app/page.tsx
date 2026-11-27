@@ -1,0 +1,576 @@
+'use client';
+
+import React, { useState, useEffect } from 'react';
+import Link from 'next/link';
+import {
+  Store,
+  GraduationCap,
+  ArrowRight,
+  QrCode,
+  CheckCircle2,
+  Sparkles,
+  MapPin,
+  ExternalLink,
+  ChevronRight,
+  ShieldCheck,
+  Zap,
+  Globe,
+  Palette,
+  Camera,
+  Share2,
+  BookOpen,
+  Users,
+} from 'lucide-react';
+import { dataStore } from '@/lib/data-store';
+import { Business, ServiceCategory } from '@/types';
+import { formatINR } from '@/lib/utils';
+
+export default function HomePage() {
+  const [businesses, setBusinesses] = useState<Business[]>([]);
+  const [approvedCount, setApprovedCount] = useState<number | null>(null);
+  const [services, setServices] = useState<ServiceCategory[]>([]);
+
+  useEffect(() => {
+    const approved = dataStore.getApprovedBusinesses();
+    setBusinesses(approved.slice(0, 4));
+    setApprovedCount(approved.length);
+    setServices(dataStore.getServices());
+  }, []);
+
+  return (
+    <div className="flex flex-col min-h-screen">
+      {/* 1. HERO SECTION */}
+      <section className="relative overflow-hidden bg-gradient-to-b from-[#EFF6FF] via-[#F8FAFC] to-white pt-12 pb-20 sm:pt-20 sm:pb-28 border-b border-[#E5E7EB]">
+        {/* Subtle geometric background grid */}
+        <div className="absolute inset-0 bg-[linear-gradient(to_right,#123b5d08_1px,transparent_1px),linear-gradient(to_bottom,#123b5d08_1px,transparent_1px)] bg-[size:32px_32px]"></div>
+
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            
+            {/* Left Column: Mission & CTAs */}
+            <div className="lg:col-span-7 space-y-6 text-center lg:text-left">
+              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white border border-[#DBEAFE] shadow-sm text-xs font-semibold text-[#2563EB]">
+                <span className="flex h-2 w-2 rounded-full bg-[#2563EB]"></span>
+                ONE STEP TOWARDS DIGITAL WORLD
+              </div>
+
+              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-[#123B5D] leading-[1.12]">
+                Every Business Deserves a{' '}
+                <span className="text-[#2563EB]">Digital Identity.</span>
+              </h1>
+
+              <p className="text-lg sm:text-xl text-[#64748B] max-w-2xl leading-relaxed">
+                Build your digital presence, discover digital services and connect with the next generation of student digital professionals—all through one managed platform.
+              </p>
+
+              <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5 pt-2">
+                <Link
+                  href="/register"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl font-semibold bg-[#2563EB] text-white hover:bg-[#1D4ED8] transition-all shadow-md shadow-blue-500/10 text-base"
+                >
+                  <Store className="w-5 h-5" />
+                  <span>Register Your Business</span>
+                  <ArrowRight className="w-4 h-4 ml-1" />
+                </Link>
+
+                <Link
+                  href="/explore"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl font-semibold bg-white border border-[#E5E7EB] text-[#123B5D] hover:bg-slate-50 transition-all shadow-soft text-base"
+                >
+                  <span>Explore Businesses</span>
+                  <ChevronRight className="w-4 h-4 text-slate-400" />
+                </Link>
+              </div>
+
+              {/* Trust Badges */}
+              <div className="pt-6 border-t border-slate-200/80 flex flex-wrap items-center justify-center lg:justify-start gap-6 text-xs text-[#64748B]">
+                <span className="flex items-center gap-1.5">
+                  <CheckCircle2 className="w-4 h-4 text-emerald-600" />
+                  Initial focus on North-East India
+                </span>
+                <span className="flex items-center gap-1.5">
+                  <CheckCircle2 className="w-4 h-4 text-emerald-600" />
+                  Printable QR Standee Identity
+                </span>
+                <span className="flex items-center gap-1.5">
+                  <CheckCircle2 className="w-4 h-4 text-emerald-600" />
+                  Fair 10% platform commission
+                </span>
+              </div>
+            </div>
+
+            {/* Right Column: Premium Digital Portal Visual Mockup */}
+            <div className="lg:col-span-5 relative">
+              <div className="relative mx-auto max-w-md lg:max-w-none">
+                
+                {/* Main Card: Business Storefront Preview */}
+                <div className="bg-white rounded-2xl p-6 shadow-card border border-[#E5E7EB] relative z-10 space-y-5">
+                  <div className="flex items-start justify-between">
+                    <div className="flex items-center gap-3">
+                      <div className="w-12 h-12 rounded-xl bg-[#EFF6FF] border border-[#DBEAFE] overflow-hidden flex items-center justify-center text-lg font-bold text-[#123B5D]">
+                        MW
+                      </div>
+                      <div>
+                        <div className="flex items-center gap-1.5">
+                          <h3 className="font-bold text-[#123B5D] text-base">Majuli Heritage Weaves</h3>
+                          <span className="w-4 h-4 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center text-[10px] font-bold">✓</span>
+                        </div>
+                        <p className="text-xs text-[#64748B] flex items-center gap-1">
+                          <MapPin className="w-3 h-3 text-slate-400" />
+                          Kamalabari, Majuli • Assam
+                        </p>
+                      </div>
+                    </div>
+                    <span className="px-2.5 py-1 rounded-full text-[11px] font-medium bg-emerald-50 text-emerald-700 border border-emerald-200">
+                      Live Storefront
+                    </span>
+                  </div>
+
+                  {/* Micro Product Preview */}
+                  <div className="bg-[#F8FAFC] rounded-xl p-3 border border-[#E5E7EB] flex items-center justify-between">
+                    <div className="space-y-0.5">
+                      <span className="text-[10px] text-slate-500 uppercase tracking-wider font-semibold">Catalogue Highlight</span>
+                      <p className="text-xs font-semibold text-[#123B5D]">Pure Golden Muga Mekhela Chador</p>
+                      <p className="text-xs text-[#2563EB] font-bold">{formatINR(18500)}</p>
+                    </div>
+                    <span className="text-[11px] px-2.5 py-1 rounded-md bg-[#2563EB] text-white font-medium">
+                      WhatsApp Enquiry
+                    </span>
+                  </div>
+
+                  {/* QR Floating Nexus */}
+                  <div className="flex items-center justify-between pt-2 border-t border-slate-100">
+                    <div className="flex items-center gap-2">
+                      <div className="w-10 h-10 rounded-lg bg-[#123B5D] text-white flex items-center justify-center">
+                        <QrCode className="w-6 h-6" />
+                      </div>
+                      <div>
+                        <p className="text-xs font-semibold text-[#123B5D]">ONVER QR Identity</p>
+                        <p className="text-[11px] text-slate-500">Scan to visit onver.in/b/majuli</p>
+                      </div>
+                    </div>
+                    <span className="text-xs font-bold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded">
+                      312 Scans
+                    </span>
+                  </div>
+                </div>
+
+                {/* Floating Student Partner Pill */}
+                <div className="absolute -bottom-6 -left-4 sm:-left-8 bg-white rounded-xl p-3.5 shadow-float border border-[#E5E7EB] z-20 flex items-center gap-3">
+                  <div className="w-9 h-9 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center font-bold text-xs">
+                    AB
+                  </div>
+                  <div>
+                    <p className="text-xs font-bold text-[#123B5D]">Ananya Baruah</p>
+                    <p className="text-[11px] text-[#64748B]">B.Tech, Tezpur University • Verified Partner</p>
+                  </div>
+                  <span className="ml-2 text-xs font-bold text-[#2563EB]">★ 4.95</span>
+                </div>
+
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      {/* 2. PROBLEM & REALITY SECTION */}
+      <section className="py-20 bg-white border-b border-[#E5E7EB]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center max-w-3xl mx-auto space-y-4">
+            <span className="text-xs font-bold tracking-wider uppercase text-[#2563EB]">The Transformation Gap</span>
+            <h2 className="text-3xl sm:text-4xl font-bold text-[#123B5D]">
+              Why Local Businesses Struggle in the Digital Era
+            </h2>
+            <p className="text-base text-[#64748B] leading-relaxed">
+              Traditional local enterprises possess authentic products and deep heritage, but face steep barriers when stepping into the digital ecosystem.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-6 mt-14">
+            {[
+              {
+                title: 'Low Local Discovery',
+                desc: 'Artisans and shops remain invisible beyond their immediate neighborhood footfall.',
+                icon: 'MapPin',
+              },
+              {
+                title: 'Fragmented Services',
+                desc: 'Dealing separately with freelance web designers, photographers and printers is exhausting.',
+                icon: 'Layers',
+              },
+              {
+                title: 'Prohibitive Costs',
+                desc: 'Agencies quote ₹40,000+ for basic setups, pricing out small regional enterprises.',
+                icon: 'TrendingDown',
+              },
+              {
+                title: 'Technical Anxiety',
+                desc: 'Complex dashboards and jargon discourage non-technical shop owners.',
+                icon: 'HelpCircle',
+              },
+              {
+                title: 'Untapped Student Talent',
+                desc: 'Talented college students in North-East colleges lack verified client experience.',
+                icon: 'GraduationCap',
+              },
+            ].map((item, idx) => (
+              <div
+                key={idx}
+                className="bg-[#F8FAFC] rounded-xl p-5 border border-[#E5E7EB] hover:border-blue-200 transition-all space-y-2.5"
+              >
+                <div className="w-8 h-8 rounded-lg bg-blue-50 text-[#2563EB] flex items-center justify-center font-bold text-sm">
+                  0{idx + 1}
+                </div>
+                <h3 className="font-bold text-[#123B5D] text-sm">{item.title}</h3>
+                <p className="text-xs text-[#64748B] leading-relaxed">{item.desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 3. SOLUTION & WORKFLOW: REGISTER -> BUILD -> CONNECT -> GROW */}
+      <section className="py-20 bg-[#F8FAFC] border-b border-[#E5E7EB]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center max-w-3xl mx-auto space-y-3">
+            <span className="text-xs font-bold tracking-wider uppercase text-[#2563EB]">The ONVER Method</span>
+            <h2 className="text-3xl sm:text-4xl font-bold text-[#123B5D]">
+              Managed Digital Transformation in Four Clear Steps
+            </h2>
+            <p className="text-base text-[#64748B]">
+              ONVER provides end-to-end guidance from initial onboarding to live customer discovery.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-4 gap-6 mt-14">
+            {[
+              {
+                step: '01',
+                title: 'REGISTER',
+                summary: 'Guided business onboarding',
+                detail: 'Add your business details, address, opening hours and catalogue items in simple steps.',
+              },
+              {
+                step: '02',
+                title: 'BUILD',
+                summary: 'Instant digital storefront & QR',
+                detail: 'Receive a dedicated web link (onver.in/b/your-shop) and printable QR identity standee.',
+              },
+              {
+                step: '03',
+                title: 'CONNECT',
+                summary: 'Student talent match',
+                detail: 'Request photography, branding, or website upgrades delivered by verified local student partners.',
+              },
+              {
+                step: '04',
+                title: 'GROW',
+                summary: 'Receive enquiries & scale',
+                detail: 'Track QR scans, collect customer WhatsApp leads, and expand sales across the country.',
+              },
+            ].map((phase, idx) => (
+              <div
+                key={idx}
+                className="bg-white rounded-xl p-6 border border-[#E5E7EB] shadow-soft relative group hover:shadow-card transition-all"
+              >
+                <span className="text-3xl font-extrabold text-blue-100 group-hover:text-blue-200 transition-colors">
+                  {phase.step}
+                </span>
+                <h3 className="font-bold text-[#123B5D] text-lg mt-1 tracking-tight">{phase.title}</h3>
+                <p className="text-xs font-semibold text-[#2563EB] mt-0.5">{phase.summary}</p>
+                <p className="text-xs text-[#64748B] mt-2.5 leading-relaxed">{phase.detail}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 4. DIGITAL SERVICE MARKETPLACE PREVIEW */}
+      <section className="py-20 bg-white border-b border-[#E5E7EB]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+            <div className="space-y-2">
+              <span className="text-xs font-bold tracking-wider uppercase text-[#2563EB]">Service Catalog</span>
+              <h2 className="text-3xl sm:text-4xl font-bold text-[#123B5D]">
+                Affordable Transformation Services
+              </h2>
+              <p className="text-sm text-[#64748B]">
+                Delivered by vetted student digital professionals under ONVER quality supervision.
+              </p>
+            </div>
+            <Link
+              href="/services"
+              className="inline-flex items-center gap-1 text-sm font-semibold text-[#2563EB] hover:text-[#1D4ED8]"
+            >
+              <span>View all services</span>
+              <ArrowRight className="w-4 h-4" />
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-12">
+            {services.slice(0, 6).map((service) => (
+              <div
+                key={service.id}
+                className="bg-[#F8FAFC] rounded-xl p-6 border border-[#E5E7EB] hover:border-blue-300 hover:bg-white hover:shadow-card transition-all flex flex-col justify-between"
+              >
+                <div className="space-y-3">
+                  <div className="w-10 h-10 rounded-lg bg-blue-50 text-[#2563EB] flex items-center justify-center">
+                    <Sparkles className="w-5 h-5" />
+                  </div>
+                  <h3 className="font-bold text-[#123B5D] text-base">{service.title}</h3>
+                  <p className="text-xs text-[#64748B] leading-relaxed">{service.shortDescription}</p>
+                </div>
+
+                <div className="pt-4 mt-6 border-t border-slate-200/80 flex items-center justify-between text-xs">
+                  <div>
+                    <span className="text-slate-400">Starting from</span>
+                    <p className="font-bold text-[#123B5D] text-sm">{formatINR(service.estimatedStartingPrice)}</p>
+                  </div>
+                  <span className="text-slate-500 font-medium bg-white px-2 py-1 rounded border border-slate-200">
+                    {service.typicalTimeline}
+                  </span>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 5. CURATED NORTH-EAST LOCAL BUSINESS DISCOVERY */}
+      <section className="py-20 bg-[#F8FAFC] border-b border-[#E5E7EB]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+            <div className="space-y-2">
+              <span className="text-xs font-bold tracking-wider uppercase text-[#2563EB]">Local Discovery Network</span>
+              <h2 className="text-3xl sm:text-4xl font-bold text-[#123B5D]">
+                Discover Authentic North-East Businesses
+              </h2>
+              <p className="text-sm text-[#64748B]">
+                Handloom weavers, organic tea estates, eco-homestays, and bamboo artisans on ONVER.
+              </p>
+            </div>
+            <Link
+              href="/explore"
+              className="inline-flex items-center gap-1 text-sm font-semibold text-[#2563EB] hover:text-[#1D4ED8]"
+            >
+              <span>
+                Browse full directory{approvedCount !== null ? ` (${approvedCount} businesses)` : ''}
+              </span>
+              <ArrowRight className="w-4 h-4" />
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mt-12">
+            {businesses.map((biz) => (
+              <Link
+                key={biz.id}
+                href={`/b/${biz.slug}`}
+                className="group bg-white rounded-xl overflow-hidden border border-[#E5E7EB] hover:shadow-card hover:border-blue-200 transition-all flex flex-col"
+              >
+                {/* Image Cover */}
+                <div className="h-40 bg-slate-100 relative overflow-hidden">
+                  <img
+                    src={biz.coverUrl || biz.images[0]}
+                    alt={biz.name}
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                  />
+                  <span className="absolute top-2.5 right-2.5 bg-white/90 backdrop-blur-sm text-[11px] font-semibold text-[#123B5D] px-2 py-0.5 rounded shadow-sm">
+                    {biz.state}
+                  </span>
+                </div>
+
+                <div className="p-4 flex flex-col justify-between flex-grow space-y-3">
+                  <div>
+                    <span className="text-[10px] uppercase font-bold tracking-wider text-[#2563EB]">
+                      {biz.category}
+                    </span>
+                    <h3 className="font-bold text-[#123B5D] text-sm mt-0.5 group-hover:text-[#2563EB] transition-colors line-clamp-1">
+                      {biz.name}
+                    </h3>
+                    <p className="text-xs text-[#64748B] mt-1 line-clamp-2 leading-relaxed">
+                      {biz.tagline}
+                    </p>
+                  </div>
+
+                  <div className="pt-2 border-t border-slate-100 flex items-center justify-between text-[11px] text-[#64748B]">
+                    <span className="flex items-center gap-1">
+                      <MapPin className="w-3 h-3 text-slate-400" />
+                      {biz.city}
+                    </span>
+                    <span className="font-semibold text-[#2563EB] group-hover:translate-x-0.5 transition-transform">
+                      View Profile →
+                    </span>
+                  </div>
+                </div>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 6. SIGNATURE QR IDENTITY SHOWCASE */}
+      <section className="py-20 bg-white border-b border-[#E5E7EB]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="bg-[#123B5D] rounded-2xl p-8 sm:p-12 text-white relative overflow-hidden">
+            {/* Background elements */}
+            <div className="absolute top-0 right-0 -mt-10 -mr-10 w-72 h-72 bg-blue-600/20 rounded-full blur-3xl pointer-events-none"></div>
+
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative z-10">
+              <div className="lg:col-span-7 space-y-4">
+                <span className="text-xs font-bold tracking-wider uppercase text-blue-300">
+                  Signature Feature
+                </span>
+                <h2 className="text-3xl sm:text-4xl font-bold leading-tight">
+                  Connect Physical Footfall with Digital Identity via ONVER QR
+                </h2>
+                <p className="text-sm sm:text-base text-blue-100 leading-relaxed max-w-xl">
+                  Every business receives an official ONVER QR code and printable standee artwork. Display it at your cash counter, workshop, or exhibition booth to let visitors scan, browse your full catalogue, and enquire directly on WhatsApp.
+                </p>
+
+                <div className="pt-2 flex flex-wrap items-center gap-4 text-xs text-blue-200">
+                  <span className="flex items-center gap-1.5">
+                    <CheckCircle2 className="w-4 h-4 text-emerald-400" /> Printable A5 counter standee
+                  </span>
+                  <span className="flex items-center gap-1.5">
+                    <CheckCircle2 className="w-4 h-4 text-emerald-400" /> Real-time scan counter
+                  </span>
+                  <span className="flex items-center gap-1.5">
+                    <CheckCircle2 className="w-4 h-4 text-emerald-400" /> Privacy-conscious analytics
+                  </span>
+                </div>
+              </div>
+
+              <div className="lg:col-span-5 flex justify-center">
+                <div className="bg-white rounded-xl p-6 text-[#123B5D] shadow-float text-center space-y-3 max-w-xs w-full">
+                  <div className="p-3 bg-[#F8FAFC] rounded-lg border border-[#E5E7EB] inline-block">
+                    <QrCode className="w-36 h-36 mx-auto text-[#123B5D]" />
+                  </div>
+                  <div>
+                    <p className="font-bold text-sm">Majuli Heritage Weaves</p>
+                    <p className="text-xs text-[#64748B]">Scan to view digital catalogue</p>
+                  </div>
+                  <span className="inline-block text-[10px] font-semibold tracking-wider uppercase text-[#2563EB] bg-blue-50 px-2.5 py-0.5 rounded">
+                    ONVER Verified Identity
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 7. STUDENT TALENT NETWORK CALLOUT */}
+      <section className="py-20 bg-[#F8FAFC] border-b border-[#E5E7EB]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+            
+            <div className="lg:col-span-6 space-y-4">
+              <span className="text-xs font-bold tracking-wider uppercase text-[#2563EB]">For College Students</span>
+              <h2 className="text-3xl sm:text-4xl font-bold text-[#123B5D]">
+                Get Paid for Real-World Digital Projects While in College
+              </h2>
+              <p className="text-sm sm:text-base text-[#64748B] leading-relaxed">
+                Are you studying Computer Science, Design, Mass Communication, or Business in North-East India? Join ONVER as a student digital partner to deliver websites, logos, and photography for local businesses.
+              </p>
+
+              <div className="space-y-2.5 pt-2">
+                {[
+                  'Work on clear, structured milestones with verified local businesses.',
+                  'Retain 90% gross payout with our transparent 10% platform commission.',
+                  'Build an authentic client portfolio and receive verified reviews for your CV.',
+                ].map((point, idx) => (
+                  <div key={idx} className="flex items-start gap-2.5 text-xs text-[#123B5D]">
+                    <CheckCircle2 className="w-4 h-4 text-emerald-600 mt-0.5 flex-shrink-0" />
+                    <span>{point}</span>
+                  </div>
+                ))}
+              </div>
+
+              <div className="pt-4">
+                <Link
+                  href="/students"
+                  className="inline-flex items-center gap-2 px-5 py-3 rounded-lg text-sm font-semibold bg-[#123B5D] text-white hover:bg-[#1B4F72] transition-all shadow-soft"
+                >
+                  <GraduationCap className="w-4 h-4" />
+                  <span>Join Student Network</span>
+                  <ArrowRight className="w-4 h-4" />
+                </Link>
+              </div>
+            </div>
+
+            <div className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
+              {[
+                {
+                  name: 'Ananya Baruah',
+                  institution: 'Tezpur University (B.Tech CSE)',
+                  skills: ['Website development', 'UI/UX', 'SEO'],
+                  earnings: '₹27,000 earned',
+                  rating: '★ 4.95 (4 projects)',
+                },
+                {
+                  name: 'Mukul Sharma',
+                  institution: 'IIT Guwahati (B.Des)',
+                  skills: ['Branding', 'Logo design', 'Photography'],
+                  earnings: '₹18,000 earned',
+                  rating: '★ 5.0 (3 projects)',
+                },
+              ].map((stud, idx) => (
+                <div key={idx} className="bg-white rounded-xl p-5 border border-[#E5E7EB] shadow-soft space-y-3">
+                  <div className="w-10 h-10 rounded-full bg-blue-100 text-[#2563EB] flex items-center justify-center font-bold text-sm">
+                    {stud.name.slice(0, 2).toUpperCase()}
+                  </div>
+                  <div>
+                    <h3 className="font-bold text-[#123B5D] text-sm">{stud.name}</h3>
+                    <p className="text-xs text-[#64748B]">{stud.institution}</p>
+                  </div>
+                  <div className="flex flex-wrap gap-1">
+                    {stud.skills.map((s, i) => (
+                      <span key={i} className="text-[10px] bg-slate-100 text-slate-700 px-2 py-0.5 rounded">
+                        {s}
+                      </span>
+                    ))}
+                  </div>
+                  <div className="pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-semibold">
+                    <span className="text-emerald-600">{stud.earnings}</span>
+                    <span className="text-[#2563EB]">{stud.rating}</span>
+                  </div>
+                </div>
+              ))}
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      {/* 8. FINAL CALL TO ACTION */}
+      <section className="py-20 bg-white">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-6">
+          <span className="text-xs font-bold tracking-wider uppercase text-[#2563EB]">Begin Today</span>
+          <h2 className="text-3xl sm:text-5xl font-bold text-[#123B5D] tracking-tight">
+            Take your business one step towards the digital world.
+          </h2>
+          <p className="text-base sm:text-lg text-[#64748B] max-w-xl mx-auto">
+            Establish your digital profile, generate your unique QR identity, and connect with skilled local professionals.
+          </p>
+
+          <div className="pt-4 flex flex-col sm:flex-row items-center justify-center gap-4">
+            <Link
+              href="/register"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 rounded-xl text-base font-semibold bg-[#2563EB] text-white hover:bg-[#1D4ED8] transition-all shadow-md shadow-blue-500/10"
+            >
+              <span>Register Your Business</span>
+              <ArrowRight className="w-5 h-5" />
+            </Link>
+            <Link
+              href="/explore"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 rounded-xl text-base font-semibold bg-[#F8FAFC] border border-[#E5E7EB] text-[#123B5D] hover:bg-slate-100 transition-all"
+            >
+              <span>Explore Businesses</span>
+            </Link>
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+}
