@@ -45,7 +45,7 @@ export default function StudentsPage() {
             Turn Your Digital Skills into Real-World Income
           </h1>
           <p className="text-[#64748B] text-sm sm:text-base leading-relaxed">
-            Gain verified client experience, work with authentic local businesses in North-East India, and retain 90% of your earnings on every milestone.
+            Gain verified client experience, work with authentic local businesses in North-East India, and retain 80% of your earnings on every milestone.
           </p>
 
           <div className="pt-4 flex items-center justify-center gap-3">
@@ -65,9 +65,9 @@ export default function StudentsPage() {
             <div className="w-10 h-10 rounded-xl bg-blue-50 text-[#2563EB] flex items-center justify-center font-bold">
               <DollarSign className="w-5 h-5" />
             </div>
-            <h3 className="font-bold text-[#123B5D] text-base">Keep 90% of Your Project Fee</h3>
+            <h3 className="font-bold text-[#123B5D] text-base">Keep 80% of Your Project Fee</h3>
             <p className="text-xs text-[#64748B] leading-relaxed">
-              We operate a fair, fixed 10% platform fee. No hidden deductions, no bidding tokens, and prompt payouts upon milestone approval.
+              We operate a fair, fixed 20% platform fee. No hidden deductions, no bidding tokens, and prompt payouts upon milestone approval.
             </p>
           </div>
 

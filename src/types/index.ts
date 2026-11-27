@@ -237,9 +237,9 @@ export interface Project {
   description: string;
   status: ProjectStatus;
   agreedPrice: number;
-  commissionPct: number; // typically 10.0
-  studentShare: number; // 90.0%
-  platformFee: number; // 10.0%
+  commissionPct: number; // typically 20.0
+  studentShare: number; // 80.0%
+  platformFee: number; // 20.0%
   startDate?: string;
   targetCompletionDate?: string;
   completedAt?: string;
@@ -275,7 +275,7 @@ export interface Transaction {
   studentId?: string;
   studentName?: string;
   grossAmount: number;
-  commissionPercentage: number; // 10%
+  commissionPercentage: number; // 20%
   commissionAmount: number;
   studentGrossShare: number;
   paymentProvider: string;

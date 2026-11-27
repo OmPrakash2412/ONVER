@@ -11,8 +11,8 @@ export default function FAQPage() {
       a: 'Every approved business receives a unique QR code linked directly to its digital storefront (e.g., onver.in/b/majuli-heritage-weaves). The QR code never changes even when you edit your profile or products.',
     },
     {
-      q: 'How does the 10% platform fee work?',
-      a: 'For all service marketplace transactions, ONVER charges a 10% platform fee to cover quality supervision and maintenance. 90% goes directly to the student digital partner upon final approval.',
+      q: 'How does the 20% platform fee work?',
+      a: 'For all service marketplace transactions, ONVER charges a 20% platform fee to cover quality supervision and maintenance. 80% goes directly to the student digital partner upon final approval.',
     },
     {
       q: 'Who can register as a student partner?',

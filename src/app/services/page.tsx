@@ -96,14 +96,14 @@ export default function ServicesPage() {
           ))}
         </div>
 
-        {/* 10% Fair Commission Banner */}
+        {/* 20% Fair Commission Banner */}
         <div className="bg-[#123B5D] rounded-2xl p-8 sm:p-10 text-white flex flex-col md:flex-row items-center justify-between gap-6">
           <div className="space-y-2 max-w-xl text-center md:text-left">
             <h3 className="text-xl sm:text-2xl font-bold">
-              The ONVER 10% Fair Marketplace Model
+              The ONVER 20% Fair Marketplace Model
             </h3>
             <p className="text-xs sm:text-sm text-blue-100 leading-relaxed">
-              When a business pays ₹5,000 for a service, ₹4,500 goes directly to the student professional upon your final approval, and ₹500 supports ONVER quality assurance and platform maintenance.
+              When a business pays ₹5,000 for a service, ₹4,000 goes directly to the student professional upon your final approval, and ₹1,000 supports ONVER quality assurance and platform maintenance.
             </p>
           </div>
           <Link

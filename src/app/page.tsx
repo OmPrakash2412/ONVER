@@ -94,7 +94,7 @@ export default function HomePage() {
                 </span>
                 <span className="flex items-center gap-1.5">
                   <CheckCircle2 className="w-4 h-4 text-emerald-600" />
-                  Fair 10% platform commission
+                  Fair 20% platform commission
                 </span>
               </div>
             </div>
@@ -477,7 +477,7 @@ export default function HomePage() {
               <div className="space-y-2.5 pt-2">
                 {[
                   'Work on clear, structured milestones with verified local businesses.',
-                  'Retain 90% gross payout with our transparent 10% platform commission.',
+                  'Retain 80% gross payout with our transparent 20% platform commission.',
                   'Build an authentic client portfolio and receive verified reviews for your CV.',
                 ].map((point, idx) => (
                   <div key={idx} className="flex items-start gap-2.5 text-xs text-[#123B5D]">

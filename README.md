@@ -31,7 +31,7 @@ Rather than being a generic freelance marketplace or template website builder, O
 │• Directory       │      │• 7-Step Onboard  │    │• Vetted Profile  │      │• Review & Verify │
 │• Storefront /b/  │      │• Catalogue CRUD  │    │• Active Projects │      │• Student Match   │
 │• Enquiries       │      │• QR Standee Desk │    │• Deliverables    │      │• Formal Quotes   │
-│• Regional Hubs   │      │• Service Request │    │• Earnings Ledger │      │• 10% Ledger      │
+│• Regional Hubs   │      │• Service Request │    │• Earnings Ledger │      │• 20% Ledger      │
 │• QR Scan Tracker │      │• Deliverable Rev │    │• Direct Messages │      │• Dispute Bureau  │
 └──────────────────┘      └──────────────────┘    └──────────────────┘      └──────────────────┘
 ```
@@ -42,17 +42,17 @@ Rather than being a generic freelance marketplace or template website builder, O
 3. **Digital Business QR Identity (`/b/[slug]?src=qr`)**: Generates an official QR code and printable A5 counter standee artwork for retail desks, tracking footfall scans in real-time.
 4. **Business Owner Portal (`/dashboard/business`)**: Manage business profile, catalogue items, service requests, quotations, deliverables review, customer enquiries inbox, and AI Content Assistant.
 5. **Student Partner Portal (`/dashboard/student`)**: Browse open local requests, submit project milestones, communicate with business clients, and track earnings.
-6. **Platform Admin Portal (`/admin`)**: Verify businesses and student profiles, assign student digital professionals, monitor milestones, supervise transactions, and audit the 10% platform commission ledger.
+6. **Platform Admin Portal (`/admin`)**: Verify businesses and student profiles, assign student digital professionals, monitor milestones, supervise transactions, and audit the 20% platform commission ledger.
 7. **AI Content Assistant & Voice Onboarding**: Generates business bios, product descriptions, FAQs, and social captions; supports voice onboarding in regional languages (Assamese, Bengali, Hindi, English).
 
 ---
 
-## 3. Financial Model: The 10% Marketplace Split
+## 3. Financial Model: The 20% Marketplace Split
 
-ONVER implements a fair, transparent **10% platform fee**:
+ONVER implements a fair, transparent **20% platform fee**:
 - **Illustrative Service:** Business requests a ₹10,000 project.
-- **Student Partner Gross Share:** **₹9,000 (90%)**
-- **ONVER Platform Fee:** **₹1,000 (10%)**
+- **Student Partner Gross Share:** **₹8,000 (80%)**
+- **ONVER Platform Fee:** **₹2,000 (20%)**
 - Every transaction is recorded in the platform's audit ledger (`transactions` table) with clear provider references and settlement timestamps.
 
 ---
@@ -104,7 +104,7 @@ Open [http://localhost:3000](http://localhost:3000) in your browser.
 The platform includes a sticky top **Evaluator / Founder Bar** that allows testing all 3 core roles instantly without re-logging in:
 - **Business Owner:** Majuli Heritage Weaves (Deborah Saikia) — view live catalogue, enquiries, QR standee, and project reviews.
 - **Student Partner:** Ananya Baruah (Tezpur University) — view active milestones, deliverable submissions, and ₹27,000 earnings ledger.
-- **Platform Admin:** Om Prakash (Founder) — approve pending businesses (e.g. Kaziranga Estate Teas), verify students, and audit 10% commission records.
+- **Platform Admin:** Om Prakash (Founder) — approve pending businesses (e.g. Kaziranga Estate Teas), verify students, and audit 20% commission records.
 - **Public Visitor:** Explore businesses, test the QR standee scan simulation (`/b/majuli-heritage-weaves?src=qr`), and submit customer enquiries.
 
 ---
@@ -136,7 +136,7 @@ To apply to your live Supabase project:
 
 ## 9. Roadmap
 
-- [x] Phase 1: Core MVP (Storefronts, Guided Onboarding, Role Auth, Quotations, Milestones, Deliverables, 10% Commission Ledger, Admin Hub).
+- [x] Phase 1: Core MVP (Storefronts, Guided Onboarding, Role Auth, Quotations, Milestones, Deliverables, 20% Commission Ledger, Admin Hub).
 - [x] Phase 2: Public Business Directory, Digital QR Identity Standees, Customer Enquiries Inbox, Regional Filters.
 - [x] Phase 3: AI Business Content Assistant, Regional Voice Onboarding (Assamese, Bengali, Hindi).
 - [ ] Phase 4: Direct payment gateway integration (compliant marketplace settlement for India), multi-vendor shipping logistics, and pan-India regional expansion.

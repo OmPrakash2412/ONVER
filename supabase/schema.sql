@@ -181,7 +181,7 @@ CREATE TABLE IF NOT EXISTS projects (
   description TEXT NOT NULL,
   status project_status NOT NULL DEFAULT 'assigned',
   agreed_price NUMERIC(10,2) NOT NULL,
-  commission_pct NUMERIC(5,2) NOT NULL DEFAULT 10.00,
+  commission_pct NUMERIC(5,2) NOT NULL DEFAULT 20.00,
   student_share NUMERIC(10,2) NOT NULL,
   platform_fee NUMERIC(10,2) NOT NULL,
   start_date TIMESTAMPTZ,
@@ -268,14 +268,14 @@ CREATE TABLE IF NOT EXISTS project_messages (
   created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
 
--- 17. FINANCIAL TRANSACTIONS & COMMISSION LEDGER (10% MODEL)
+-- 17. FINANCIAL TRANSACTIONS & COMMISSION LEDGER (20% MODEL)
 CREATE TABLE IF NOT EXISTS transactions (
   id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
   project_id UUID NOT NULL REFERENCES projects(id) ON DELETE CASCADE,
   business_id UUID NOT NULL REFERENCES businesses(id),
   student_id UUID REFERENCES student_profiles(id),
   gross_amount NUMERIC(10,2) NOT NULL,
-  commission_percentage NUMERIC(5,2) NOT NULL DEFAULT 10.00,
+  commission_percentage NUMERIC(5,2) NOT NULL DEFAULT 20.00,
   commission_amount NUMERIC(10,2) NOT NULL,
   student_gross_share NUMERIC(10,2) NOT NULL,
   payment_provider TEXT DEFAULT 'sandbox_provider',

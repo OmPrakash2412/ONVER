@@ -45,9 +45,9 @@ export default function AboutPage() {
           </div>
 
           <div className="bg-white rounded-xl p-6 border border-[#E5E7EB] space-y-2">
-            <h3 className="font-bold text-[#123B5D] text-sm">Fair 10% Marketplace Economics</h3>
+            <h3 className="font-bold text-[#123B5D] text-sm">Fair 20% Marketplace Economics</h3>
             <p className="text-xs text-[#64748B] leading-relaxed">
-              90% of every rupee spent by businesses on digital upgrades goes directly into student hands, fostering regional self-reliance.
+              80% of every rupee spent by businesses on digital upgrades goes directly into student hands, fostering regional self-reliance.
             </p>
           </div>
         </div>

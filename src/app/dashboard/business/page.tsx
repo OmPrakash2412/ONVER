@@ -213,7 +213,7 @@ function BusinessDashboardContent() {
     if (
       confirm(
         `Approve project completion? This will finalize the project and disburse ${payoutLabel} to the student with ${
-          targetProject?.commissionPct ?? 10
+          targetProject?.commissionPct ?? 20
         }% ONVER platform settlement.`
       )
     ) {
@@ -847,11 +847,11 @@ function BusinessDashboardContent() {
                       <p className="font-semibold text-[#111827] mt-0.5">{formatINR(proj.agreedPrice)}</p>
                     </div>
                     <div className="p-3 rounded-lg bg-[#F8FAFC] border border-[#E5E7EB]">
-                      <span className="text-[#64748B]">Student (90%)</span>
+                      <span className="text-[#64748B]">Student (80%)</span>
                       <p className="font-semibold text-[#111827] mt-0.5">{formatINR(proj.studentShare)}</p>
                     </div>
                     <div className="p-3 rounded-lg bg-[#F8FAFC] border border-[#E5E7EB]">
-                      <span className="text-[#64748B]">Platform (10%)</span>
+                      <span className="text-[#64748B]">Platform (20%)</span>
                       <p className="font-semibold text-[#111827] mt-0.5">{formatINR(proj.platformFee)}</p>
                     </div>
                     <div className="p-3 rounded-lg bg-[#F8FAFC] border border-[#E5E7EB]">

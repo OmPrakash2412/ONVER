@@ -43,7 +43,7 @@ export default function HowItWorksPage() {
               { num: '1', title: 'Create Profile & Upload Verification', desc: 'Add your college, course, skills, portfolio links, and student ID verification document.' },
               { num: '2', title: 'Browse & Apply for Projects', desc: 'Apply to service requests posted by local businesses or accept admin assignments.' },
               { num: '3', title: 'Deliver Milestones', desc: 'Work on assigned deliverables and upload previews, code links, or assets for business review.' },
-              { num: '4', title: 'Get Paid & Build CV', desc: 'Earn 90% payout per milestone and receive verified client reviews on your profile.' },
+              { num: '4', title: 'Get Paid & Build CV', desc: 'Earn 80% payout per milestone and receive verified client reviews on your profile.' },
             ].map((step, idx) => (
               <div key={idx} className="flex items-start gap-4">
                 <span className="w-7 h-7 rounded-full bg-emerald-100 text-emerald-800 flex items-center justify-center font-bold text-xs flex-shrink-0">

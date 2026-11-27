@@ -320,7 +320,7 @@ export default function StudentDashboardPage() {
       {activeNav === 'find' && (
         <div className="space-y-4">
           <p className="text-xs text-[#64748B]">
-            Open service requests from local businesses. Student partners receive 90% of the agreed project fee.
+            Open service requests from local businesses. Student partners receive 80% of the agreed project fee.
           </p>
 
           {openProjects.length > 0 ? (
@@ -342,7 +342,7 @@ export default function StudentDashboardPage() {
 
                   <div className="pt-3 border-t border-[#E5E7EB] flex items-center justify-between text-xs">
                     <span className="font-medium text-emerald-700">
-                      Your share (90%): {formatINR(Math.round(proj.agreedPrice * 0.9))}
+                      Your share (80%): {formatINR(Math.round(proj.agreedPrice * 0.8))}
                     </span>
                     <button
                       type="button"
@@ -428,11 +428,11 @@ export default function StudentDashboardPage() {
                     <p className="font-semibold text-[#111827] mt-0.5">{formatINR(proj.agreedPrice)}</p>
                   </div>
                   <div className="p-3 rounded-lg bg-[#F8FAFC] border border-[#E5E7EB]">
-                    <span className="text-[#64748B]">Your Share (90%)</span>
+                    <span className="text-[#64748B]">Your Share (80%)</span>
                     <p className="font-semibold text-[#111827] mt-0.5">{formatINR(proj.studentShare)}</p>
                   </div>
                   <div className="p-3 rounded-lg bg-[#F8FAFC] border border-[#E5E7EB]">
-                    <span className="text-[#64748B]">Platform Fee (10%)</span>
+                    <span className="text-[#64748B]">Platform Fee (20%)</span>
                     <p className="font-semibold text-[#111827] mt-0.5">{formatINR(proj.platformFee)}</p>
                   </div>
                   <div className="p-3 rounded-lg bg-[#F8FAFC] border border-[#E5E7EB]">
@@ -619,8 +619,8 @@ export default function StudentDashboardPage() {
                       <th className="px-4 py-3 font-medium">Reference</th>
                       <th className="px-4 py-3 font-medium">Project</th>
                       <th className="px-4 py-3 font-medium">Gross</th>
-                      <th className="px-4 py-3 font-medium">Fee (10%)</th>
-                      <th className="px-4 py-3 font-medium">Net (90%)</th>
+                      <th className="px-4 py-3 font-medium">Fee (20%)</th>
+                      <th className="px-4 py-3 font-medium">Net (80%)</th>
                       <th className="px-4 py-3 font-medium">Status</th>
                     </tr>
                   </thead>

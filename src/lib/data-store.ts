@@ -253,7 +253,7 @@ class DataStoreService {
   }): Project {
     const projects = this.getProjects();
     const agreedPrice = data.budget;
-    const commissionPct = 10.0;
+    const commissionPct = 20.0;
     const platformFee = Math.round(agreedPrice * (commissionPct / 100));
     const studentShare = agreedPrice - platformFee;
 
@@ -297,7 +297,7 @@ class DataStoreService {
 
     const project = projects[index];
     const agreedPrice = quoteData.totalPrice;
-    const commissionPct = 10.0;
+    const commissionPct = 20.0;
     const platformFee = Math.round(agreedPrice * (commissionPct / 100));
     const studentShare = agreedPrice - platformFee;
 
@@ -627,7 +627,7 @@ class DataStoreService {
       completedProjects: projects.filter((p) => p.status === 'completed').length,
       totalTransactionVolume,
       totalCommissionsEarned,
-      commissionRatePct: 10.0,
+      commissionRatePct: 20.0,
     };
   }
 

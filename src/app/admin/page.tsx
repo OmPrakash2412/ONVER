@@ -91,7 +91,7 @@ export default function AdminDashboardPage() {
       totalPrice: Number(quotePrice),
       timelineDays: Number(quoteDays),
       revisionLimit: 3,
-      terms: 'Standard ONVER managed project terms. 10% platform fee deducted upon final business approval.',
+      terms: 'Standard ONVER managed project terms. 20% platform fee deducted upon final business approval.',
     });
 
     if (selectedStudentId) {
@@ -238,7 +238,7 @@ export default function AdminDashboardPage() {
               </p>
             </div>
             <div className="bg-white rounded-xl border border-[#E5E7EB] p-4">
-              <p className="text-xs text-[#64748B]">Platform Commission (10%)</p>
+              <p className="text-xs text-[#64748B]">Platform Commission (20%)</p>
               <p className="text-xl font-semibold text-emerald-700 mt-1">
                 {formatINR(metrics.totalCommissionsEarned)}
               </p>
@@ -615,7 +615,7 @@ export default function AdminDashboardPage() {
       {activeNav === 'transactions' && (
         <div className="bg-white rounded-xl border border-[#E5E7EB] overflow-hidden">
           <div className="px-5 py-3.5 border-b border-[#E5E7EB] flex items-center justify-between text-xs">
-            <span className="font-semibold text-[#111827]">10% Commission Ledger</span>
+            <span className="font-semibold text-[#111827]">20% Commission Ledger</span>
             <span className="text-[#64748B]">{transactions.length} transaction(s)</span>
           </div>
           {transactions.length > 0 ? (
@@ -627,8 +627,8 @@ export default function AdminDashboardPage() {
                     <th className="px-4 py-3 font-medium">Business</th>
                     <th className="px-4 py-3 font-medium">Student</th>
                     <th className="px-4 py-3 font-medium">Gross</th>
-                    <th className="px-4 py-3 font-medium">Fee (10%)</th>
-                    <th className="px-4 py-3 font-medium">Student (90%)</th>
+                    <th className="px-4 py-3 font-medium">Fee (20%)</th>
+                    <th className="px-4 py-3 font-medium">Student (80%)</th>
                     <th className="px-4 py-3 font-medium">Status</th>
                   </tr>
                 </thead>
@@ -693,7 +693,7 @@ export default function AdminDashboardPage() {
                 <p className="font-medium text-[#111827]">Platform Commission Rate</p>
                 <p className="text-[#64748B]">Applied to completed student transformation projects</p>
               </div>
-              <span className="font-semibold text-[#111827]">10.0%</span>
+              <span className="font-semibold text-[#111827]">20.0%</span>
             </div>
             <div className="py-3.5 flex items-center justify-between">
               <div>
@@ -772,8 +772,8 @@ export default function AdminDashboardPage() {
           </div>
 
           <div className="p-3 rounded-lg bg-[#F8FAFC] border border-[#E5E7EB] text-[#64748B]">
-            10% ONVER fee: <strong className="text-[#111827]">{formatINR(Math.round(Number(quotePrice) * 0.1))}</strong> ·
-            90% student payout: <strong className="text-[#111827]">{formatINR(Math.round(Number(quotePrice) * 0.9))}</strong>
+            20% ONVER fee: <strong className="text-[#111827]">{formatINR(Math.round(Number(quotePrice) * 0.2))}</strong> ·
+            80% student payout: <strong className="text-[#111827]">{formatINR(Math.round(Number(quotePrice) * 0.8))}</strong>
           </div>
 
           <div className="pt-2 flex justify-end gap-2">

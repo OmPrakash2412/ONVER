@@ -579,9 +579,9 @@ export const INITIAL_PROJECTS: Project[] = [
     description: 'Design and deploy a mobile-friendly digital identity website and catalogue for Majuli Heritage Weaves with WhatsApp ordering integration and QR Identity standee.',
     status: 'in_progress',
     agreedPrice: 5000,
-    commissionPct: 10.0,
-    studentShare: 4500, // 90%
-    platformFee: 500, // 10%
+    commissionPct: 20.0,
+    studentShare: 4000, // 80%
+    platformFee: 1000, // 20%
     startDate: '2026-01-20T10:00:00Z',
     targetCompletionDate: '2026-02-15',
     milestones: [
@@ -630,7 +630,7 @@ export const INITIAL_PROJECTS: Project[] = [
       totalPrice: 5000,
       timelineDays: 14,
       revisionLimit: 3,
-      terms: 'Standard ONVER managed project terms. 10% platform fee deducted upon final business approval.',
+      terms: 'Standard ONVER managed project terms. 20% platform fee deducted upon final business approval.',
       isAccepted: true,
       acceptedAt: '2026-01-19T14:00:00Z',
       createdAt: '2026-01-18T16:00:00Z',
@@ -705,9 +705,9 @@ export const INITIAL_PROJECTS: Project[] = [
     description: 'Design a clean geometric wordmark and packaging sticker vectors incorporating Lepcha heritage motifs and Mount Kanchenjunga silhouette.',
     status: 'completed',
     agreedPrice: 3000,
-    commissionPct: 10.0,
-    studentShare: 2700,
-    platformFee: 300,
+    commissionPct: 20.0,
+    studentShare: 2400,
+    platformFee: 600,
     startDate: '2026-01-15T09:00:00Z',
     targetCompletionDate: '2026-01-28',
     completedAt: '2026-01-26T17:00:00Z',
@@ -741,7 +741,7 @@ export const INITIAL_PROJECTS: Project[] = [
       totalPrice: 3000,
       timelineDays: 10,
       revisionLimit: 2,
-      terms: 'ONVER standard terms. 10% platform fee deducted on project signoff.',
+      terms: 'ONVER standard terms. 20% platform fee deducted on project signoff.',
       isAccepted: true,
       acceptedAt: '2026-01-15T12:00:00Z',
       createdAt: '2026-01-14T15:00:00Z',
@@ -774,9 +774,9 @@ export const INITIAL_PROJECTS: Project[] = [
     description: 'Catalogue photography for modern woven armchairs, lampshades, and table planters for the new online catalogue.',
     status: 'requested', // New request awaiting admin quote/assignment
     agreedPrice: 3500,
-    commissionPct: 10.0,
-    studentShare: 3150,
-    platformFee: 350,
+    commissionPct: 20.0,
+    studentShare: 2800,
+    platformFee: 700,
     milestones: [],
     deliverables: [],
     revisionRequests: [],
@@ -796,9 +796,9 @@ export const INITIAL_TRANSACTIONS: Transaction[] = [
     studentId: 'stud-mukul',
     studentName: 'Mukul Sharma',
     grossAmount: 3000,
-    commissionPercentage: 10.0,
-    commissionAmount: 300, // 10% ONVER fee
-    studentGrossShare: 2700, // 90% Student payout
+    commissionPercentage: 20.0,
+    commissionAmount: 600, // 20% ONVER fee
+    studentGrossShare: 2400, // 80% Student payout
     paymentProvider: 'ONVER Marketplace Sandbox',
     providerReference: 'ONV-SANDBOX-TXN-88210',
     status: 'paid',
@@ -815,9 +815,9 @@ export const INITIAL_TRANSACTIONS: Transaction[] = [
     studentId: 'stud-ananya',
     studentName: 'Ananya Baruah',
     grossAmount: 1500,
-    commissionPercentage: 10.0,
-    commissionAmount: 150,
-    studentGrossShare: 1350,
+    commissionPercentage: 20.0,
+    commissionAmount: 300,
+    studentGrossShare: 1200,
     paymentProvider: 'ONVER Marketplace Sandbox',
     providerReference: 'ONV-SANDBOX-TXN-88355',
     status: 'paid',
