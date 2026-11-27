@@ -1,7 +1,7 @@
 import React from 'react';
 import Link from 'next/link';
 import { Logo } from '@/components/brand/Logo';
-import { MapPin, Mail, Phone, ExternalLink, QrCode, Shield, Heart } from 'lucide-react';
+import { MapPin, Mail, Phone, ExternalLink, QrCode, Shield } from 'lucide-react';
 
 export const Footer: React.FC = () => {
   return (
@@ -142,8 +142,11 @@ export const Footer: React.FC = () => {
             </a>
             . All rights reserved.
           </p>
-          <p className="flex items-center gap-1 text-slate-300">
-            Handcrafted with <Heart className="w-3 h-3 text-rose-400 fill-rose-400" /> for local enterprises across India.
+          <p className="text-slate-300">
+            Developers:{' '}
+            <span className="text-amber-200 font-medium">
+              Om Prakash, Raju Ranjan, Ankit, Himanshu Yadav
+            </span>
           </p>
         </div>
       </div>

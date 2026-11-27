@@ -44,6 +44,12 @@ export default function AboutPage() {
             </span>
             <span>Global Digital Platform</span>
           </div>
+          <p className="text-xs text-[#64748B]">
+            Developers:{' '}
+            <strong className="text-[#1E293B]">
+              Om Prakash, Raju Ranjan, Ankit, Himanshu Yadav
+            </strong>
+          </p>
         </div>
 
         {/* Core Pillars */}
