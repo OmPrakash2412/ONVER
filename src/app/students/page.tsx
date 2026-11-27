@@ -45,7 +45,7 @@ export default function StudentsPage() {
             Turn Your Digital Skills into Real-World Income
           </h1>
           <p className="text-[#64748B] text-sm sm:text-base leading-relaxed">
-            Gain verified client experience, work with authentic local businesses in North-East India, and retain 80% of your earnings on every milestone.
+            Gain verified client experience, collaborate with authentic local businesses worldwide, and retain 80% of your earnings on every milestone.
           </p>
 
           <div className="pt-4 flex items-center justify-center gap-3">

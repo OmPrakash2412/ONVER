@@ -18,13 +18,12 @@ export const metadata: Metadata = {
   keywords: [
     'ONVER',
     'Digital Identity',
-    'Local Business Directory',
-    'North East India',
+    'Global Business Directory',
+    'Freelancer Marketplace',
     'Student Marketplace',
     'Digital Storefront',
     'QR Code Identity',
-    'Assam',
-    'Meghalaya',
+    'Local Enterprises',
   ],
 };
 

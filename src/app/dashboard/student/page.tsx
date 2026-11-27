@@ -74,12 +74,53 @@ export default function StudentDashboardPage() {
     return () => window.removeEventListener('onver_storage_update', refreshData);
   }, [user]);
 
-  if (isLoading || !student) {
+  if (isLoading) {
     return (
       <div className="min-h-screen bg-[#FAF7F2] flex items-center justify-center p-8 text-xs text-[#64748B]">
         <div className="text-center space-y-2">
           <div className="w-6 h-6 border-2 border-[#D97706] border-t-transparent rounded-full animate-spin mx-auto" />
-          <p>Loading student workspace...</p>
+          <p>Loading partner workspace...</p>
+        </div>
+      </div>
+    );
+  }
+
+  if (!student) {
+    return (
+      <div className="min-h-screen bg-[#FAF7F2] p-6 sm:p-10">
+        <div className="max-w-4xl mx-auto space-y-6">
+          <DashboardVisualBanner
+            roleLabel="Partner Studio"
+            slides={[
+              {
+                badge: 'Join Global Network',
+                headline: 'Work with real businesses.',
+                highlight: 'Keep 80% of every project.',
+                subtext: 'Create your freelancer or student partner profile to apply for digital transformation projects worldwide.',
+                image: 'https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=1200&auto=format&fit=crop&q=80',
+                ctaLabel: 'Create Partner Profile',
+                onCta: () => { window.location.href = '/register?role=student_partner'; },
+              },
+            ]}
+            showcaseCards={[
+              { title: 'Global Clients', tag: 'Remote', image: 'https://images.unsplash.com/photo-1544816155-12df9643f363?w=600&auto=format&fit=crop&q=80' },
+              { title: '80% Payout', tag: 'Fair Split', image: 'https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=600&auto=format&fit=crop&q=80' },
+              { title: 'Portfolio', tag: 'Verified', image: 'https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?w=600&auto=format&fit=crop&q=80' },
+            ]}
+          />
+          <EmptyState
+            icon={Briefcase}
+            title="No partner profile yet"
+            description="Complete your freelancer or student partner registration to browse projects and track earnings."
+            action={
+              <a
+                href="/register?role=student_partner"
+                className="inline-block px-4 py-2 rounded-lg bg-[#D97706] text-white text-xs font-medium hover:bg-[#B45309]"
+              >
+                Create Partner Profile
+              </a>
+            }
+          />
         </div>
       </div>
     );
@@ -227,7 +268,7 @@ export default function StudentDashboardPage() {
                 badge: 'Projects',
                 headline: 'Real local clients.',
                 highlight: '80% direct payout.',
-                subtext: 'Deliver websites, branding, and photography for local businesses across North-East India.',
+                subtext: 'Deliver websites, branding, and photography for local businesses worldwide.',
                 image:
                   'https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=1200&auto=format&fit=crop&q=80',
                 ctaLabel: 'Browse Open Projects',

@@ -72,6 +72,7 @@ export interface CatalogueItem {
   category: string;
   itemType: 'product' | 'service';
   price?: number;
+  currencyCode?: string;
   isPriceOnRequest: boolean;
   imageUrl?: string;
   isAvailable: boolean;
@@ -92,10 +93,15 @@ export interface Business {
   whatsapp?: string;
   website?: string;
   addressLine: string;
+  locality?: string;
+  countryCode?: string;
+  countryName?: string;
   state: string;
   district: string;
   city: string;
   pincode: string;
+  currencyCode?: string;
+  timezone?: string;
   latitude?: number;
   longitude?: number;
   logoUrl?: string;
@@ -123,6 +129,12 @@ export interface StudentProfile {
   collegeInstitution: string;
   course: string;
   academicYear: string;
+  countryCode?: string;
+  countryName?: string;
+  state?: string;
+  city?: string;
+  languages?: string[];
+  servicesOffered?: string[];
   bio: string;
   avatarUrl?: string;
   portfolioImages?: string[];
@@ -239,6 +251,7 @@ export interface Project {
   description: string;
   status: ProjectStatus;
   agreedPrice: number;
+  currencyCode?: string;
   commissionPct: number; // typically 20.0
   studentShare: number; // 80.0%
   platformFee: number; // 20.0%
@@ -277,6 +290,7 @@ export interface Transaction {
   studentId?: string;
   studentName?: string;
   grossAmount: number;
+  currencyCode?: string;
   commissionPercentage: number; // 20%
   commissionAmount: number;
   studentGrossShare: number;

@@ -56,6 +56,7 @@ function BusinessDashboardContent() {
   const [enquiries, setEnquiries] = useState<CustomerEnquiry[]>([]);
   const [services, setServices] = useState<ServiceCategory[]>([]);
   const [qrSvg, setQrSvg] = useState<string>('');
+  const [isLoading, setIsLoading] = useState(true);
   const [statusNotice, setStatusNotice] = useState<string | null>(null);
 
   // Modals
@@ -116,6 +117,8 @@ function BusinessDashboardContent() {
       }
     } catch (err) {
       console.error('Failed to load business data:', err);
+    } finally {
+      setIsLoading(false);
     }
   };
 
@@ -125,12 +128,53 @@ function BusinessDashboardContent() {
     return () => window.removeEventListener('onver_storage_update', refreshData);
   }, [user]);
 
-  if (!business) {
+  if (isLoading) {
     return (
       <div className="min-h-screen bg-[#FAF7F2] flex items-center justify-center p-8 text-xs text-[#64748B]">
         <div className="text-center space-y-2">
           <div className="w-6 h-6 border-2 border-[#D97706] border-t-transparent rounded-full animate-spin mx-auto" />
           <p>Loading business workspace...</p>
+        </div>
+      </div>
+    );
+  }
+
+  if (!business) {
+    return (
+      <div className="min-h-screen bg-[#FAF7F2] p-6 sm:p-10">
+        <div className="max-w-4xl mx-auto space-y-6">
+          <DashboardVisualBanner
+            roleLabel="Business Studio"
+            slides={[
+              {
+                badge: 'Get Started',
+                headline: 'Launch your business,',
+                highlight: 'anywhere in the world.',
+                subtext: 'Create your digital storefront, generate a QR identity, and connect with skilled digital partners.',
+                image: 'https://images.unsplash.com/photo-1544816155-12df9643f363?w=1200&auto=format&fit=crop&q=80',
+                ctaLabel: 'Register Your Business',
+                onCta: () => { window.location.href = '/register'; },
+              },
+            ]}
+            showcaseCards={[
+              { title: 'Storefront', tag: 'Global', image: 'https://images.unsplash.com/photo-1544816155-12df9643f363?w=600&auto=format&fit=crop&q=80' },
+              { title: 'Digital Talent', tag: 'Verified', image: 'https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=600&auto=format&fit=crop&q=80' },
+              { title: 'QR Identity', tag: 'Instant', image: 'https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=600&auto=format&fit=crop&q=80' },
+            ]}
+          />
+          <EmptyState
+            icon={Store}
+            title="No business profile yet"
+            description="Register your business to unlock your storefront, product catalogue, service requests, and QR identity."
+            action={
+              <Link
+                href="/register"
+                className="inline-block px-4 py-2 rounded-lg bg-[#D97706] text-white text-xs font-medium hover:bg-[#B45309]"
+              >
+                Register Your Business
+              </Link>
+            }
+          />
         </div>
       </div>
     );
@@ -211,7 +255,9 @@ function BusinessDashboardContent() {
 
   const handleCompleteProject = (projectId: string) => {
     const targetProject = projects.find((p) => p.id === projectId);
-    const payoutLabel = targetProject ? formatINR(targetProject.studentShare) : 'the student share';
+    const payoutLabel = targetProject
+      ? formatINR(targetProject.studentShare, targetProject.currencyCode || business?.currencyCode || 'USD')
+      : 'the student share';
     if (
       confirm(
         `Approve project completion? This will finalize the project and disburse ${payoutLabel} to the student with ${
@@ -249,11 +295,11 @@ function BusinessDashboardContent() {
         );
       } else if (type === 'caption') {
         setAiGeneratedOutput(
-          `Rooted in tradition, crafted with care in ${business.city}, ${business.state}. Scan our ONVER QR code or visit our storefront to explore our catalogue.\n\n#ONVER #LocalBusiness #NorthEastIndia`
+          `Rooted in craft, made with care in ${[business.city, business.state].filter(Boolean).join(', ')}. Scan our ONVER QR code or visit our storefront to explore our catalogue.\n\n#ONVER #LocalBusiness #SupportLocal`
         );
       } else {
         setAiGeneratedOutput(
-          `Q: How are your products made?\nA: Handcrafted by skilled artisans in ${business.city}.\n\nQ: Do you accept pan-India enquiries?\nA: Yes, submit an enquiry on our ONVER storefront for delivery details.`
+          `Q: How are your products made?\nA: Crafted with care in ${business.city || 'our studio'}.\n\nQ: Do you accept online and delivery enquiries?\nA: Yes, submit an enquiry on our ONVER storefront for order and delivery details.`
         );
       }
       setIsAiGenerating(false);

@@ -33,7 +33,7 @@ export const VoiceOnboardingModal: React.FC<VoiceOnboardingModalProps> = ({
     as: 'মোৰ ব্যৱসায়ৰ নাম মাজুলী হেৰিটেজ উইভ্‌ছ। আমি মাজুলীৰ কমলাবাৰীত মুগা আৰু এৰী কাপোৰ বৈ তৈয়াৰ কৰোঁ। আমাৰ ফোন নম্বৰ ৯৪৩৫০ ৮৮৭১২।',
     bn: 'আমার ব্যবসার নাম শিলচর বাঁশ ও বেত শিল্প। আমরা আসামের শিলচরে পরিবেশবান্ধব আসবাব তৈরি করি। যোগাযোগ ৯৮৬৪০ ১২৩৪৫।',
     hi: 'मेरी दुकान का नाम काजीरंगा ऑर्गेनिक टी है। हम असम के गोलाघाट में बिना केमिकल की चाय उगाते हैं। फोन नंबर ९४३५१ ७७६५४।',
-    en: 'My business is Majuli Heritage Weaves located in Kamalabari, Majuli, Assam. We weave authentic Muga and Eri silk shawls and Mekhela Chador. Contact is 9435088712.',
+    en: 'My business is Artisan Craft & Roastery located in Portland, Oregon. We craft small-batch coffee and handmade ceramic goods. Contact is +1 503 555 0199.',
   };
 
   const handleStartSimulatedRecording = () => {
@@ -51,20 +51,21 @@ export const VoiceOnboardingModal: React.FC<VoiceOnboardingModalProps> = ({
       setTimeout(() => {
         setIsProcessing(false);
         setExtractedData({
-          businessName: selectedLanguage === 'as' ? 'মাজুলী হেৰিটেজ উইভ্‌ছ (Majuli Heritage Weaves)' :
-                        selectedLanguage === 'bn' ? 'শিলচর বাঁশ ও বেত শিল্প (Silchar Cane Crafts)' :
-                        selectedLanguage === 'hi' ? 'काजीरंगा ऑर्गेनिक टी (Kaziranga Organic Tea)' :
-                        'Majuli Heritage Weaves',
-          category: selectedLanguage === 'hi' ? 'Organic Tea & Agro Produce' :
-                    selectedLanguage === 'bn' ? 'Bamboo & Cane Handicrafts' :
-                    'Handloom & Traditional Textiles',
-          city: selectedLanguage === 'as' ? 'Majuli' :
+          businessName: selectedLanguage === 'as' ? 'মাজুলী হেৰিটেজ উইভ্‌ছ (Heritage Weaves)' :
+                        selectedLanguage === 'bn' ? 'শিলচর বাঁশ ও বেত শিল্প (Cane & Bamboo Crafts)' :
+                        selectedLanguage === 'hi' ? 'ऑर्गेनिक टी एस्टेट (Organic Tea Estate)' :
+                        'Artisan Craft & Roastery',
+          category: selectedLanguage === 'hi' ? 'Food & Beverage' :
+                    selectedLanguage === 'bn' ? 'Artisan & Handicrafts' :
+                    'Retail & Boutiques',
+          city: selectedLanguage === 'as' ? 'Guwahati' :
                 selectedLanguage === 'bn' ? 'Silchar' :
-                selectedLanguage === 'hi' ? 'Golaghat' : 'Garumur',
-          state: 'Assam',
+                selectedLanguage === 'hi' ? 'Golaghat' : 'Portland',
+          state: selectedLanguage === 'en' ? 'Oregon' : 'Assam',
           phone: selectedLanguage === 'hi' ? '+91 94351 77654' :
                  selectedLanguage === 'bn' ? '+91 98640 12345' :
-                 '+91 94350 88712',
+                 selectedLanguage === 'as' ? '+91 94350 88712' :
+                 '+1 503 555 0199',
           description: 'Authentic local artisan enterprise preserving traditional indigenous heritage and natural materials.',
         });
       }, 700);

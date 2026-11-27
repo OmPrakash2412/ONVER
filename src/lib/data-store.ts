@@ -259,6 +259,7 @@ class DataStoreService {
     title: string;
     description: string;
     budget: number;
+    currencyCode?: string;
     targetDate?: string;
   }): Project {
     const projects = this.getProjects();
@@ -276,6 +277,7 @@ class DataStoreService {
       description: data.description,
       status: 'requested',
       agreedPrice,
+      currencyCode: data.currencyCode || 'USD',
       commissionPct,
       studentShare,
       platformFee,
@@ -500,6 +502,7 @@ class DataStoreService {
       studentId: project.assignedStudentId,
       studentName: project.assignedStudentName,
       grossAmount: project.agreedPrice,
+      currencyCode: project.currencyCode || 'USD',
       commissionPercentage: project.commissionPct,
       commissionAmount,
       studentGrossShare,

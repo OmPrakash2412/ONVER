@@ -24,14 +24,14 @@ export default function AboutPage() {
         <div className="bg-white rounded-2xl p-8 border border-[#E7E2D8] shadow-soft space-y-4">
           <h2 className="text-xl font-bold text-[#1E293B]">The ONVER Philosophy</h2>
           <p className="text-sm text-[#64748B] leading-relaxed">
-            Local enterprises in North-East India — from the handloom weavers of Majuli to the organic cardamom growers of Sikkim — produce extraordinary goods. Yet, traditional digital agency services are either exorbitantly expensive or disconnected from local realities.
+            Independent businesses worldwide — from neighborhood artisan workshops and family-run cafes to boutique studios and specialty producers — create extraordinary products and services. Yet, traditional digital agency services are often prohibitively expensive or disconnected from local realities.
           </p>
           <p className="text-sm text-[#64748B] leading-relaxed">
-            At the same time, thousands of young students in regional universities are eager for real project experience to hone their technical and creative abilities. ONVER bridges these two worlds through a structured, managed digital ecosystem.
+            At the same time, talented students and emerging digital professionals across the globe are eager for real project experience to build their portfolios. ONVER bridges these two worlds through a structured, managed digital ecosystem.
           </p>
           <div className="pt-4 border-t border-slate-100 flex items-center justify-between text-xs text-[#64748B]">
             <span>Founder & Technical Lead: <strong className="text-[#1E293B]">Om Prakash</strong></span>
-            <span>Headquarters: Guwahati, Assam</span>
+            <span>Global Digital Platform</span>
           </div>
         </div>
 

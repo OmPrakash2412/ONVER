@@ -409,7 +409,7 @@ function BusinessStorefrontContent() {
             <div>
               <p className="font-bold text-[#1E293B]">Verified ONVER Digital Storefront</p>
               <p className="text-[11px] text-slate-500">
-                A Digital Identity for Every Business • North-East India Network
+                A Digital Identity for Every Business • Global Business Network
               </p>
             </div>
           </div>

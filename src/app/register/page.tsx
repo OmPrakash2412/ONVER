@@ -9,6 +9,7 @@ import { dataStore } from '@/lib/data-store';
 import { UserRole } from '@/types';
 import { slugify } from '@/lib/utils';
 import { VoiceOnboardingModal } from '@/components/voice/VoiceOnboardingModal';
+import { LocationSelector } from '@/components/common/LocationSelector';
 import {
   Store,
   GraduationCap,
@@ -57,9 +58,10 @@ function RegisterContent() {
     }
 
     if (currentStep === 3) {
+      if (!countryCode) newErrors.country = 'Please select a country';
       if (!city.trim()) newErrors.city = 'City / Town is required';
-      if (pincode && !/^\d{6}$/.test(pincode))
-        newErrors.pincode = 'PIN code must be 6 digits';
+      if (pincode && !/^[A-Za-z0-9\s\-]{3,12}$/.test(pincode.trim()))
+        newErrors.pincode = 'Enter a valid postal / ZIP code';
       if (website && !/^https?:\/\/.+/.test(website))
         newErrors.website = 'Website must start with http:// or https://';
     }
@@ -79,12 +81,16 @@ function RegisterContent() {
   const [password, setPassword] = useState('');
 
   const [businessName, setBusinessName] = useState('');
-  const [category, setCategory] = useState('Handloom & Traditional Textiles');
+  const [category, setCategory] = useState('Apparel, Textiles & Craft');
   const [subcategory, setSubcategory] = useState('');
   const [tagline, setTagline] = useState('');
   const [description, setDescription] = useState('');
 
-  const [state, setState] = useState('Assam');
+  const [countryCode, setCountryCode] = useState('');
+  const [countryName, setCountryName] = useState('');
+  const [currencyCode, setCurrencyCode] = useState('USD');
+  const [timezone, setTimezone] = useState('UTC');
+  const [state, setState] = useState('');
   const [district, setDistrict] = useState('');
   const [city, setCity] = useState('');
   const [pincode, setPincode] = useState('');
@@ -125,14 +131,13 @@ function RegisterContent() {
   ];
 
   const categoriesList = [
-    'Handloom & Traditional Textiles',
-    'Bamboo & Cane Handicrafts',
-    'Organic Tea & Agro Produce',
-    'Eco-Tourism & Homestays',
-    'Regional Dining & Cafes',
-    'Apparel & Lifestyle Boutiques',
-    'Professional & Event Services',
-    'Healthcare & Wellness',
+    'Apparel, Textiles & Craft',
+    'Home Decor & Handicrafts',
+    'Food, Specialty Coffee & Produce',
+    'Hospitality, Stays & Tourism',
+    'Retail & Lifestyle Stores',
+    'Health, Beauty & Wellness',
+    'Professional & Local Services',
     'Education & Skill Training',
     'Other Craft & Retail',
   ];
@@ -143,19 +148,24 @@ function RegisterContent() {
       ownerId: `u-owner-${Date.now()}`,
       slug,
       name: businessName,
-      tagline: tagline || `${businessName} in ${city}, ${state}`,
-      description: description || 'Local enterprise preserving authentic regional traditions.',
+      tagline: tagline || `${businessName} in ${city}${countryName ? `, ${countryName}` : ''}`,
+      description: description || 'Independent local enterprise establishing its digital presence on ONVER.',
       category,
       subcategory,
       email,
       phone,
       whatsapp: whatsapp || phone,
       website,
-      addressLine: addressLine || `${city}, ${state}`,
+      addressLine: addressLine || `${city}${state ? `, ${state}` : ''}`,
+      locality: addressLine,
+      countryCode,
+      countryName,
+      currencyCode,
+      timezone,
       state,
       district,
-      city: city || 'Guwahati',
-      pincode: pincode || '781001',
+      city,
+      pincode,
       logoUrl,
       coverUrl,
       images: [coverUrl],
@@ -184,13 +194,19 @@ function RegisterContent() {
   const handleFinishStudentOnboarding = () => {
     const newStudent = dataStore.registerStudent({
       userId: `u-student-${Date.now()}`,
-      fullName: ownerName || 'New Student Partner',
+      fullName: ownerName || 'Digital Partner',
       email,
       phone,
-      collegeInstitution: college || 'Assam Engineering College',
-      course: course || 'B.Tech Computer Science',
+      countryCode,
+      countryName,
+      state,
+      city,
+      languages: ['English'],
+      servicesOffered: studentSkills,
+      collegeInstitution: college || 'Independent Professional',
+      course: course || 'Digital Services',
       academicYear,
-      bio: studentBio || 'Passionate digital creator from North-East India.',
+      bio: studentBio || 'Digital creator and transformation partner on ONVER.',
       portfolioUrl,
       githubUrl,
       skills: studentSkills,
@@ -308,7 +324,7 @@ function RegisterContent() {
                     <input
                       type="text"
                       required
-                      placeholder="e.g. Deborah Saikia"
+                      placeholder="e.g. Alex Rivera"
                       value={ownerName}
                       onChange={(e) => { setOwnerName(e.target.value); setErrors((prev) => ({ ...prev, ownerName: '' })); }}
                       className={`w-full px-3 py-2 rounded-lg border focus:outline-none focus:border-[#D97706] ${errors.ownerName ? 'border-red-400' : 'border-[#E7E2D8]'}`}
@@ -320,7 +336,7 @@ function RegisterContent() {
                     <input
                       type="tel"
                       required
-                      placeholder="+91 94350 88712"
+                      placeholder="+1 555 0199"
                       value={phone}
                       onChange={(e) => { setPhone(e.target.value); setErrors((prev) => ({ ...prev, phone: '' })); }}
                       className={`w-full px-3 py-2 rounded-lg border focus:outline-none focus:border-[#D97706] ${errors.phone ? 'border-red-400' : 'border-[#E7E2D8]'}`}
@@ -335,7 +351,7 @@ function RegisterContent() {
                     <input
                       type="email"
                       required
-                      placeholder="owner@domain.in"
+                      placeholder="you@business.com"
                       value={email}
                       onChange={(e) => { setEmail(e.target.value); setErrors((prev) => ({ ...prev, email: '' })); }}
                       className={`w-full px-3 py-2 rounded-lg border focus:outline-none focus:border-[#D97706] ${errors.email ? 'border-red-400' : 'border-[#E7E2D8]'}`}
@@ -367,7 +383,7 @@ function RegisterContent() {
                   <input
                     type="text"
                     required
-                    placeholder="e.g. Majuli Heritage Weaves"
+                    placeholder="e.g. Artisan Craft & Roastery"
                     value={businessName}
                     onChange={(e) => { setBusinessName(e.target.value); setErrors((prev) => ({ ...prev, businessName: '' })); }}
                     className={`w-full px-3 py-2 rounded-lg border focus:outline-none focus:border-[#D97706] ${errors.businessName ? 'border-red-400' : 'border-[#E7E2D8]'}`}
@@ -392,7 +408,7 @@ function RegisterContent() {
                     <label className="block font-semibold text-[#1E293B] mb-1">Subcategory (Optional)</label>
                     <input
                       type="text"
-                      placeholder="e.g. Pure Muga & Eri Silk"
+                      placeholder="e.g. Specialty Coffee & Ceramics"
                       value={subcategory}
                       onChange={(e) => setSubcategory(e.target.value)}
                       className="w-full px-3 py-2 rounded-lg border border-[#E7E2D8] focus:outline-none focus:border-[#D97706]"
@@ -404,7 +420,7 @@ function RegisterContent() {
                   <label className="block font-semibold text-[#1E293B] mb-1">One-line Tagline</label>
                   <input
                     type="text"
-                    placeholder="e.g. Authentic hand-spun Ahimsa silk from the river island of Majuli"
+                    placeholder="e.g. Handcrafted small-batch goods made locally for everyday living"
                     value={tagline}
                     onChange={(e) => setTagline(e.target.value)}
                     className="w-full px-3 py-2 rounded-lg border border-[#E7E2D8] focus:outline-none focus:border-[#D97706]"
@@ -428,73 +444,38 @@ function RegisterContent() {
             {step === 3 && (
               <div className="space-y-4 text-xs animate-in fade-in">
                 <h3 className="text-sm font-bold text-[#1E293B]">Step 3: Location and Contact Details</h3>
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                  <div>
-                    <label className="block font-semibold text-[#1E293B] mb-1">State *</label>
-                    <select
-                      value={state}
-                      onChange={(e) => setState(e.target.value)}
-                      className="w-full px-3 py-2 rounded-lg border border-[#E7E2D8] focus:outline-none focus:border-[#D97706]"
-                    >
-                      {['Assam', 'Meghalaya', 'Sikkim', 'Nagaland', 'Arunachal Pradesh', 'Manipur', 'Mizoram', 'Tripura'].map((st) => (
-                        <option key={st} value={st}>{st}</option>
-                      ))}
-                    </select>
-                  </div>
-                  <div>
-                    <label className="block font-semibold text-[#1E293B] mb-1">District</label>
-                    <input
-                      type="text"
-                      placeholder="e.g. Majuli"
-                      value={district}
-                      onChange={(e) => setDistrict(e.target.value)}
-                      className="w-full px-3 py-2 rounded-lg border border-[#E7E2D8] focus:outline-none focus:border-[#D97706]"
-                    />
-                  </div>
-                  <div>
-                    <label className="block font-semibold text-[#1E293B] mb-1">City / Town *</label>
-                    <input
-                      type="text"
-                      required
-                      placeholder="e.g. Garumur"
-                      value={city}
-                      onChange={(e) => { setCity(e.target.value); setErrors((prev) => ({ ...prev, city: '' })); }}
-                      className={`w-full px-3 py-2 rounded-lg border focus:outline-none focus:border-[#D97706] ${errors.city ? 'border-red-400' : 'border-[#E7E2D8]'}`}
-                    />
-                    {errors.city && <p className="text-red-500 text-[11px] mt-0.5">{errors.city}</p>}
-                  </div>
-                </div>
+                <LocationSelector
+                  countryCode={countryCode}
+                  stateName={state}
+                  city={city}
+                  locality={addressLine}
+                  postalCode={pincode}
+                  errors={errors}
+                  onChange={(next) => {
+                    setCountryCode(next.countryCode);
+                    setCountryName(next.countryName);
+                    setState(next.stateName);
+                    setCity(next.city);
+                    setAddressLine(next.locality || '');
+                    setPincode(next.postalCode || '');
+                    setCurrencyCode(next.currencyCode);
+                    setTimezone(next.timezone);
+                    setErrors((prev) => ({
+                      ...prev,
+                      country: '',
+                      state: '',
+                      city: '',
+                      pincode: '',
+                    }));
+                  }}
+                />
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
-                    <label className="block font-semibold text-[#1E293B] mb-1">Street Address</label>
-                    <input
-                      type="text"
-                      placeholder="Ghat Road, Near Kamalabari Satra"
-                      value={addressLine}
-                      onChange={(e) => setAddressLine(e.target.value)}
-                      className="w-full px-3 py-2 rounded-lg border border-[#E7E2D8] focus:outline-none focus:border-[#D97706]"
-                    />
-                  </div>
-                  <div>
-                    <label className="block font-semibold text-[#1E293B] mb-1">PIN Code</label>
-                    <input
-                      type="text"
-                      placeholder="785104"
-                      value={pincode}
-                      onChange={(e) => { setPincode(e.target.value); setErrors((prev) => ({ ...prev, pincode: '' })); }}
-                      className={`w-full px-3 py-2 rounded-lg border focus:outline-none focus:border-[#D97706] ${errors.pincode ? 'border-red-400' : 'border-[#E7E2D8]'}`}
-                    />
-                    {errors.pincode && <p className="text-red-500 text-[11px] mt-0.5">{errors.pincode}</p>}
-                  </div>
-                </div>
-
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  <div>
-                    <label className="block font-semibold text-[#1E293B] mb-1">WhatsApp Business Number</label>
+                    <label className="block font-semibold text-[#1E293B] mb-1">WhatsApp / Messaging Number</label>
                     <input
                       type="tel"
-                      placeholder="+91 94350 88712"
+                      placeholder="+1 555 0199 or +91 98000 00000"
                       value={whatsapp}
                       onChange={(e) => setWhatsapp(e.target.value)}
                       className="w-full px-3 py-2 rounded-lg border border-[#E7E2D8] focus:outline-none focus:border-[#D97706]"
@@ -519,7 +500,7 @@ function RegisterContent() {
             {step === 4 && (
               <div className="space-y-4 text-xs animate-in fade-in">
                 <h3 className="text-sm font-bold text-[#1E293B]">Step 4: Business Logo & Cover Imagery</h3>
-                <p className="text-[#64748B]">You can use provided high-quality North-East imagery or input custom URLs.</p>
+                <p className="text-[#64748B]">You can use the default preview imagery or provide your own logo and cover image URLs.</p>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div className="p-3 border rounded-xl space-y-2">
@@ -630,11 +611,11 @@ function RegisterContent() {
               <div className="space-y-4 text-xs animate-in fade-in">
                 <h3 className="text-sm font-bold text-[#1E293B]">Step 7: Review & Submit for Verification</h3>
                 <div className="bg-[#FAF7F2] p-4 rounded-xl border border-[#E7E2D8] space-y-2">
-                  <p><strong>Business Name:</strong> {businessName || 'Majuli Heritage Weaves'}</p>
-                  <p><strong>Owner:</strong> {ownerName || 'Deborah Saikia'} ({email || 'owner@domain.in'})</p>
+                  <p><strong>Business Name:</strong> {businessName || 'Your Business Name'}</p>
+                  <p><strong>Owner:</strong> {ownerName || 'Owner Name'} ({email || 'you@business.com'})</p>
                   <p><strong>Category:</strong> {category}</p>
-                  <p><strong>Location:</strong> {city || 'Guwahati'}, {state}</p>
-                  <p><strong>WhatsApp:</strong> {whatsapp || phone || '+91 94350 88712'}</p>
+                  <p><strong>Location:</strong> {[city, state, countryName].filter(Boolean).join(', ') || 'Location not set'}</p>
+                  <p><strong>WhatsApp:</strong> {whatsapp || phone || 'Not provided'}</p>
                   <p><strong>Selected Services:</strong> {selectedServices.join(', ') || 'None selected'}</p>
                 </div>
                 <div className="p-3 bg-amber-50 rounded-lg text-[#1E293B] text-xs">
@@ -682,12 +663,12 @@ function RegisterContent() {
           </div>
         )}
 
-        {/* ================= STUDENT PARTNER REGISTRATION ================= */}
+        {/* ================= STUDENT & FREELANCER PARTNER REGISTRATION ================= */}
         {selectedRole === 'student_partner' && (
           <div className="bg-white rounded-2xl p-6 sm:p-8 border border-[#E7E2D8] shadow-card space-y-6">
             <div className="space-y-1">
-              <h2 className="text-lg font-bold text-[#1E293B]">Student Partner Application</h2>
-              <p className="text-xs text-[#64748B]">Join our network of college digital creators across North-East India.</p>
+              <h2 className="text-lg font-bold text-[#1E293B]">Freelancer & Student Partner Application</h2>
+              <p className="text-xs text-[#64748B]">Join our global network of student creators, freelancers, and digital professionals.</p>
             </div>
 
             <div className="space-y-4 text-xs">
@@ -697,7 +678,7 @@ function RegisterContent() {
                   <input
                     type="text"
                     required
-                    placeholder="e.g. Ananya Baruah"
+                    placeholder="e.g. Alex Rivera"
                     value={ownerName}
                     onChange={(e) => { setOwnerName(e.target.value); setErrors((prev) => ({ ...prev, ownerName: '' })); }}
                     className={`w-full px-3 py-2 rounded-lg border focus:outline-none focus:border-[#D97706] ${errors.ownerName ? 'border-red-400' : 'border-[#E7E2D8]'}`}
@@ -709,7 +690,7 @@ function RegisterContent() {
                   <input
                     type="email"
                     required
-                    placeholder="student@tezu.ac.in"
+                    placeholder="you@example.com"
                     value={email}
                     onChange={(e) => { setEmail(e.target.value); setErrors((prev) => ({ ...prev, email: '' })); }}
                     className={`w-full px-3 py-2 rounded-lg border focus:outline-none focus:border-[#D97706] ${errors.email ? 'border-red-400' : 'border-[#E7E2D8]'}`}
@@ -720,11 +701,10 @@ function RegisterContent() {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block font-semibold text-[#1E293B] mb-1">College / Institution *</label>
+                  <label className="block font-semibold text-[#1E293B] mb-1">College / University / Studio (Optional)</label>
                   <input
                     type="text"
-                    required
-                    placeholder="e.g. Tezpur University"
+                    placeholder="e.g. University, Design Studio, or Independent"
                     value={college}
                     onChange={(e) => { setCollege(e.target.value); setErrors((prev) => ({ ...prev, college: '' })); }}
                     className={`w-full px-3 py-2 rounded-lg border focus:outline-none focus:border-[#D97706] ${errors.college ? 'border-red-400' : 'border-[#E7E2D8]'}`}
@@ -732,17 +712,29 @@ function RegisterContent() {
                   {errors.college && <p className="text-red-500 text-[11px] mt-0.5">{errors.college}</p>}
                 </div>
                 <div>
-                  <label className="block font-semibold text-[#1E293B] mb-1">Course & Degree *</label>
+                  <label className="block font-semibold text-[#1E293B] mb-1">Specialty / Field of Study (Optional)</label>
                   <input
                     type="text"
-                    required
-                    placeholder="e.g. B.Tech Computer Science"
+                    placeholder="e.g. Web Development, UI/UX, Marketing"
                     value={course}
                     onChange={(e) => setCourse(e.target.value)}
                     className="w-full px-3 py-2 rounded-lg border border-[#E7E2D8] focus:outline-none focus:border-[#D97706]"
                   />
                 </div>
               </div>
+
+              <LocationSelector
+                countryCode={countryCode}
+                stateName={state}
+                city={city}
+                showPostalAndLocality={false}
+                onChange={(loc) => {
+                  setCountryCode(loc.countryCode);
+                  setCountryName(loc.countryName);
+                  setState(loc.stateName);
+                  setCity(loc.city);
+                }}
+              />
 
               <div>
                 <label className="block font-semibold text-[#1E293B] mb-1.5">Select Your Skills *</label>
@@ -811,7 +803,6 @@ function RegisterContent() {
                     if (!ownerName.trim()) studentErrors.ownerName = 'Full name is required';
                     if (!email.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))
                       studentErrors.email = 'Valid email address is required';
-                    if (!college.trim()) studentErrors.college = 'Institution is required';
                     if (studentSkills.length === 0) studentErrors.skills = 'Select at least one skill';
                     if (Object.keys(studentErrors).length > 0) {
                       setErrors(studentErrors);

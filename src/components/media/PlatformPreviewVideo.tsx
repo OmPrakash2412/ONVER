@@ -11,7 +11,7 @@ const SCENES = [
     title: 'Local shops launch a verified storefront in minutes',
     caption: 'Showcase products, store hours, and WhatsApp ordering without technical complexity.',
     image: 'https://images.unsplash.com/photo-1544816155-12df9643f363?w=900&auto=format&fit=crop&q=80',
-    alt: 'Local artisan textile workshop in North-East India',
+    alt: 'Local artisan workshop showcasing handcrafted products',
     icon: Store,
   },
   {
@@ -27,7 +27,7 @@ const SCENES = [
     id: 'discover',
     badge: '03 · Discover',
     title: 'Customers scan your QR standee & enquire on WhatsApp',
-    caption: 'Bridge physical retail counters to instant mobile discovery across India.',
+    caption: 'Bridge physical retail counters to instant mobile discovery globally.',
     image: 'https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=900&auto=format&fit=crop&q=80',
     alt: 'Customer scanning a digital QR code at a local shop counter',
     icon: QrCode,

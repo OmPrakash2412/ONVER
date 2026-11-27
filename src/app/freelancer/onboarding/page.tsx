@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation';
 import { AuthShell } from '@/components/auth/AuthShell';
 import { useAuth } from '@/context/AuthContext';
 import { dataStore } from '@/lib/data-store';
+import { LocationSelector } from '@/components/common/LocationSelector';
 
 const SKILL_OPTIONS = [
   'Website development',
@@ -21,6 +22,11 @@ export default function FreelancerOnboardingPage() {
   const router = useRouter();
   const { user, refreshSession } = useAuth();
 
+  const [countryCode, setCountryCode] = useState('');
+  const [countryName, setCountryName] = useState('');
+  const [stateName, setStateName] = useState('');
+  const [city, setCity] = useState('');
+  const [languagesText, setLanguagesText] = useState('English');
   const [institution, setInstitution] = useState('');
   const [course, setCourse] = useState('');
   const [portfolioUrl, setPortfolioUrl] = useState('');
@@ -39,8 +45,8 @@ export default function FreelancerOnboardingPage() {
     e.preventDefault();
     setError('');
 
-    if (!institution.trim() || !course.trim()) {
-      setError('Institution and course are required.');
+    if (!countryCode || !city.trim()) {
+      setError('Please select your country and enter your city.');
       return;
     }
     if (skills.length === 0) {
@@ -58,8 +64,13 @@ export default function FreelancerOnboardingPage() {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          institution: institution.trim(),
-          course: course.trim(),
+          institution: institution.trim() || 'Independent Professional',
+          course: course.trim() || 'Digital Services',
+          countryCode,
+          countryName,
+          stateName,
+          city: city.trim(),
+          languages: languagesText.split(',').map((l) => l.trim()).filter(Boolean),
           portfolioUrl: portfolioUrl.trim(),
           bio: bio.trim(),
           skills,
@@ -78,10 +89,16 @@ export default function FreelancerOnboardingPage() {
           fullName: user.fullName,
           email: user.email,
           phone: '',
-          collegeInstitution: institution.trim(),
-          course: course.trim(),
-          academicYear: 'Student',
-          bio: bio.trim() || 'ONVER Freelancer / Student Partner',
+          countryCode,
+          countryName,
+          state: stateName,
+          city: city.trim(),
+          languages: languagesText.split(',').map((l) => l.trim()).filter(Boolean),
+          servicesOffered: skills,
+          collegeInstitution: institution.trim() || 'Independent Professional',
+          course: course.trim() || 'Digital Services',
+          academicYear: institution.trim() ? 'Student' : 'Independent',
+          bio: bio.trim() || 'Digital Partner on ONVER',
           portfolioUrl: portfolioUrl.trim() || undefined,
           skills,
           experienceSummary: 'Verified via ONVER email OTP onboarding.',
@@ -102,8 +119,8 @@ export default function FreelancerOnboardingPage() {
 
   return (
     <AuthShell
-      title="Complete your freelancer profile"
-      subtitle="Add your academic and skill details before accessing projects."
+      title="Complete your partner profile"
+      subtitle="Add your location, skills, and services to start collaborating with businesses worldwide."
     >
       <form onSubmit={handleSubmit} className="space-y-4 text-xs" noValidate>
         {error && (
@@ -112,32 +129,47 @@ export default function FreelancerOnboardingPage() {
           </div>
         )}
 
-        <div>
-          <label htmlFor="institution" className="block font-medium text-[#111827] mb-1">
-            College / Institution *
-          </label>
-          <input
-            id="institution"
-            type="text"
-            placeholder="e.g. Tezpur University"
-            value={institution}
-            onChange={(e) => setInstitution(e.target.value)}
-            className="w-full px-3 py-2 rounded-lg border border-[#E7E2D8] text-[#111827] focus:outline-none focus:border-[#D97706]"
-          />
-        </div>
+        <LocationSelector
+          countryCode={countryCode}
+          stateName={stateName}
+          city={city}
+          showPostalAndLocality={false}
+          onChange={(next) => {
+            setCountryCode(next.countryCode);
+            setCountryName(next.countryName);
+            setStateName(next.stateName);
+            setCity(next.city);
+          }}
+        />
 
-        <div>
-          <label htmlFor="course" className="block font-medium text-[#111827] mb-1">
-            Course / Degree *
-          </label>
-          <input
-            id="course"
-            type="text"
-            placeholder="e.g. B.Tech Computer Science"
-            value={course}
-            onChange={(e) => setCourse(e.target.value)}
-            className="w-full px-3 py-2 rounded-lg border border-[#E7E2D8] text-[#111827] focus:outline-none focus:border-[#D97706]"
-          />
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label htmlFor="institution" className="block font-medium text-[#111827] mb-1">
+              University / Studio (Optional)
+            </label>
+            <input
+              id="institution"
+              type="text"
+              placeholder="e.g. University or Independent Studio"
+              value={institution}
+              onChange={(e) => setInstitution(e.target.value)}
+              className="w-full px-3 py-2 rounded-lg border border-[#E7E2D8] text-[#111827] focus:outline-none focus:border-[#D97706]"
+            />
+          </div>
+
+          <div>
+            <label htmlFor="languages" className="block font-medium text-[#111827] mb-1">
+              Languages
+            </label>
+            <input
+              id="languages"
+              type="text"
+              placeholder="e.g. English, Hindi, Spanish"
+              value={languagesText}
+              onChange={(e) => setLanguagesText(e.target.value)}
+              className="w-full px-3 py-2 rounded-lg border border-[#E7E2D8] text-[#111827] focus:outline-none focus:border-[#D97706]"
+            />
+          </div>
         </div>
 
         <div>

@@ -8,15 +8,15 @@ export default function FAQPage() {
     },
     {
       q: 'How does the ONVER QR Identity work?',
-      a: 'Every approved business receives a unique QR code linked directly to its digital storefront (e.g., onver.in/b/majuli-heritage-weaves). The QR code never changes even when you edit your profile or products.',
+      a: 'Every approved business receives a unique QR code linked directly to its digital storefront (e.g., onver.in/b/your-business). The QR code never changes even when you edit your profile or products.',
     },
     {
       q: 'How does the 20% platform fee work?',
-      a: 'For all service marketplace transactions, ONVER charges a 20% platform fee to cover quality supervision and maintenance. 80% goes directly to the student digital partner upon final approval.',
+      a: 'For all service marketplace transactions, ONVER charges a 20% platform fee to cover quality supervision and maintenance. 80% goes directly to the digital partner upon final approval.',
     },
     {
-      q: 'Who can register as a student partner?',
-      a: 'Students currently enrolled in accredited colleges or universities in India (with initial priority given to North-East institutions like Tezpur University, IIT Guwahati, NIT Silchar, etc.) can apply.',
+      q: 'Who can register as a digital partner or freelancer?',
+      a: 'University students, independent freelancers, designers, developers, and digital creators anywhere in the world can apply to collaborate with businesses on ONVER.',
     },
     {
       q: 'Can non-technical business owners manage their profiles?',

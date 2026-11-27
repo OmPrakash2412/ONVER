@@ -13,12 +13,12 @@ export const Footer: React.FC = () => {
           <div className="lg:col-span-2 space-y-4">
             <Logo variant="white" size="lg" showTagline={true} />
             <p className="text-amber-100 text-sm max-w-sm leading-relaxed mt-3">
-              ONE STEP TOWARDS DIGITAL WORLD. A digital identity and managed transformation platform connecting local enterprises with student digital professionals.
+              ONE STEP TOWARDS DIGITAL WORLD. A global digital identity and managed transformation platform connecting local enterprises with digital professionals and student creators.
             </p>
             <div className="pt-2 text-xs text-amber-200 space-y-1">
               <div className="flex items-center gap-2">
                 <MapPin className="w-3.5 h-3.5 text-amber-300" />
-                <span>Headquarters: Guwahati, Assam • Serving North-East India</span>
+                <span>Serving local businesses &amp; creators worldwide</span>
               </div>
               <div className="flex items-center gap-2">
                 <Mail className="w-3.5 h-3.5 text-amber-300" />
@@ -59,33 +59,33 @@ export const Footer: React.FC = () => {
             </ul>
           </div>
 
-          {/* Regional Hubs */}
+          {/* Global Ecosystem */}
           <div className="space-y-3">
-            <h4 className="text-xs font-bold tracking-wider uppercase text-amber-300">North-East Hubs</h4>
+            <h4 className="text-xs font-bold tracking-wider uppercase text-amber-300">Global Directory</h4>
             <ul className="space-y-2 text-sm text-slate-200">
               <li>
-                <Link href="/explore?state=Assam" className="hover:text-white transition-colors">
-                  Assam (Guwahati, Majuli, Jorhat)
+                <Link href="/explore" className="hover:text-white transition-colors">
+                  Browse All Countries
                 </Link>
               </li>
               <li>
-                <Link href="/explore?state=Meghalaya" className="hover:text-white transition-colors">
-                  Meghalaya (Shillong, Sohra)
+                <Link href="/register" className="hover:text-white transition-colors">
+                  Register Your Business
                 </Link>
               </li>
               <li>
-                <Link href="/explore?state=Sikkim" className="hover:text-white transition-colors">
-                  Sikkim (Gangtok, Dzongu)
+                <Link href="/freelancer/onboarding" className="hover:text-white transition-colors">
+                  Join as a Freelancer / Student
                 </Link>
               </li>
               <li>
-                <Link href="/explore?state=Nagaland" className="hover:text-white transition-colors">
-                  Nagaland (Kohima, Dimapur)
+                <Link href="/services" className="hover:text-white transition-colors">
+                  Digital Transformation Services
                 </Link>
               </li>
               <li>
-                <Link href="/explore?state=Arunachal+Pradesh" className="hover:text-white transition-colors">
-                  Arunachal (Itanagar, Ziro)
+                <Link href="/contact" className="hover:text-white transition-colors">
+                  Partner With ONVER
                 </Link>
               </li>
             </ul>

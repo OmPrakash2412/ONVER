@@ -5,18 +5,34 @@ export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
 }
 
-export function formatINR(amount: number): string {
-  return new Intl.NumberFormat('en-IN', {
-    style: 'currency',
-    currency: 'INR',
-    maximumFractionDigits: 0,
-  }).format(amount);
+/**
+ * Formats an amount using ISO 4217 currency code (defaults to USD if omitted).
+ */
+export function formatCurrency(amount: number, currencyCode = 'USD'): string {
+  const code = (currencyCode || 'USD').toUpperCase();
+  try {
+    return new Intl.NumberFormat(undefined, {
+      style: 'currency',
+      currency: code,
+      maximumFractionDigits: code === 'JPY' || code === 'KRW' ? 0 : 2,
+    }).format(amount);
+  } catch {
+    return `${code} ${amount.toLocaleString()}`;
+  }
 }
 
+/** Backwards-compatible alias that now delegates to ISO 4217 currency formatting */
+export function formatINR(amount: number, currencyCode = 'USD'): string {
+  return formatCurrency(amount, currencyCode);
+}
+
+/**
+ * Formats an ISO UTC timestamp in the viewer's local timezone.
+ */
 export function formatDate(dateString: string): string {
   try {
     const date = new Date(dateString);
-    return new Intl.DateTimeFormat('en-IN', {
+    return new Intl.DateTimeFormat(undefined, {
       day: 'numeric',
       month: 'short',
       year: 'numeric',

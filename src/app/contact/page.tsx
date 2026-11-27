@@ -21,7 +21,7 @@ export default function ContactPage() {
             <div className="space-y-4 text-xs text-[#64748B]">
               <div className="flex items-start gap-3">
                 <MapPin className="w-4 h-4 text-amber-600 mt-0.5" />
-                <span>Guwahati Tech Hub, G.S. Road, Kamrup Metro, Assam 781005</span>
+                <span>ONVER Global Digital Operations • Remote-First Support</span>
               </div>
               <div className="flex items-center gap-3">
                 <Mail className="w-4 h-4 text-amber-600" />

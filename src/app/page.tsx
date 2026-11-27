@@ -94,7 +94,7 @@ export default function HomePage() {
               <div className="pt-6 border-t border-white/15 flex flex-wrap items-center justify-center lg:justify-start gap-6 text-xs text-amber-100/80">
                 <span className="flex items-center gap-1.5">
                   <CheckCircle2 className="w-4 h-4 text-emerald-400" />
-                  Initial focus on North-East India
+                  Built for businesses worldwide
                 </span>
                 <span className="flex items-center gap-1.5">
                   <CheckCircle2 className="w-4 h-4 text-emerald-400" />
@@ -116,7 +116,7 @@ export default function HomePage() {
                   <div className="h-36 bg-slate-100 relative overflow-hidden">
                     <SafeImage
                       src="https://images.unsplash.com/photo-1544816155-12df9643f363?w=900&auto=format&fit=crop&q=80"
-                      alt="Majuli Heritage Weaves traditional handloom craftsmanship"
+                      alt="Artisan craft studio storefront showcase"
                       priority={true}
                     />
                     <span className="absolute top-3 right-3 px-2.5 py-1 rounded-full text-[11px] font-medium bg-white/95 text-emerald-700 border border-emerald-200 shadow-sm">
@@ -127,16 +127,16 @@ export default function HomePage() {
                     <div className="flex items-start justify-between">
                       <div className="flex items-center gap-3">
                         <div className="w-11 h-11 rounded-xl bg-[#FFFBEB] border border-[#FDE68A] overflow-hidden flex items-center justify-center text-sm font-bold text-[#1E293B]">
-                          MW
+                          AS
                         </div>
                         <div>
                           <div className="flex items-center gap-1.5">
-                            <h3 className="font-bold text-[#1E293B] text-base">Majuli Heritage Weaves</h3>
+                            <h3 className="font-bold text-[#1E293B] text-base">Artisan Studio & Craft</h3>
                             <span className="w-4 h-4 rounded-full bg-amber-100 text-amber-600 flex items-center justify-center text-[10px] font-bold">✓</span>
                           </div>
                           <p className="text-xs text-[#64748B] flex items-center gap-1">
                             <MapPin className="w-3 h-3 text-slate-400" />
-                            Kamalabari, Majuli • Assam
+                            Global Digital Storefront
                           </p>
                         </div>
                       </div>
@@ -146,11 +146,11 @@ export default function HomePage() {
                     <div className="bg-[#FAF7F2] rounded-xl p-3 border border-[#E7E2D8] flex items-center justify-between gap-2">
                       <div className="space-y-0.5">
                         <span className="text-[10px] text-slate-500 uppercase tracking-wider font-semibold">Catalogue Highlight</span>
-                        <p className="text-xs font-semibold text-[#1E293B]">Pure Golden Muga Mekhela Chador</p>
-                        <p className="text-xs text-[#D97706] font-bold">{formatINR(18500)}</p>
+                        <p className="text-xs font-semibold text-[#1E293B]">Handcrafted Studio Collection</p>
+                        <p className="text-xs text-[#D97706] font-bold">{formatINR(240, 'USD')}</p>
                       </div>
                       <span className="text-[11px] px-2.5 py-1 rounded-md bg-[#D97706] text-white font-medium whitespace-nowrap">
-                        WhatsApp Enquiry
+                        Direct Enquiry
                       </span>
                     </div>
 
@@ -162,24 +162,24 @@ export default function HomePage() {
                         </div>
                         <div>
                           <p className="text-xs font-semibold text-[#1E293B]">ONVER QR Identity</p>
-                          <p className="text-[11px] text-slate-500">Scan to visit onver.in/b/majuli</p>
+                          <p className="text-[11px] text-slate-500">Scan to visit onver.in/b/artisan-studio</p>
                         </div>
                       </div>
                       <span className="text-xs font-bold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded">
-                        312 Scans
+                        QR Ready
                       </span>
                     </div>
                   </div>
                 </div>
 
-                {/* Floating Student Partner Pill */}
+                {/* Floating Partner Pill */}
                 <div className="absolute -bottom-6 -left-4 sm:-left-8 bg-white rounded-xl p-3.5 shadow-float border border-[#E7E2D8] z-20 flex items-center gap-3">
                   <div className="w-9 h-9 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center font-bold text-xs">
-                    AB
+                    ML
                   </div>
                   <div>
-                    <p className="text-xs font-bold text-[#1E293B]">Ananya Baruah</p>
-                    <p className="text-[11px] text-[#64748B]">B.Tech, Tezpur University • Verified Partner</p>
+                    <p className="text-xs font-bold text-[#1E293B]">Maya Lin</p>
+                    <p className="text-[11px] text-[#64748B]">Digital Designer • Verified Partner</p>
                   </div>
                   <span className="ml-2 text-xs font-bold text-[#D97706]">★ 4.95</span>
                 </div>
@@ -218,7 +218,7 @@ export default function HomePage() {
             ]}
             showcaseCards={[
               {
-                title: 'Majuli Weaves',
+                title: 'Global Storefronts',
                 tag: 'Storefront',
                 image: 'https://images.unsplash.com/photo-1544816155-12df9643f363?w=600&auto=format&fit=crop&q=80',
               },
@@ -264,7 +264,7 @@ export default function HomePage() {
               },
               {
                 title: 'Prohibitive Costs',
-                desc: 'Agencies quote ₹40,000+ for basic setups, pricing out small regional enterprises.',
+                desc: 'Traditional agencies charge thousands for basic setups, pricing out small local enterprises.',
                 icon: 'TrendingDown',
               },
               {
@@ -273,8 +273,8 @@ export default function HomePage() {
                 icon: 'HelpCircle',
               },
               {
-                title: 'Untapped Student Talent',
-                desc: 'Talented college students in North-East colleges lack verified client experience.',
+                title: 'Untapped Digital Talent',
+                desc: 'Talented students and emerging freelancers worldwide lack verified client experience.',
                 icon: 'GraduationCap',
               },
             ].map((item, idx) => (
@@ -360,7 +360,7 @@ export default function HomePage() {
                 See how businesses, student partners, and customers connect
               </h3>
               <p className="text-sm text-[#64748B] leading-relaxed">
-                From counter QR standees in Assam and Meghalaya to collaborative web and branding projects with local college talent, ONVER brings the entire digital ecosystem into one place.
+                From counter QR standees in local shops to collaborative web and branding projects with global digital talent, ONVER brings the entire digital ecosystem into one place.
               </p>
               <div className="grid grid-cols-2 gap-3 pt-2">
                 <div className="rounded-xl overflow-hidden border border-[#E7E2D8] bg-white">
@@ -442,17 +442,17 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 5. CURATED NORTH-EAST LOCAL BUSINESS DISCOVERY */}
+      {/* 5. GLOBAL LOCAL BUSINESS DISCOVERY */}
       <section className="py-20 bg-[#FAF7F2] border-b border-[#E7E2D8]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
             <div className="space-y-2">
-              <span className="text-xs font-bold tracking-wider uppercase text-[#D97706]">Local Discovery Network</span>
+              <span className="text-xs font-bold tracking-wider uppercase text-[#D97706]">Global Discovery Network</span>
               <h2 className="text-3xl sm:text-4xl font-bold text-[#1E293B]">
-                Discover Authentic North-East Businesses
+                Discover Authentic Local Businesses Worldwide
               </h2>
               <p className="text-sm text-[#64748B]">
-                Handloom weavers, organic tea estates, eco-homestays, and bamboo artisans on ONVER.
+                Independent shops, artisan studios, cafes, clinics, and service providers on ONVER.
               </p>
             </div>
             <Link
@@ -466,52 +466,70 @@ export default function HomePage() {
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mt-12">
-            {businesses.map((biz) => (
+          {businesses.length === 0 ? (
+            <div className="mt-12 bg-white rounded-2xl border border-[#E7E2D8] p-10 text-center space-y-3">
+              <p className="text-sm font-semibold text-[#1E293B]">
+                No verified businesses listed yet
+              </p>
+              <p className="text-xs text-[#64748B] max-w-md mx-auto">
+                ONVER is open to businesses worldwide. Be among the first in your city to create a verified digital storefront and QR identity.
+              </p>
               <Link
-                key={biz.id}
-                href={`/b/${biz.slug}`}
-                className="group bg-white rounded-xl overflow-hidden border border-[#E7E2D8] hover:shadow-card hover:border-amber-200 transition-all flex flex-col"
+                href="/register"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#D97706] text-white text-xs font-semibold hover:bg-[#B45309] transition-colors"
               >
-                {/* Image Cover */}
-                <div className="h-40 bg-slate-100 relative overflow-hidden">
-                  <SafeImage
-                    src={biz.coverUrl || biz.images[0]}
-                    alt={biz.name}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                    fallbackLabel={biz.name}
-                  />
-                  <span className="absolute top-2.5 right-2.5 bg-white/90 backdrop-blur-sm text-[11px] font-semibold text-[#1E293B] px-2 py-0.5 rounded shadow-sm">
-                    {biz.state}
-                  </span>
-                </div>
-
-                <div className="p-4 flex flex-col justify-between flex-grow space-y-3">
-                  <div>
-                    <span className="text-[10px] uppercase font-bold tracking-wider text-[#D97706]">
-                      {biz.category}
-                    </span>
-                    <h3 className="font-bold text-[#1E293B] text-sm mt-0.5 group-hover:text-[#D97706] transition-colors line-clamp-1">
-                      {biz.name}
-                    </h3>
-                    <p className="text-xs text-[#64748B] mt-1 line-clamp-2 leading-relaxed">
-                      {biz.tagline}
-                    </p>
-                  </div>
-
-                  <div className="pt-2 border-t border-slate-100 flex items-center justify-between text-[11px] text-[#64748B]">
-                    <span className="flex items-center gap-1">
-                      <MapPin className="w-3 h-3 text-slate-400" />
-                      {biz.city}
-                    </span>
-                    <span className="font-semibold text-[#D97706] group-hover:translate-x-0.5 transition-transform">
-                      View Profile →
-                    </span>
-                  </div>
-                </div>
+                Register Your Business
+                <ArrowRight className="w-3.5 h-3.5" />
               </Link>
-            ))}
-          </div>
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mt-12">
+              {businesses.map((biz) => (
+                <Link
+                  key={biz.id}
+                  href={`/b/${biz.slug}`}
+                  className="group bg-white rounded-xl overflow-hidden border border-[#E7E2D8] hover:shadow-card hover:border-amber-200 transition-all flex flex-col"
+                >
+                  {/* Image Cover */}
+                  <div className="h-40 bg-slate-100 relative overflow-hidden">
+                    <SafeImage
+                      src={biz.coverUrl || biz.images[0]}
+                      alt={biz.name}
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                      fallbackLabel={biz.name}
+                    />
+                    <span className="absolute top-2.5 right-2.5 bg-white/90 backdrop-blur-sm text-[11px] font-semibold text-[#1E293B] px-2 py-0.5 rounded shadow-sm">
+                      {biz.countryName || biz.state}
+                    </span>
+                  </div>
+
+                  <div className="p-4 flex flex-col justify-between flex-grow space-y-3">
+                    <div>
+                      <span className="text-[10px] uppercase font-bold tracking-wider text-[#D97706]">
+                        {biz.category}
+                      </span>
+                      <h3 className="font-bold text-[#1E293B] text-sm mt-0.5 group-hover:text-[#D97706] transition-colors line-clamp-1">
+                        {biz.name}
+                      </h3>
+                      <p className="text-xs text-[#64748B] mt-1 line-clamp-2 leading-relaxed">
+                        {biz.tagline}
+                      </p>
+                    </div>
+
+                    <div className="pt-2 border-t border-slate-100 flex items-center justify-between text-[11px] text-[#64748B]">
+                      <span className="flex items-center gap-1">
+                        <MapPin className="w-3 h-3 text-slate-400" />
+                        {[biz.city, biz.state].filter(Boolean).join(', ')}
+                      </span>
+                      <span className="font-semibold text-[#D97706] group-hover:translate-x-0.5 transition-transform">
+                        View Profile →
+                      </span>
+                    </div>
+                  </div>
+                </Link>
+              ))}
+            </div>
+          )}
         </div>
       </section>
 
@@ -556,7 +574,7 @@ export default function HomePage() {
                     <QrCode className="w-36 h-36 mx-auto text-[#1E293B]" />
                   </div>
                   <div>
-                    <p className="font-bold text-sm">Majuli Heritage Weaves</p>
+                    <p className="font-bold text-sm">Your Business Name</p>
                     <p className="text-xs text-[#64748B]">Scan to view digital catalogue</p>
                   </div>
                   <span className="inline-block text-[10px] font-semibold tracking-wider uppercase text-[#D97706] bg-amber-50 px-2.5 py-0.5 rounded">
@@ -575,12 +593,12 @@ export default function HomePage() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
             
             <div className="lg:col-span-6 space-y-4">
-              <span className="text-xs font-bold tracking-wider uppercase text-[#D97706]">For College Students</span>
+              <span className="text-xs font-bold tracking-wider uppercase text-[#D97706]">For Freelancers & Students</span>
               <h2 className="text-3xl sm:text-4xl font-bold text-[#1E293B]">
-                Get Paid for Real-World Digital Projects While in College
+                Get Paid for Real-World Digital Projects Anywhere
               </h2>
               <p className="text-sm sm:text-base text-[#64748B] leading-relaxed">
-                Are you studying Computer Science, Design, Mass Communication, or Business in North-East India? Join ONVER as a student digital partner to deliver websites, logos, and photography for local businesses.
+                Are you a student creator, designer, developer, or independent freelancer anywhere in the world? Join ONVER as a digital partner to deliver websites, logos, and branding for local businesses.
               </p>
 
               <div className="space-y-2.5 pt-2">
@@ -611,17 +629,17 @@ export default function HomePage() {
             <div className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
               {[
                 {
-                  name: 'Ananya Baruah',
-                  institution: 'Tezpur University (B.Tech CSE)',
+                  name: 'Maya Lin',
+                  institution: 'Digital Designer • Singapore',
                   skills: ['Website development', 'UI/UX', 'SEO'],
-                  earnings: '₹27,000 earned',
+                  earnings: '$1,250 earned',
                   rating: '★ 4.95 (4 projects)',
                 },
                 {
-                  name: 'Mukul Sharma',
-                  institution: 'IIT Guwahati (B.Des)',
+                  name: 'Daniel Okafor',
+                  institution: 'Full-Stack Developer • London, UK',
                   skills: ['Branding', 'Logo design', 'Photography'],
-                  earnings: '₹18,000 earned',
+                  earnings: '$980 earned',
                   rating: '★ 5.0 (3 projects)',
                 },
               ].map((stud, idx) => (

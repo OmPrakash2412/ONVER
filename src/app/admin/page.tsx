@@ -697,10 +697,10 @@ export default function AdminDashboardPage() {
             </div>
             <div className="py-3.5 flex items-center justify-between">
               <div>
-                <p className="font-medium text-[#111827]">Pilot Region</p>
-                <p className="text-[#64748B]">Initial onboarding focus</p>
+                <p className="font-medium text-[#111827]">Platform Scope</p>
+                <p className="text-[#64748B]">Supported regions and currencies</p>
               </div>
-              <span className="text-[#64748B]">North-East India</span>
+              <span className="text-[#64748B]">Global (All Countries &amp; Regions)</span>
             </div>
             <div className="py-3.5 flex items-center justify-between">
               <div>
