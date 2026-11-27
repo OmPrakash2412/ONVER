@@ -18,6 +18,7 @@ import QRCode from 'qrcode';
 import { DashboardShell, NotificationItem, SidebarItem } from '@/components/dashboard/DashboardShell';
 import { StatusBadge, getStatusTone, EmptyState, Modal } from '@/components/dashboard/DashboardUI';
 import { ImageUploader } from '@/components/media/ImageUploader';
+import { DashboardVisualBanner } from '@/components/dashboard/DashboardVisualBanner';
 import {
   LayoutDashboard,
   Store,
@@ -358,6 +359,55 @@ function BusinessDashboardContent() {
       {/* ================= OVERVIEW ================= */}
       {activeNav === 'overview' && (
         <div className="space-y-6">
+          <DashboardVisualBanner
+            roleLabel="Business Studio"
+            slides={[
+              {
+                badge: 'Storefront',
+                headline: 'Your business, online and',
+                highlight: 'ready to discover.',
+                subtext: `Manage ${business.name}'s digital storefront, QR standee, and customer enquiries from one place.`,
+                image:
+                  business.coverUrl ||
+                  'https://images.unsplash.com/photo-1607344645866-009c320c5ab8?w=1200&auto=format&fit=crop&q=80',
+                ctaLabel: 'Add Catalogue Item',
+                onCta: () => setShowAddCatalogueModal(true),
+              },
+              {
+                badge: 'Digital Upgrade',
+                headline: 'Hire vetted student talent.',
+                highlight: 'Days, not months.',
+                subtext: 'Request photography, branding, or website upgrades with clear milestones and transparent pricing.',
+                image:
+                  'https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=1200&auto=format&fit=crop&q=80',
+                ctaLabel: 'Request Service',
+                onCta: () => setShowRequestServiceModal(true),
+              },
+            ]}
+            showcaseCards={[
+              {
+                title: business.name,
+                tag: 'Storefront',
+                image:
+                  business.coverUrl ||
+                  'https://images.unsplash.com/photo-1607344645866-009c320c5ab8?w=600&auto=format&fit=crop&q=80',
+              },
+              {
+                title: catalogue[0]?.name || 'Catalogue',
+                tag: 'Featured',
+                image:
+                  catalogue[0]?.imageUrl ||
+                  'https://images.unsplash.com/photo-1544816155-12df9643f363?w=600&auto=format&fit=crop&q=80',
+              },
+              {
+                title: 'Counter QR',
+                tag: `${business.totalQrScans || 0} Scans`,
+                image:
+                  'https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=600&auto=format&fit=crop&q=80',
+              },
+            ]}
+          />
+
           {/* Status & Profile Completion Bar */}
           <div className="bg-white rounded-xl border border-[#E5E7EB] p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div className="space-y-1">

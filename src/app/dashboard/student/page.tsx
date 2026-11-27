@@ -8,6 +8,7 @@ import { formatINR, formatDate } from '@/lib/utils';
 import { DashboardShell, NotificationItem, SidebarItem } from '@/components/dashboard/DashboardShell';
 import { StatusBadge, getStatusTone, EmptyState, Modal } from '@/components/dashboard/DashboardUI';
 import { ImageUploader } from '@/components/media/ImageUploader';
+import { DashboardVisualBanner } from '@/components/dashboard/DashboardVisualBanner';
 import {
   LayoutDashboard,
   Search,
@@ -219,6 +220,54 @@ export default function StudentDashboardPage() {
       {/* ================= OVERVIEW ================= */}
       {activeNav === 'overview' && (
         <div className="space-y-6">
+          <DashboardVisualBanner
+            roleLabel="Partner Studio"
+            slides={[
+              {
+                badge: 'Projects',
+                headline: 'Real local clients.',
+                highlight: '80% direct payout.',
+                subtext: 'Deliver websites, branding, and photography for local businesses across North-East India.',
+                image:
+                  'https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=1200&auto=format&fit=crop&q=80',
+                ctaLabel: 'Browse Open Projects',
+                onCta: () => setActiveNav('find'),
+              },
+              {
+                badge: 'Portfolio',
+                headline: 'Build verified proof',
+                highlight: 'while in college.',
+                subtext: 'Upload screenshots, submit milestone previews, and earn client ratings for your CV.',
+                image:
+                  student.portfolioImages?.[0] ||
+                  'https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?w=1200&auto=format&fit=crop&q=80',
+                ctaLabel: 'Update Portfolio',
+                onCta: () => setActiveNav('portfolio'),
+              },
+            ]}
+            showcaseCards={[
+              {
+                title: 'Local Shops',
+                tag: `${openProjects.length} Open`,
+                image:
+                  'https://images.unsplash.com/photo-1607344645866-009c320c5ab8?w=600&auto=format&fit=crop&q=80',
+              },
+              {
+                title: 'Active Work',
+                tag: `${activeWorkProjects.length} Active`,
+                image:
+                  'https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?w=600&auto=format&fit=crop&q=80',
+              },
+              {
+                title: 'Payouts',
+                tag: formatINR(student.totalEarnings),
+                image:
+                  student.portfolioImages?.[0] ||
+                  'https://images.unsplash.com/photo-1544816155-12df9643f363?w=600&auto=format&fit=crop&q=80',
+              },
+            ]}
+          />
+
           <div className="bg-white rounded-xl border border-[#E5E7EB] p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div className="space-y-1">
               <div className="flex items-center gap-2.5">
