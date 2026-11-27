@@ -16,8 +16,8 @@ interface AmbientVideoBackdropProps {
  */
 export function AmbientVideoBackdrop({
   posterImage = 'https://images.unsplash.com/photo-1544816155-12df9643f363?w=1200&auto=format&fit=crop&q=80',
-  videoSrc = 'https://videos.pexels.com/video-files/3129671/3129671-uhd_2560_1440_30fps.mp4',
-  overlayClassName = 'bg-gradient-to-r from-[#111827]/88 via-[#1E293B]/78 to-[#111827]/70',
+  videoSrc = 'https://videos.pexels.com/video-files/3209828/3209828-uhd_2560_1440_25fps.mp4',
+  overlayClassName = 'bg-gradient-to-r from-[#111827]/88 via-[#1E293B]/75 to-[#111827]/65',
 }: AmbientVideoBackdropProps) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const [videoFailed, setVideoFailed] = useState(!videoSrc);
@@ -93,7 +93,7 @@ export function AmbientVideoBackdrop({
           preload="metadata"
           poster={posterImage}
           onError={() => setVideoFailed(true)}
-          className="absolute inset-0 w-full h-full object-cover opacity-60"
+          className="absolute inset-0 w-full h-full object-cover opacity-65 contrast-110 saturate-125 sepia-[0.22] brightness-90"
         >
           <source src={videoSrc} type="video/mp4" />
         </video>
@@ -101,6 +101,13 @@ export function AmbientVideoBackdrop({
 
       <canvas ref={canvasRef} className="absolute inset-0 w-full h-full" />
       <div className={`absolute inset-0 ${overlayClassName}`} />
+      <div
+        className="absolute inset-0 opacity-25"
+        style={{
+          backgroundImage:
+            'radial-gradient(circle at 80% 25%, rgba(245, 158, 11, 0.35), transparent 45%)',
+        }}
+      />
     </div>
   );
 }

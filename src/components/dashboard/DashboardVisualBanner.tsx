@@ -31,7 +31,10 @@ export function DashboardVisualBanner({
 
   return (
     <div className="relative rounded-2xl overflow-hidden border border-[#1E293B]/20 text-white">
-      <AmbientVideoBackdrop posterImage={slide.image} />
+      <AmbientVideoBackdrop
+        posterImage={slide.image}
+        videoSrc="https://videos.pexels.com/video-files/4440954/4440954-hd_1920_1080_25fps.mp4"
+      />
 
       <div className="relative z-10 p-5 sm:p-7 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
         {/* Left Editorial Copy */}

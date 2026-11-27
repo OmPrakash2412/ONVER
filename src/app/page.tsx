@@ -521,6 +521,7 @@ export default function HomePage() {
           <div className="bg-[#1E293B] rounded-2xl p-8 sm:p-12 text-white relative overflow-hidden">
             <AmbientVideoBackdrop
               posterImage="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=1200&auto=format&fit=crop&q=80"
+              videoSrc="https://videos.pexels.com/video-files/4440954/4440954-hd_1920_1080_25fps.mp4"
               overlayClassName="bg-[#111827]/85"
             />
 
