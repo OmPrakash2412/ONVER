@@ -1,6 +1,6 @@
 import React from 'react';
 import Link from 'next/link';
-import { ArrowRight, CheckCircle2, ShieldCheck, Heart } from 'lucide-react';
+import { ArrowRight, CheckCircle2, ShieldCheck, Heart, ExternalLink } from 'lucide-react';
 
 export default function AboutPage() {
   return (
@@ -29,8 +29,19 @@ export default function AboutPage() {
           <p className="text-sm text-[#64748B] leading-relaxed">
             At the same time, talented students and emerging digital professionals across the globe are eager for real project experience to build their portfolios. ONVER bridges these two worlds through a structured, managed digital ecosystem.
           </p>
-          <div className="pt-4 border-t border-slate-100 flex items-center justify-between text-xs text-[#64748B]">
-            <span>Founder & Technical Lead: <strong className="text-[#1E293B]">Om Prakash</strong></span>
+          <div className="pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-xs text-[#64748B]">
+            <span className="flex items-center gap-2">
+              Founder &amp; Technical Lead: <strong className="text-[#1E293B]">Om Prakash</strong>
+              <a
+                href="https://www.linkedin.com/in/om-prakash2412?utm_source=share_via&utm_content=profile&utm_medium=member_android"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 text-[#D97706] font-semibold hover:underline"
+              >
+                <span>LinkedIn</span>
+                <ExternalLink className="w-3 h-3" />
+              </a>
+            </span>
             <span>Global Digital Platform</span>
           </div>
         </div>

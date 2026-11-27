@@ -25,7 +25,9 @@ export default function ContactPage() {
               </div>
               <div className="flex items-center gap-3">
                 <Mail className="w-4 h-4 text-amber-600" />
-                <span>contact@onver.in</span>
+                <a href="mailto:ovonver@gmail.com" className="hover:text-[#D97706] transition-colors">
+                  ovonver@gmail.com
+                </a>
               </div>
               <div className="flex items-center gap-3">
                 <Phone className="w-4 h-4 text-amber-600" />

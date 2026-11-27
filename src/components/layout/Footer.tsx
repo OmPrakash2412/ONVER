@@ -22,7 +22,9 @@ export const Footer: React.FC = () => {
               </div>
               <div className="flex items-center gap-2">
                 <Mail className="w-3.5 h-3.5 text-amber-300" />
-                <span>contact@onver.in</span>
+                <a href="mailto:ovonver@gmail.com" className="hover:text-white transition-colors">
+                  ovonver@gmail.com
+                </a>
               </div>
             </div>
           </div>
@@ -129,7 +131,16 @@ export const Footer: React.FC = () => {
         {/* Bottom bar */}
         <div className="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-amber-200 gap-4">
           <p>
-            © {new Date().getFullYear()} ONVER Digital Business Platform. Founder: Om Prakash. All rights reserved.
+            © {new Date().getFullYear()} ONVER Digital Business Platform. Founder:{' '}
+            <a
+              href="https://www.linkedin.com/in/om-prakash2412?utm_source=share_via&utm_content=profile&utm_medium=member_android"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="underline decoration-amber-400/60 hover:text-white transition-colors"
+            >
+              Om Prakash
+            </a>
+            . All rights reserved.
           </p>
           <p className="flex items-center gap-1 text-slate-300">
             Handcrafted with <Heart className="w-3 h-3 text-rose-400 fill-rose-400" /> for local enterprises across India.
