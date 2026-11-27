@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
-import { Mail, Phone, MapPin, Send, CheckCircle2 } from 'lucide-react';
+import { Mail, MapPin, Send, CheckCircle2 } from 'lucide-react';
 
 export default function ContactPage() {
   const [sent, setSent] = useState(false);
@@ -28,10 +28,6 @@ export default function ContactPage() {
                 <a href="mailto:ovonver@gmail.com" className="hover:text-[#D97706] transition-colors">
                   ovonver@gmail.com
                 </a>
-              </div>
-              <div className="flex items-center gap-3">
-                <Phone className="w-4 h-4 text-amber-600" />
-                <span>+91 98640 12345</span>
               </div>
             </div>
           </div>
