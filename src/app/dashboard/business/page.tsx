@@ -17,6 +17,7 @@ import { formatINR, formatDate } from '@/lib/utils';
 import QRCode from 'qrcode';
 import { DashboardShell, NotificationItem, SidebarItem } from '@/components/dashboard/DashboardShell';
 import { StatusBadge, getStatusTone, EmptyState, Modal } from '@/components/dashboard/DashboardUI';
+import { ImageUploader } from '@/components/media/ImageUploader';
 import {
   LayoutDashboard,
   Store,
@@ -605,6 +606,50 @@ function BusinessDashboardContent() {
                 <span className="text-[#64748B]">Description</span>
                 <p className="text-[#111827] mt-1 leading-relaxed">{business.description}</p>
               </div>
+
+              {/* Brand & Storefront Media Upload */}
+              <div className="pt-4 border-t border-[#E5E7EB] space-y-4">
+                <div>
+                  <h3 className="text-xs font-semibold text-[#111827]">Storefront Media</h3>
+                  <p className="text-[11px] text-[#64748B]">Upload your business logo, cover banner, and gallery photo.</p>
+                </div>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <ImageUploader
+                    label="Business Logo"
+                    value={business.logoUrl}
+                    folder="logos"
+                    aspectClass="h-28"
+                    onChange={(url) => {
+                      dataStore.updateBusiness(business.id, { logoUrl: url });
+                      setStatusNotice('Business logo updated.');
+                      refreshData();
+                    }}
+                  />
+                  <ImageUploader
+                    label="Storefront Cover Photo"
+                    value={business.coverUrl}
+                    folder="covers"
+                    aspectClass="h-28"
+                    onChange={(url) => {
+                      dataStore.updateBusiness(business.id, { coverUrl: url });
+                      setStatusNotice('Cover photo updated.');
+                      refreshData();
+                    }}
+                  />
+                </div>
+                <ImageUploader
+                  label="Workshop / Gallery Highlight Photo"
+                  value={business.images?.[0]}
+                  folder="gallery"
+                  aspectClass="h-32"
+                  onChange={(url) => {
+                    const nextImages = url ? [url, ...(business.images || []).slice(1)] : (business.images || []).slice(1);
+                    dataStore.updateBusiness(business.id, { images: nextImages });
+                    setStatusNotice('Gallery photo updated.');
+                    refreshData();
+                  }}
+                />
+              </div>
             </div>
           )}
 
@@ -1155,16 +1200,13 @@ function BusinessDashboardContent() {
               className="w-full px-3 py-2 rounded-lg border border-[#E5E7EB]"
             />
           </div>
-          <div>
-            <label className="block font-medium text-[#111827] mb-1">Image URL</label>
-            <input
-              type="url"
-              placeholder="https://..."
-              value={itemImage}
-              onChange={(e) => setItemImage(e.target.value)}
-              className="w-full px-3 py-2 rounded-lg border border-[#E5E7EB]"
-            />
-          </div>
+          <ImageUploader
+            label="Product / Service Photo"
+            value={itemImage}
+            folder="catalogue"
+            aspectClass="h-28"
+            onChange={(url) => setItemImage(url)}
+          />
           <div className="pt-2 flex justify-end gap-2">
             <button
               type="button"

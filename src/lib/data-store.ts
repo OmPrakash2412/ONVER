@@ -221,6 +221,16 @@ class DataStoreService {
     return updated;
   }
 
+  updateStudentProfile(id: string, updates: Partial<StudentProfile>): StudentProfile {
+    const students = this.getStudents();
+    const index = students.findIndex((s) => s.id === id);
+    if (index === -1) throw new Error('Student not found');
+    const updated = { ...students[index], ...updates };
+    students[index] = updated;
+    saveToStorage('students', students);
+    return updated;
+  }
+
   // Projects & Workflow
   getProjects(): Project[] {
     return loadFromStorage<Project[]>('projects', INITIAL_PROJECTS);

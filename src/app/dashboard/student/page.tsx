@@ -7,6 +7,7 @@ import { StudentProfile, Project, Transaction } from '@/types';
 import { formatINR, formatDate } from '@/lib/utils';
 import { DashboardShell, NotificationItem, SidebarItem } from '@/components/dashboard/DashboardShell';
 import { StatusBadge, getStatusTone, EmptyState, Modal } from '@/components/dashboard/DashboardUI';
+import { ImageUploader } from '@/components/media/ImageUploader';
 import {
   LayoutDashboard,
   Search,
@@ -585,6 +586,39 @@ export default function StudentDashboardPage() {
                 </a>
               </div>
             )}
+
+            {/* Profile & Portfolio Media Upload */}
+            <div className="pt-4 border-t border-[#E5E7EB] space-y-4">
+              <div>
+                <h3 className="text-xs font-semibold text-[#111827]">Profile & Portfolio Media</h3>
+                <p className="text-[11px] text-[#64748B]">Upload your profile photo and featured project screenshot.</p>
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <ImageUploader
+                  label="Profile Photo"
+                  value={student.avatarUrl}
+                  folder="avatars"
+                  aspectClass="h-28"
+                  onChange={(url) => {
+                    dataStore.updateStudentProfile(student.id, { avatarUrl: url });
+                    setStatusMessage('Profile photo updated.');
+                    refreshData();
+                  }}
+                />
+                <ImageUploader
+                  label="Portfolio Project Screenshot"
+                  value={student.portfolioImages?.[0]}
+                  folder="portfolio"
+                  aspectClass="h-28"
+                  onChange={(url) => {
+                    const nextImgs = url ? [url] : [];
+                    dataStore.updateStudentProfile(student.id, { portfolioImages: nextImgs });
+                    setStatusMessage('Portfolio screenshot updated.');
+                    refreshData();
+                  }}
+                />
+              </div>
+            </div>
           </div>
         </div>
       )}

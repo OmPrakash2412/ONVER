@@ -24,6 +24,8 @@ import {
 import { dataStore } from '@/lib/data-store';
 import { Business, ServiceCategory } from '@/types';
 import { formatINR } from '@/lib/utils';
+import { SafeImage } from '@/components/media/SafeImage';
+import { PlatformPreviewVideo } from '@/components/media/PlatformPreviewVideo';
 
 export default function HomePage() {
   const [businesses, setBusinesses] = useState<Business[]>([]);
@@ -104,54 +106,63 @@ export default function HomePage() {
               <div className="relative mx-auto max-w-md lg:max-w-none">
                 
                 {/* Main Card: Business Storefront Preview */}
-                <div className="bg-white rounded-2xl p-6 shadow-card border border-[#E5E7EB] relative z-10 space-y-5">
-                  <div className="flex items-start justify-between">
-                    <div className="flex items-center gap-3">
-                      <div className="w-12 h-12 rounded-xl bg-[#EFF6FF] border border-[#DBEAFE] overflow-hidden flex items-center justify-center text-lg font-bold text-[#123B5D]">
-                        MW
-                      </div>
-                      <div>
-                        <div className="flex items-center gap-1.5">
-                          <h3 className="font-bold text-[#123B5D] text-base">Majuli Heritage Weaves</h3>
-                          <span className="w-4 h-4 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center text-[10px] font-bold">✓</span>
-                        </div>
-                        <p className="text-xs text-[#64748B] flex items-center gap-1">
-                          <MapPin className="w-3 h-3 text-slate-400" />
-                          Kamalabari, Majuli • Assam
-                        </p>
-                      </div>
-                    </div>
-                    <span className="px-2.5 py-1 rounded-full text-[11px] font-medium bg-emerald-50 text-emerald-700 border border-emerald-200">
+                <div className="bg-white rounded-2xl overflow-hidden shadow-card border border-[#E5E7EB] relative z-10">
+                  <div className="h-36 bg-slate-100 relative overflow-hidden">
+                    <SafeImage
+                      src="https://images.unsplash.com/photo-1607344645866-009c320c5ab8?w=900&auto=format&fit=crop&q=80"
+                      alt="Majuli Heritage Weaves traditional handloom craftsmanship"
+                      priority={true}
+                    />
+                    <span className="absolute top-3 right-3 px-2.5 py-1 rounded-full text-[11px] font-medium bg-white/95 text-emerald-700 border border-emerald-200 shadow-sm">
                       Live Storefront
                     </span>
                   </div>
-
-                  {/* Micro Product Preview */}
-                  <div className="bg-[#F8FAFC] rounded-xl p-3 border border-[#E5E7EB] flex items-center justify-between">
-                    <div className="space-y-0.5">
-                      <span className="text-[10px] text-slate-500 uppercase tracking-wider font-semibold">Catalogue Highlight</span>
-                      <p className="text-xs font-semibold text-[#123B5D]">Pure Golden Muga Mekhela Chador</p>
-                      <p className="text-xs text-[#2563EB] font-bold">{formatINR(18500)}</p>
-                    </div>
-                    <span className="text-[11px] px-2.5 py-1 rounded-md bg-[#2563EB] text-white font-medium">
-                      WhatsApp Enquiry
-                    </span>
-                  </div>
-
-                  {/* QR Floating Nexus */}
-                  <div className="flex items-center justify-between pt-2 border-t border-slate-100">
-                    <div className="flex items-center gap-2">
-                      <div className="w-10 h-10 rounded-lg bg-[#123B5D] text-white flex items-center justify-center">
-                        <QrCode className="w-6 h-6" />
-                      </div>
-                      <div>
-                        <p className="text-xs font-semibold text-[#123B5D]">ONVER QR Identity</p>
-                        <p className="text-[11px] text-slate-500">Scan to visit onver.in/b/majuli</p>
+                  <div className="p-5 space-y-4">
+                    <div className="flex items-start justify-between">
+                      <div className="flex items-center gap-3">
+                        <div className="w-11 h-11 rounded-xl bg-[#EFF6FF] border border-[#DBEAFE] overflow-hidden flex items-center justify-center text-sm font-bold text-[#123B5D]">
+                          MW
+                        </div>
+                        <div>
+                          <div className="flex items-center gap-1.5">
+                            <h3 className="font-bold text-[#123B5D] text-base">Majuli Heritage Weaves</h3>
+                            <span className="w-4 h-4 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center text-[10px] font-bold">✓</span>
+                          </div>
+                          <p className="text-xs text-[#64748B] flex items-center gap-1">
+                            <MapPin className="w-3 h-3 text-slate-400" />
+                            Kamalabari, Majuli • Assam
+                          </p>
+                        </div>
                       </div>
                     </div>
-                    <span className="text-xs font-bold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded">
-                      312 Scans
-                    </span>
+
+                    {/* Micro Product Preview */}
+                    <div className="bg-[#F8FAFC] rounded-xl p-3 border border-[#E5E7EB] flex items-center justify-between gap-2">
+                      <div className="space-y-0.5">
+                        <span className="text-[10px] text-slate-500 uppercase tracking-wider font-semibold">Catalogue Highlight</span>
+                        <p className="text-xs font-semibold text-[#123B5D]">Pure Golden Muga Mekhela Chador</p>
+                        <p className="text-xs text-[#2563EB] font-bold">{formatINR(18500)}</p>
+                      </div>
+                      <span className="text-[11px] px-2.5 py-1 rounded-md bg-[#2563EB] text-white font-medium whitespace-nowrap">
+                        WhatsApp Enquiry
+                      </span>
+                    </div>
+
+                    {/* QR Floating Nexus */}
+                    <div className="flex items-center justify-between pt-2 border-t border-slate-100">
+                      <div className="flex items-center gap-2">
+                        <div className="w-9 h-9 rounded-lg bg-[#123B5D] text-white flex items-center justify-center">
+                          <QrCode className="w-5 h-5" />
+                        </div>
+                        <div>
+                          <p className="text-xs font-semibold text-[#123B5D]">ONVER QR Identity</p>
+                          <p className="text-[11px] text-slate-500">Scan to visit onver.in/b/majuli</p>
+                        </div>
+                      </div>
+                      <span className="text-xs font-bold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded">
+                        312 Scans
+                      </span>
+                    </div>
                   </div>
                 </div>
 
@@ -283,6 +294,48 @@ export default function HomePage() {
               </div>
             ))}
           </div>
+
+          {/* Interactive Platform Walkthrough & Visual Storytelling */}
+          <div className="mt-14 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div className="lg:col-span-7">
+              <PlatformPreviewVideo />
+            </div>
+            <div className="lg:col-span-5 space-y-4">
+              <span className="text-xs font-bold tracking-wider uppercase text-[#2563EB]">
+                Platform Walkthrough
+              </span>
+              <h3 className="text-2xl font-bold text-[#123B5D]">
+                See how businesses, student partners, and customers connect
+              </h3>
+              <p className="text-sm text-[#64748B] leading-relaxed">
+                From counter QR standees in Assam and Meghalaya to collaborative web and branding projects with local college talent, ONVER brings the entire digital ecosystem into one place.
+              </p>
+              <div className="grid grid-cols-2 gap-3 pt-2">
+                <div className="rounded-xl overflow-hidden border border-[#E5E7EB] bg-white">
+                  <div className="h-24 bg-slate-100">
+                    <SafeImage
+                      src="https://images.unsplash.com/photo-1544816155-12df9643f363?w=600&auto=format&fit=crop&q=80"
+                      alt="Local artisan workshop getting online visibility"
+                    />
+                  </div>
+                  <p className="p-2.5 text-[11px] font-medium text-[#123B5D]">
+                    Artisan Storefronts
+                  </p>
+                </div>
+                <div className="rounded-xl overflow-hidden border border-[#E5E7EB] bg-white">
+                  <div className="h-24 bg-slate-100">
+                    <SafeImage
+                      src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?w=600&auto=format&fit=crop&q=80"
+                      alt="Student digital partners working on client deliverables"
+                    />
+                  </div>
+                  <p className="p-2.5 text-[11px] font-medium text-[#123B5D]">
+                    Student Collaboration
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -370,10 +423,11 @@ export default function HomePage() {
               >
                 {/* Image Cover */}
                 <div className="h-40 bg-slate-100 relative overflow-hidden">
-                  <img
+                  <SafeImage
                     src={biz.coverUrl || biz.images[0]}
                     alt={biz.name}
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                    fallbackLabel={biz.name}
                   />
                   <span className="absolute top-2.5 right-2.5 bg-white/90 backdrop-blur-sm text-[11px] font-semibold text-[#123B5D] px-2 py-0.5 rounded shadow-sm">
                     {biz.state}

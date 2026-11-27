@@ -124,6 +124,8 @@ export interface StudentProfile {
   course: string;
   academicYear: string;
   bio: string;
+  avatarUrl?: string;
+  portfolioImages?: string[];
   portfolioUrl?: string;
   githubUrl?: string;
   linkedinUrl?: string;
