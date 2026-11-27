@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import {
   Store,
   GraduationCap,
@@ -26,8 +27,11 @@ import { Business, ServiceCategory } from '@/types';
 import { formatINR } from '@/lib/utils';
 import { SafeImage } from '@/components/media/SafeImage';
 import { PlatformPreviewVideo } from '@/components/media/PlatformPreviewVideo';
+import { DashboardVisualBanner } from '@/components/dashboard/DashboardVisualBanner';
+import { AmbientVideoBackdrop } from '@/components/media/AmbientVideoBackdrop';
 
 export default function HomePage() {
+  const router = useRouter();
   const [businesses, setBusinesses] = useState<Business[]>([]);
   const [approvedCount, setApprovedCount] = useState<number | null>(null);
   const [services, setServices] = useState<ServiceCategory[]>([]);
@@ -185,7 +189,53 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 2. PROBLEM & REALITY SECTION */}
+      {/* 2. EDITORIAL AMBIENT VIDEO SHOWCASE (NO LOGIN REQUIRED) */}
+      <section className="py-12 bg-white border-b border-[#E5E7EB]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <DashboardVisualBanner
+            roleLabel="ONVER Platform"
+            slides={[
+              {
+                badge: 'For Businesses',
+                headline: 'Your business, online and',
+                highlight: 'ready to discover.',
+                subtext: 'Launch a verified digital storefront, printable QR counter standee, and WhatsApp enquiry flow in minutes.',
+                image: 'https://images.unsplash.com/photo-1607344645866-009c320c5ab8?w=1200&auto=format&fit=crop&q=80',
+                ctaLabel: 'Open Business Dashboard',
+                onCta: () => router.push('/dashboard/business'),
+              },
+              {
+                badge: 'For Freelancers',
+                headline: 'Real local clients.',
+                highlight: '80% direct payout.',
+                subtext: 'Work on structured digital projects, submit live previews, and build a verified portfolio while in college.',
+                image: 'https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=1200&auto=format&fit=crop&q=80',
+                ctaLabel: 'Open Partner Dashboard',
+                onCta: () => router.push('/dashboard/student'),
+              },
+            ]}
+            showcaseCards={[
+              {
+                title: 'Majuli Weaves',
+                tag: 'Storefront',
+                image: 'https://images.unsplash.com/photo-1607344645866-009c320c5ab8?w=600&auto=format&fit=crop&q=80',
+              },
+              {
+                title: 'Student Studio',
+                tag: '80% Payout',
+                image: 'https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=600&auto=format&fit=crop&q=80',
+              },
+              {
+                title: 'Counter QR',
+                tag: '312 Scans',
+                image: 'https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=600&auto=format&fit=crop&q=80',
+              },
+            ]}
+          />
+        </div>
+      </section>
+
+      {/* 3. PROBLEM & REALITY SECTION */}
       <section className="py-20 bg-white border-b border-[#E5E7EB]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto space-y-4">
@@ -467,8 +517,10 @@ export default function HomePage() {
       <section className="py-20 bg-white border-b border-[#E5E7EB]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="bg-[#123B5D] rounded-2xl p-8 sm:p-12 text-white relative overflow-hidden">
-            {/* Background elements */}
-            <div className="absolute top-0 right-0 -mt-10 -mr-10 w-72 h-72 bg-blue-600/20 rounded-full blur-3xl pointer-events-none"></div>
+            <AmbientVideoBackdrop
+              posterImage="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=1200&auto=format&fit=crop&q=80"
+              overlayClassName="bg-[#0B253A]/85"
+            />
 
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative z-10">
               <div className="lg:col-span-7 space-y-4">

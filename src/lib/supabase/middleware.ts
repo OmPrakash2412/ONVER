@@ -39,8 +39,12 @@ export async function updateSessionAndEnforceRBAC(request: NextRequest) {
     return NextResponse.next({ request });
   }
 
-  // Fail-closed if Supabase Auth is not configured
+  // When Supabase Auth is not configured yet, allow previewing /dashboard/business and /dashboard/student
+  // while keeping /customer/*, /freelancer/*, and /admin/* strictly fail-closed.
   if (!isSupabaseConfigured()) {
+    if (pathname.startsWith('/dashboard/business') || pathname.startsWith('/dashboard/student')) {
+      return NextResponse.next({ request });
+    }
     const loginUrl = new URL('/login', request.url);
     loginUrl.searchParams.set('redirect', pathname);
     loginUrl.searchParams.set('error', 'auth_not_configured');
