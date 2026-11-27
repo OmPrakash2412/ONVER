@@ -16,7 +16,7 @@ interface AmbientVideoBackdropProps {
  */
 export function AmbientVideoBackdrop({
   posterImage = 'https://images.unsplash.com/photo-1544816155-12df9643f363?w=1200&auto=format&fit=crop&q=80',
-  videoSrc = 'https://videos.pexels.com/video-files/3209828/3209828-uhd_2560_1440_25fps.mp4',
+  videoSrc = 'https://videos.pexels.com/video-files/3255275/3255275-uhd_2560_1440_25fps.mp4',
   overlayClassName = 'bg-gradient-to-r from-[#111827]/88 via-[#1E293B]/75 to-[#111827]/65',
 }: AmbientVideoBackdropProps) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
