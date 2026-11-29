@@ -4,6 +4,7 @@ import React from 'react';
 import { usePathname } from 'next/navigation';
 import { Navbar } from '@/components/layout/Navbar';
 import { Footer } from '@/components/layout/Footer';
+import { IntroSplash } from '@/components/common/IntroSplash';
 
 const AUTH_PATHS = ['/login', '/signup', '/verify-email', '/forgot-password', '/reset-password'];
 
@@ -23,11 +24,17 @@ export function SiteChrome({ children }: { children: React.ReactNode }) {
   const isAuthPage = AUTH_PATHS.some((p) => pathname.startsWith(p));
 
   if (isWorkspace || isAuthPage) {
-    return <main className="min-h-screen bg-[#FFFFFF] text-[#111827]">{children}</main>;
+    return (
+      <>
+        <IntroSplash />
+        <main className="min-h-screen bg-[#FFFFFF] text-[#111827]">{children}</main>
+      </>
+    );
   }
 
   return (
     <>
+      <IntroSplash />
       <div className="no-print">
         <Navbar />
       </div>
