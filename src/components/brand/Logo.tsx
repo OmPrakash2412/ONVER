@@ -19,9 +19,9 @@ export const Logo: React.FC<LogoProps> = ({
   const shadowId = `onver-shadow-${uid}`;
 
   const sizeMap = {
-    sm: { width: 28, height: 26, text: 'text-lg', tagline: 'text-[9px]' },
-    md: { width: 36, height: 33, text: 'text-xl', tagline: 'text-[10px]' },
-    lg: { width: 46, height: 42, text: 'text-2xl', tagline: 'text-[11px]' },
+    sm: { width: 28, height: 26, text: 'text-lg', tagline: 'text-[9px]', divider: 'h-5' },
+    md: { width: 36, height: 33, text: 'text-xl', tagline: 'text-[10px]', divider: 'h-7' },
+    lg: { width: 46, height: 42, text: 'text-2xl', tagline: 'text-[11px]', divider: 'h-9' },
   };
 
   const currentSize = sizeMap[size];
@@ -83,6 +83,14 @@ export const Logo: React.FC<LogoProps> = ({
           filter={`url(#${shadowId})`}
         />
       </svg>
+
+      {/* Vertical Divider */}
+      <span
+        aria-hidden="true"
+        className={`w-[2px] rounded-full flex-shrink-0 ${currentSize.divider} ${
+          isWhite ? 'bg-white/35' : 'bg-[#1E293B]/30'
+        }`}
+      />
 
       {/* Wordmark */}
       <div className="flex flex-col leading-none">

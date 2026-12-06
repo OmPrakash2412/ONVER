@@ -91,7 +91,6 @@ WHERE business_id IN (
   SELECT id FROM public.businesses
   WHERE slug IN ('majuli-heritage-weaves', 'dzongu-organic-haven', 'shillong-pine-bamboo-studio', 'kaziranga-estate-teas')
 );
-
 DELETE FROM public.service_requests
 WHERE business_id IN (
   SELECT id FROM public.businesses
