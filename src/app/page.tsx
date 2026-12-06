@@ -36,12 +36,37 @@ export default function HomePage() {
   const [businesses, setBusinesses] = useState<Business[]>([]);
   const [approvedCount, setApprovedCount] = useState<number | null>(null);
   const [services, setServices] = useState<ServiceCategory[]>([]);
+  const [heroEntered, setHeroEntered] = useState(false);
 
   useEffect(() => {
     const approved = dataStore.getApprovedBusinesses();
     setBusinesses(approved.slice(0, 4));
     setApprovedCount(approved.length);
     setServices(dataStore.getServices());
+  }, []);
+
+  useEffect(() => {
+    const win = window as unknown as { __onverIntroDone?: boolean };
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (prefersReducedMotion) {
+      setHeroEntered(true);
+      return;
+    }
+
+    if (win.__onverIntroDone) {
+      const raf = window.requestAnimationFrame(() => setHeroEntered(true));
+      return () => window.cancelAnimationFrame(raf);
+    }
+
+    const onIntroExit = () => setHeroEntered(true);
+    window.addEventListener('onver:intro-exit', onIntroExit, { once: true });
+    const fallback = window.setTimeout(() => setHeroEntered(true), 2100);
+
+    return () => {
+      window.removeEventListener('onver:intro-exit', onIntroExit);
+      window.clearTimeout(fallback);
+    };
   }, []);
 
   return (
@@ -58,7 +83,11 @@ export default function HomePage() {
             
             {/* Left Column: Mission & CTAs */}
             <div className="lg:col-span-7 space-y-6 text-center lg:text-left">
-              <div className="inline-flex items-center gap-3">
+              <div
+                className={`inline-flex items-center gap-3 transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                  heroEntered ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-5'
+                }`}
+              >
                 <span className="h-[2px] w-8 rounded-full bg-gradient-to-r from-[#F59E0B] to-amber-200" />
                 <span className="text-xs sm:text-[13px] font-semibold tracking-[0.22em] uppercase text-amber-300">
                   ONE STEP TOWARDS DIGITAL WORLD
@@ -66,16 +95,28 @@ export default function HomePage() {
                 <span className="h-[2px] w-8 rounded-full bg-gradient-to-l from-transparent to-[#F59E0B]/60 lg:hidden" />
               </div>
 
-              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white leading-[1.12]">
+              <h1
+                className={`text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white leading-[1.12] transition-all duration-700 delay-100 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                  heroEntered ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'
+                }`}
+              >
                 Every Business Deserves a{' '}
                 <span className="text-[#F59E0B] italic font-serif font-normal">Digital Identity.</span>
               </h1>
 
-              <p className="text-lg sm:text-xl text-amber-100/90 max-w-2xl leading-relaxed">
+              <p
+                className={`text-lg sm:text-xl text-amber-100/90 max-w-2xl leading-relaxed transition-all duration-700 delay-200 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                  heroEntered ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'
+                }`}
+              >
                 Build your digital presence, discover digital services and connect with the next generation of student digital professionals—all through one managed platform.
               </p>
 
-              <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5 pt-2">
+              <div
+                className={`flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5 pt-2 transition-all duration-700 delay-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                  heroEntered ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'
+                }`}
+              >
                 <Link
                   href="/register"
                   className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl font-semibold bg-[#D97706] text-white hover:bg-[#B45309] transition-all shadow-md shadow-amber-500/20 text-base"
@@ -95,7 +136,11 @@ export default function HomePage() {
               </div>
 
               {/* Trust Badges */}
-              <div className="pt-6 border-t border-white/15 flex flex-wrap items-center justify-center lg:justify-start gap-6 text-xs text-amber-100/80">
+              <div
+                className={`pt-6 border-t border-white/15 flex flex-wrap items-center justify-center lg:justify-start gap-6 text-xs text-amber-100/80 transition-all duration-700 delay-[420ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                  heroEntered ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
+                }`}
+              >
                 <span className="flex items-center gap-1.5">
                   <CheckCircle2 className="w-4 h-4 text-emerald-400" />
                   Built for businesses worldwide
@@ -116,7 +161,11 @@ export default function HomePage() {
               <div className="relative mx-auto max-w-md lg:max-w-none space-y-3">
                 
                 {/* Main Card: Business Storefront Preview */}
-                <div className="bg-white rounded-2xl overflow-hidden shadow-card border border-[#E7E2D8] relative z-10">
+                <div
+                  className={`bg-white rounded-2xl overflow-hidden shadow-card border border-[#E7E2D8] relative z-10 transition-all duration-700 delay-200 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                    heroEntered ? 'opacity-100 translate-x-0 scale-100' : 'opacity-0 translate-x-8 scale-95'
+                  }`}
+                >
                   <div className="h-36 bg-slate-100 relative overflow-hidden">
                     <SafeImage
                       src="https://images.unsplash.com/photo-1544816155-12df9643f363?w=900&auto=format&fit=crop&q=80"
@@ -177,7 +226,11 @@ export default function HomePage() {
                 </div>
 
                 {/* Partner Strip (Cleanly positioned below card with no overlap) */}
-                <div className="bg-white rounded-xl p-3.5 shadow-float border border-[#E7E2D8] flex items-center justify-between gap-3">
+                <div
+                  className={`bg-white rounded-xl p-3.5 shadow-float border border-[#E7E2D8] flex items-center justify-between gap-3 transition-all duration-700 delay-[380ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                    heroEntered ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'
+                  }`}
+                >
                   <div className="flex items-center gap-3">
                     <div className="w-9 h-9 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center font-bold text-xs">
                       VP

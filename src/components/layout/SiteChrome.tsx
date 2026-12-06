@@ -5,6 +5,7 @@ import { usePathname } from 'next/navigation';
 import { Navbar } from '@/components/layout/Navbar';
 import { Footer } from '@/components/layout/Footer';
 import { IntroSplash } from '@/components/common/IntroSplash';
+import { PageTransition } from '@/components/common/PageTransition';
 
 const AUTH_PATHS = ['/login', '/signup', '/verify-email', '/forgot-password', '/reset-password'];
 
@@ -27,7 +28,9 @@ export function SiteChrome({ children }: { children: React.ReactNode }) {
     return (
       <>
         <IntroSplash />
-        <main className="min-h-screen bg-[#FFFFFF] text-[#111827]">{children}</main>
+        <main className="min-h-screen bg-[#FFFFFF] text-[#111827]">
+          <PageTransition>{children}</PageTransition>
+        </main>
       </>
     );
   }
@@ -38,7 +41,9 @@ export function SiteChrome({ children }: { children: React.ReactNode }) {
       <div className="no-print">
         <Navbar />
       </div>
-      <main className="flex-grow">{children}</main>
+      <main className="flex-grow">
+        <PageTransition>{children}</PageTransition>
+      </main>
       <div className="no-print">
         <Footer />
       </div>

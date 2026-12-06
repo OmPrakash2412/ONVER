@@ -23,12 +23,18 @@ export function IntroSplash() {
       window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     if (prefersReducedMotion) {
+      (window as unknown as { __onverIntroDone?: boolean }).__onverIntroDone = true;
+      window.dispatchEvent(new CustomEvent('onver:intro-exit'));
       setPhase('done');
       return;
     }
 
     const t1 = window.setTimeout(() => setPhase('wordmark-in'), 700);
-    const t2 = window.setTimeout(() => setPhase('exit'), 1850);
+    const t2 = window.setTimeout(() => {
+      (window as unknown as { __onverIntroDone?: boolean }).__onverIntroDone = true;
+      window.dispatchEvent(new CustomEvent('onver:intro-exit'));
+      setPhase('exit');
+    }, 1850);
     const t3 = window.setTimeout(() => setPhase('done'), 2350);
 
     return () => {
