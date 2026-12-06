@@ -14,6 +14,8 @@ import {
   ArrowRight,
   ShieldCheck,
   ChevronDown,
+  LogIn,
+  UserPlus,
 } from 'lucide-react';
 
 export const Navbar: React.FC = () => {
@@ -112,20 +114,49 @@ export const Navbar: React.FC = () => {
               <>
                 <Link
                   href="/login"
-                  className="group relative px-4 py-2 text-sm font-medium text-[#1E293B] hover:text-[#D97706] transition-colors"
+                  className="group relative inline-flex -skew-x-12 rounded-none p-[2px] overflow-hidden shadow-sm hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[4px_4px_0px_#111827] active:translate-x-0 active:translate-y-0 active:shadow-none transition-all duration-200 ease-out"
                 >
-                  <span>Log In</span>
+                  {/* Rotating live black & orange gradient border */}
                   <span
                     aria-hidden="true"
-                    className="pointer-events-none absolute left-3 right-3 bottom-1 h-[2px] origin-left scale-x-0 rounded-full bg-gradient-to-r from-[#111827] via-[#F59E0B] to-[#D97706] transition-transform duration-300 ease-out group-hover:scale-x-100"
+                    className="pointer-events-none absolute inset-[-100%] animate-[spin_3.5s_linear_infinite] bg-[conic-gradient(from_0deg,#111827_0deg,#F59E0B_80deg,#FBBF24_130deg,#111827_200deg,#111827_360deg)]"
                   />
+                  {/* Crisp inner blade */}
+                  <span className="relative z-10 inline-flex items-center rounded-none bg-white group-hover:bg-[#FFFBEB] px-4 py-1.5 text-sm font-semibold text-[#111827] transition-colors duration-200">
+                    <span className="inline-flex items-center gap-2 skew-x-12">
+                      <LogIn className="w-3.5 h-3.5 text-[#D97706] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:scale-110" />
+                      <span>Log In</span>
+                    </span>
+                  </span>
                 </Link>
+                {/* Long diagonal divider matching the slanted blade angle */}
+                <span
+                  aria-hidden="true"
+                  className="-skew-x-12 w-[2px] h-12 rounded-full bg-[#1E293B]/30 mx-0.5 flex-shrink-0"
+                />
                 <Link
                   href="/register"
-                  className="group inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-sm font-semibold bg-[#D97706] text-white hover:bg-[#B45309] transition-all shadow-soft"
+                  className="group relative overflow-hidden inline-flex items-center -skew-x-12 px-5 py-2 rounded-none text-sm font-semibold bg-[#0B0F17] text-white border border-[#F59E0B]/75 shadow-sm hover:-translate-x-0.5 hover:-translate-y-0.5 hover:border-[#FBBF24] hover:shadow-[4px_4px_0px_#F59E0B] active:translate-x-0 active:translate-y-0 active:shadow-none transition-all duration-200 ease-out"
                 >
-                  <span>Register Business</span>
-                  <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5" />
+                  {/* Arranged black & orange live color layers inside the blade */}
+                  <span
+                    aria-hidden="true"
+                    className="animate-live-aurora-a pointer-events-none absolute -top-3 -left-3 w-20 h-14 rounded-full bg-gradient-to-br from-[#F59E0B] via-[#EA580C] to-transparent opacity-90 blur-[10px]"
+                  />
+                  <span
+                    aria-hidden="true"
+                    className="animate-live-aurora-b pointer-events-none absolute -bottom-3 right-0 w-24 h-14 rounded-full bg-gradient-to-tl from-[#FBBF24] via-[#D97706] to-[#0B0F17] opacity-85 blur-[10px]"
+                  />
+                  {/* Balanced dark center band so text stays crisp */}
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#0B0F17]/40 via-[#0B0F17]/65 to-[#0B0F17]/35"
+                  />
+                  <span className="relative z-10 inline-flex items-center gap-2 skew-x-12">
+                    <UserPlus className="w-3.5 h-3.5 text-[#FBBF24] transition-transform duration-200 group-hover:scale-110" />
+                    <span>Register</span>
+                    <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" />
+                  </span>
                 </Link>
               </>
             )}
@@ -185,9 +216,9 @@ export const Navbar: React.FC = () => {
                 <Link
                   href="/register"
                   onClick={() => setMobileMenuOpen(false)}
-                  className="w-full text-center py-2.5 px-4 rounded-lg bg-[#D97706] text-white font-medium shadow-soft"
+                  className="w-full text-center py-2.5 px-4 rounded-full bg-gradient-to-r from-[#D97706] via-[#F59E0B] to-[#EA580C] text-white font-semibold shadow-soft"
                 >
-                  Register Business
+                  Register
                 </Link>
               </>
             )}

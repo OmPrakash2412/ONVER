@@ -30,10 +30,15 @@ export function PageTransition({ children }: { children: React.ReactNode }) {
     const root = containerRef.current;
     const targets = new Set<HTMLElement>();
 
-    // Collect top-level page blocks and individual grid cards so they arrange one by one
-    const pageRoot = root.firstElementChild;
+    // Collect top-level page blocks (inside <main>) and individual grid cards so they arrange one by one
+    const mainEl = root.firstElementChild;
+    const pageRoot = mainEl?.firstElementChild;
     if (pageRoot) {
       Array.from(pageRoot.children).forEach((el) => {
+        if (el instanceof HTMLElement) targets.add(el);
+      });
+    } else if (mainEl) {
+      Array.from(mainEl.children).forEach((el) => {
         if (el instanceof HTMLElement) targets.add(el);
       });
     }

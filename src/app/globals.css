@@ -96,9 +96,38 @@ body {
   .animate-header-orb-1,
   .animate-header-orb-2,
   .animate-header-orb-3,
-  .animate-page-bar {
+  .animate-page-bar,
+  .animate-live-aurora-a,
+  .animate-live-aurora-b {
     animation: none !important;
   }
+}
+
+/* Arranged live black-and-orange aurora inside Register CTA */
+@keyframes live-aurora-a {
+  0%, 100% {
+    transform: translate(-15%, -10%) scale(1);
+  }
+  50% {
+    transform: translate(25%, 10%) scale(1.18);
+  }
+}
+
+@keyframes live-aurora-b {
+  0%, 100% {
+    transform: translate(15%, 10%) scale(1.05);
+  }
+  50% {
+    transform: translate(-20%, -10%) scale(0.95);
+  }
+}
+
+.animate-live-aurora-a {
+  animation: live-aurora-a 4s ease-in-out infinite;
+}
+
+.animate-live-aurora-b {
+  animation: live-aurora-b 4.8s ease-in-out infinite;
 }
 
 /* Staggered one-by-one arrange animation when opening a page */

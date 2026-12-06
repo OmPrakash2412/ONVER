@@ -24,29 +24,32 @@ export function SiteChrome({ children }: { children: React.ReactNode }) {
 
   const isAuthPage = AUTH_PATHS.some((p) => pathname.startsWith(p));
 
-  if (isWorkspace || isAuthPage) {
-    return (
-      <>
-        <IntroSplash />
-        <main className="min-h-screen bg-[#FFFFFF] text-[#111827]">
-          <PageTransition>{children}</PageTransition>
-        </main>
-      </>
-    );
-  }
+  const showMarketingChrome = !isWorkspace && !isAuthPage;
 
   return (
     <>
       <IntroSplash />
-      <div className="no-print">
-        <Navbar />
-      </div>
-      <main className="flex-grow">
-        <PageTransition>{children}</PageTransition>
-      </main>
-      <div className="no-print">
-        <Footer />
-      </div>
+      {showMarketingChrome && (
+        <div className="no-print">
+          <Navbar />
+        </div>
+      )}
+      <PageTransition>
+        <main
+          className={
+            showMarketingChrome
+              ? 'flex-grow'
+              : 'min-h-screen bg-[#FFFFFF] text-[#111827]'
+          }
+        >
+          {children}
+        </main>
+      </PageTransition>
+      {showMarketingChrome && (
+        <div className="no-print">
+          <Footer />
+        </div>
+      )}
     </>
   );
 }
