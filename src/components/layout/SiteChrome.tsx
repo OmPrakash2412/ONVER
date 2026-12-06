@@ -7,7 +7,7 @@ import { Footer } from '@/components/layout/Footer';
 import { IntroSplash } from '@/components/common/IntroSplash';
 import { PageTransition } from '@/components/common/PageTransition';
 
-const AUTH_PATHS = ['/login', '/signup', '/verify-email', '/forgot-password', '/reset-password'];
+const AUTH_PATHS = ['/login', '/signup', '/register', '/verify-email', '/forgot-password', '/reset-password'];
 
 /**
  * Conditionally renders the public marketing chrome (Navbar, Footer).

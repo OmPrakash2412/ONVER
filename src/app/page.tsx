@@ -119,19 +119,19 @@ export default function HomePage() {
               >
                 <Link
                   href="/register"
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl font-semibold bg-[#D97706] text-white hover:bg-[#B45309] transition-all shadow-md shadow-amber-500/20 text-base"
+                  className="group w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl font-semibold bg-gradient-to-r from-[#D97706] via-[#F59E0B] to-[#D97706] text-white border border-amber-300/40 shadow-[0_8px_24px_-4px_rgba(217,119,6,0.45)] hover:shadow-[0_12px_28px_-4px_rgba(245,158,11,0.55)] hover:-translate-y-0.5 active:scale-[0.98] transition-all duration-300 text-base"
                 >
-                  <Store className="w-5 h-5" />
+                  <Store className="w-4 h-4 text-amber-100 transition-transform duration-300 group-hover:scale-110" />
                   <span>Register Your Business</span>
-                  <ArrowRight className="w-4 h-4 ml-1" />
+                  <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
                 </Link>
 
                 <Link
                   href="/explore"
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl font-semibold bg-white/10 border border-white/20 text-white hover:bg-white/20 backdrop-blur-sm transition-all text-base"
+                  className="group w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl font-semibold bg-white/10 hover:bg-white/18 border border-amber-200/25 hover:border-amber-300/55 text-amber-50 backdrop-blur-md hover:-translate-y-0.5 active:scale-[0.98] transition-all duration-300 text-base"
                 >
                   <span>Explore Businesses</span>
-                  <ChevronRight className="w-4 h-4 text-amber-200" />
+                  <ChevronRight className="w-4 h-4 text-amber-300 transition-transform duration-300 group-hover:translate-x-1" />
                 </Link>
               </div>
 

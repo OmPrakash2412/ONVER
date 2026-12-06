@@ -28,10 +28,12 @@ import {
 function RegisterContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const initialRole = (searchParams.get('role') as UserRole) || 'business_owner';
+  const roleParam = searchParams.get('role');
+  const initialRole: UserRole | null =
+    roleParam === 'business_owner' || roleParam === 'student_partner' ? roleParam : null;
 
   const { loginAs } = useAuth();
-  const [selectedRole, setSelectedRole] = useState<UserRole>(initialRole);
+  const [selectedRole, setSelectedRole] = useState<UserRole | null>(initialRole);
   const [showVoiceModal, setShowVoiceModal] = useState(false);
 
   // Business Onboarding Step (1 to 7)
@@ -219,63 +221,169 @@ function RegisterContent() {
     router.push('/dashboard/student');
   };
 
+  if (!selectedRole) {
+    return (
+      <div className="min-h-screen relative overflow-hidden bg-[#0B0F17] text-white flex flex-col justify-between px-4 py-8 sm:px-8 lg:px-12">
+        {/* Ambient background dot-grid & warm amber glows */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 opacity-20"
+          style={{
+            backgroundImage:
+              'radial-gradient(circle at 1px 1px, rgba(255,255,255,0.22) 1px, transparent 0)',
+            backgroundSize: '28px 28px',
+          }}
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -top-28 -left-24 w-96 h-96 rounded-full bg-[#F59E0B]/20 blur-3xl"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -bottom-28 -right-24 w-[28rem] h-[28rem] rounded-full bg-[#D97706]/20 blur-3xl"
+        />
+
+        {/* Top Bar */}
+        <div className="relative z-10 max-w-5xl w-full mx-auto flex items-center justify-between">
+          <Link href="/" className="inline-block">
+            <Logo variant="white" size="md" showTagline={true} />
+          </Link>
+          <Link
+            href="/"
+            className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-300 hover:text-[#FBBF24] transition-colors"
+          >
+            <ArrowLeft className="w-3.5 h-3.5" />
+            <span>Back to home</span>
+          </Link>
+        </div>
+
+        {/* Center 2-Button Role Gateway */}
+        <div className="relative z-10 max-w-4xl w-full mx-auto my-auto py-12 space-y-10">
+          <div className="text-center space-y-4">
+            <div className="inline-flex items-center gap-3">
+              <span className="h-[2px] w-8 rounded-full bg-gradient-to-r from-[#F59E0B] to-amber-200" />
+              <span className="text-xs font-semibold tracking-[0.22em] uppercase text-amber-300">
+                CHOOSE YOUR PATH
+              </span>
+              <span className="h-[2px] w-8 rounded-full bg-gradient-to-l from-[#F59E0B] to-amber-200" />
+            </div>
+
+            <h1 className="text-3xl sm:text-5xl font-bold tracking-tight text-white">
+              Join the{' '}
+              <span className="text-[#FBBF24] font-serif italic font-normal">
+                ONVER
+              </span>{' '}
+              Ecosystem
+            </h1>
+            <p className="text-sm sm:text-base text-slate-300 max-w-lg mx-auto">
+              Select how you want to get started. You will be guided straight into your tailored registration.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+            {/* Button 1: Business Owner */}
+            <button
+              type="button"
+              onClick={() => {
+                setSelectedRole('business_owner');
+                setStep(1);
+              }}
+              className="group relative text-left p-7 sm:p-8 rounded-2xl bg-white/5 border border-white/15 hover:border-[#F59E0B] hover:bg-white/[0.08] backdrop-blur-md shadow-xl hover:shadow-[0_0_32px_rgba(245,158,11,0.22)] hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between gap-6"
+            >
+              <div className="space-y-4">
+                <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-[#F59E0B] to-[#D97706] text-white flex items-center justify-center shadow-lg shadow-amber-500/25 group-hover:scale-105 transition-transform duration-300">
+                  <Store className="w-7 h-7" />
+                </div>
+                <div className="space-y-1.5">
+                  <h2 className="text-xl sm:text-2xl font-bold text-white group-hover:text-[#FBBF24] transition-colors">
+                    Business Owner
+                  </h2>
+                  <p className="text-sm text-slate-300 leading-relaxed">
+                    Launch your verified digital storefront, printable QR standee, and receive direct customer enquiries.
+                  </p>
+                </div>
+              </div>
+
+              <div className="pt-4 border-t border-white/10 flex items-center justify-between text-sm font-semibold text-[#FBBF24]">
+                <span>Start Business Registration</span>
+                <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1.5" />
+              </div>
+            </button>
+
+            {/* Button 2: Student Partner */}
+            <button
+              type="button"
+              onClick={() => {
+                setSelectedRole('student_partner');
+                setStep(1);
+              }}
+              className="group relative text-left p-7 sm:p-8 rounded-2xl bg-white/5 border border-white/15 hover:border-[#F59E0B] hover:bg-white/[0.08] backdrop-blur-md shadow-xl hover:shadow-[0_0_32px_rgba(245,158,11,0.22)] hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between gap-6"
+            >
+              <div className="space-y-4">
+                <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-[#1E293B] to-[#334155] border border-[#F59E0B]/40 text-[#FBBF24] flex items-center justify-center shadow-lg group-hover:scale-105 group-hover:border-[#F59E0B] transition-all duration-300">
+                  <GraduationCap className="w-7 h-7" />
+                </div>
+                <div className="space-y-1.5">
+                  <h2 className="text-xl sm:text-2xl font-bold text-white group-hover:text-[#FBBF24] transition-colors">
+                    Student Partner
+                  </h2>
+                  <p className="text-sm text-slate-300 leading-relaxed">
+                    Showcase your web, design, and branding skills, connect with local enterprises, and earn 80% payouts.
+                  </p>
+                </div>
+              </div>
+
+              <div className="pt-4 border-t border-white/10 flex items-center justify-between text-sm font-semibold text-[#FBBF24]">
+                <span>Start Student Registration</span>
+                <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1.5" />
+              </div>
+            </button>
+          </div>
+        </div>
+
+        {/* Bottom Sign-In Link */}
+        <div className="relative z-10 text-center text-xs text-slate-400">
+          Already have an account?{' '}
+          <Link href="/login" className="text-[#FBBF24] font-semibold hover:underline">
+            Sign in here
+          </Link>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className="min-h-screen bg-[#FAF7F2] py-10 px-4 sm:px-6 lg:px-8">
       <div className="max-w-3xl mx-auto space-y-6">
         
-        {/* Header */}
-        <div className="text-center space-y-2">
+        {/* Header with Change Role back button */}
+        <div className="flex items-center justify-between">
+          <button
+            type="button"
+            onClick={() => setSelectedRole(null)}
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white border border-[#E7E2D8] text-xs font-semibold text-[#1E293B] hover:border-[#D97706] hover:text-[#D97706] transition-colors"
+          >
+            <ArrowLeft className="w-3.5 h-3.5" />
+            <span>Change role</span>
+          </button>
+
           <Link href="/" className="inline-block">
-            <Logo size="md" showTagline={true} />
+            <Logo size="sm" showTagline={false} />
           </Link>
-          <h1 className="text-2xl sm:text-3xl font-bold text-[#1E293B]">
-            Join the ONVER Digital Ecosystem
-          </h1>
-          <p className="text-xs text-[#64748B]">
-            Create your account and establish your digital presence or student partnership.
-          </p>
-        </div>
 
-        {/* Role Selector */}
-        <div className="grid grid-cols-2 gap-3 max-w-md mx-auto">
-          <button
-            type="button"
-            onClick={() => {
-              setSelectedRole('business_owner');
-              setStep(1);
-            }}
-            className={`p-3 rounded-xl border text-left flex items-center gap-3 transition-all ${
-              selectedRole === 'business_owner'
-                ? 'border-[#D97706] bg-amber-50/50 shadow-soft'
-                : 'border-[#E7E2D8] bg-white hover:bg-slate-50'
-            }`}
-          >
-            <div className={`p-2 rounded-lg ${selectedRole === 'business_owner' ? 'bg-[#D97706] text-white' : 'bg-slate-100 text-slate-600'}`}>
-              <Store className="w-4 h-4" />
-            </div>
-            <div>
-              <p className="font-bold text-xs text-[#1E293B]">Business Owner</p>
-              <p className="text-[10px] text-[#64748B]">Register shop/craft</p>
-            </div>
-          </button>
-
-          <button
-            type="button"
-            onClick={() => setSelectedRole('student_partner')}
-            className={`p-3 rounded-xl border text-left flex items-center gap-3 transition-all ${
-              selectedRole === 'student_partner'
-                ? 'border-[#D97706] bg-amber-50/50 shadow-soft'
-                : 'border-[#E7E2D8] bg-white hover:bg-slate-50'
-            }`}
-          >
-            <div className={`p-2 rounded-lg ${selectedRole === 'student_partner' ? 'bg-[#D97706] text-white' : 'bg-slate-100 text-slate-600'}`}>
-              <GraduationCap className="w-4 h-4" />
-            </div>
-            <div>
-              <p className="font-bold text-xs text-[#1E293B]">Student Partner</p>
-              <p className="text-[10px] text-[#64748B]">Offer digital skills</p>
-            </div>
-          </button>
+          <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-amber-100/80 text-[#B45309] text-xs font-semibold">
+            {selectedRole === 'business_owner' ? (
+              <>
+                <Store className="w-3.5 h-3.5" />
+                <span>Business Owner</span>
+              </>
+            ) : (
+              <>
+                <GraduationCap className="w-3.5 h-3.5" />
+                <span>Student Partner</span>
+              </>
+            )}
+          </span>
         </div>
 
         {/* ================= BUSINESS OWNER 7-STEP FLOW ================= */}
